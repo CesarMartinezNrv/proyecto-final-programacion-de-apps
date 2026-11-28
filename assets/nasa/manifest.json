@@ -1,0 +1,47 @@
+{
+  "quito": {
+    "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M%2CPRECTOTCORR%2CWS2M&community=AG&longitude=-78.4678&latitude=-0.1807&start=2001&end=2024&format=JSON",
+    "downloadedAt": "2026-11-28T21:11:04.020299+00:00",
+    "sha256": "d96f02af88d854bd87cfca6eeb5649cf6f4ea5f1eef771585dc0da9624bb7378",
+    "requestedLatitude": -0.1807,
+    "requestedLongitude": -78.4678,
+    "apiVersion": "v2.10.1",
+    "source": "NASA POWER / MERRA-2",
+    "period": "2001-2024",
+    "gridCoordinates": [
+      -78.468,
+      -0.181,
+      1862.95
+    ]
+  },
+  "guayaquil": {
+    "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M%2CPRECTOTCORR%2CWS2M&community=AG&longitude=-79.8891&latitude=-2.1894&start=2001&end=2024&format=JSON",
+    "downloadedAt": "2026-11-28T21:11:04.971157+00:00",
+    "sha256": "d1571f6524256e64612ff572fd399945303a74ec96690375c8c227d3e05d8522",
+    "requestedLatitude": -2.1894,
+    "requestedLongitude": -79.8891,
+    "apiVersion": "v2.10.1",
+    "source": "NASA POWER / MERRA-2",
+    "period": "2001-2024",
+    "gridCoordinates": [
+      -79.889,
+      -2.189,
+      64.58
+    ]
+  },
+  "cuenca": {
+    "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M%2CPRECTOTCORR%2CWS2M&community=AG&longitude=-79.0045&latitude=-2.9006&start=2001&end=2024&format=JSON",
+    "downloadedAt": "2026-11-28T21:11:05.855121+00:00",
+    "sha256": "99de7e9e9b3356790720e1392fa5f4955dc05565e57bee72537707a388533c30",
+    "requestedLatitude": -2.9006,
+    "requestedLongitude": -79.0045,
+    "apiVersion": "v2.10.1",
+    "source": "NASA POWER / MERRA-2",
+    "period": "2001-2024",
+    "gridCoordinates": [
+      -79.004,
+      -2.901,
+      2496.1
+    ]
+  }
+}
