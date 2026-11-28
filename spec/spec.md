@@ -30,3 +30,51 @@ Dado un -999, cuando comparo, entonces no lo uso como medición.
 Dado un plan guardado, cuando reinicio, entonces puedo abrirlo y editarlo.
 
 Dada una descarga fallida, cuando uso la copia local, entonces el flujo funciona indicando procedencia y fecha.
+
+## Contrato de la primera implementación (28/11/2026, rol A de César)
+
+Se conserva el alcance de RF01–RF06. A implementa T03/T04/T05/T06; B mantiene
+preferencias, afinidad, comparación y SQLite/planes. No se simula autoría de B.
+
+- Tres puntos representativos de ciudad: Quito (-0.1807, -78.4678), Guayaquil
+  (-2.1894, -79.8891), Cuenca (-2.9006, -79.0045). Son puntos de consulta,
+  no mediciones de estación ni rutas; la rejilla NASA puede diferir del punto.
+- NASA POWER mensual, comunidad AG, 2001–2024: T2M en C, PRECTOTCORR en
+  mm/day, WS2M en m/s. Se muestran medias de los valores mensuales de cada
+  enero, febrero, etc. Cada año válido pesa igual. No se calcula total de lluvia
+  ni promedio diario ponderado por días. Se excluye el agregado anual YYYY13.
+- Cada resumen expone media nullable y conteo válido por variable / 24 años.
+  Un faltante no se convierte en cero. Cualquier mes sin las tres medias tiene
+  datos insuficientes para la futura clasificación de B.
+- Las respuestas originales, URL, fecha UTC, versión, coordenadas y SHA-256
+  se conservan en assets/nasa. Carga inicial local; actualizar solicita NASA.
+  Un fallo de actualización conserva la copia con aviso y fecha, sin anunciar
+  que se actualizó. Sin red y sin copia se muestra error y reintento.
+- Reimportar reemplaza atómicamente un conjunto por ciudad/período, nunca
+  añade filas duplicadas. ClimateDatasetStore define read/replace; se entrega
+  implementación de sesión y copia distribuida. El adaptador SQLite de B se
+  conecta al contrato sin modificar las vistas ni el parser.
+- La consulta no incluye todavía actividades ni planes (T07–T09 de B).
+
+### BDD verificable de A
+
+1. Dadas 24 observaciones de enero con temperaturas 10 y 20 y 22 faltantes,
+   al consultar enero la media es 15 C y la cobertura 2/24, nunca 1.25 C.
+2. Dadas tasas 2 y 4 mm/day, al consultar su resumen veo 3 mm/día;
+   no se rotula 3 mm/mes ni se suman como 6 mm de lluvia total.
+3. Dado un -999, null, texto o número no finito, al importar queda faltante.
+   Unidades distintas de las acordadas rechazan el conjunto completo.
+4. Dado YYYY13, al importar no genera un mes 13. Hay 288 registros por ciudad.
+5. Dado el mismo conjunto dos veces, al importar hay un conjunto y 288 claves
+   únicas; una respuesta inválida no reemplaza la copia anterior.
+6. Dada una copia real local, al iniciar sin red veo los 12 meses, período,
+   fuente, unidades y fecha. Al fallar actualización sigo viendo esa copia y aviso.
+7. Dadas consultas simultáneas de Quito y Cuenca, si Quito termina después,
+   la pantalla permanece en Cuenca. Al cerrar la pantalla no se notifica al widget.
+8. Dado texto al 200% y ancho de 320 px, puedo recorrer la consulta sin
+   desbordamientos. Cada barra tiene etiqueta y valor textual; las diferencias
+   no dependen únicamente del color. Se prueban etiquetas, contraste y objetivos.
+
+Pendientes humanos: revisión de propuesta/contrato por B; aprobación de PR #1;
+validación con lector de pantalla y confirmación de que investigación es nueva
+para el curso. Ninguna prueba automatizada acredita estas revisiones.

@@ -2,7 +2,7 @@ name: CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'codex/**']
   push:
     branches: ['codex/**']
   workflow_dispatch:
@@ -29,14 +29,18 @@ jobs:
         run: flutter --version
       - name: Dependencias bloqueadas
         run: flutter pub get --enforce-lockfile
+      - name: Verificar respuestas originales NASA
+        shell: pwsh
+        run: ./scripts/verify-data.ps1
       - name: Formato
-        run: dart format --output=none --set-exit-if-changed lib test
+        shell: pwsh
+        run: ./scripts/dart.ps1 format --output=none --set-exit-if-changed lib test
       - name: Análisis
         run: flutter analyze --fatal-infos
       - name: Pruebas y cobertura
         run: flutter test --coverage
       - name: Compilación web
-        run: flutter build web --release
+        run: flutter build web --release --no-web-resources-cdn
       - name: Guardar build web
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
