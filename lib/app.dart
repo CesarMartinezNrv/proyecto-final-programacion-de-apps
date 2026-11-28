@@ -1,22 +1,28 @@
 import 'package:flutter/material.dart';
 
+import 'domain/climate_repository.dart';
+import 'presentation/history_page.dart';
+
 class AireLibreApp extends StatelessWidget {
-  const AireLibreApp({super.key});
+  const AireLibreApp({super.key, required this.repository});
+  final ClimateRepository repository;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'AireLibre Ecuador',
       theme: ThemeData(
+        fontFamily: 'Roboto',
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
       ),
-      home: const _HomePage(),
+      home: _HomePage(repository: repository),
     );
   }
 }
 
 class _HomePage extends StatelessWidget {
-  const _HomePage();
+  const _HomePage({required this.repository});
+  final ClimateRepository repository;
 
   @override
   Widget build(BuildContext context) {
@@ -36,8 +42,8 @@ class _HomePage extends StatelessWidget {
               const SizedBox(height: 16),
               const Text(
                 'Compararemos meses según lluvia, temperatura y viento '
-                'históricos de NASA POWER. La consulta de datos y los planes '
-                'guardados están en desarrollo.',
+                'históricos de NASA POWER. Ya puedes explorar los históricos '
+                'de tres ciudades; comparación de afinidad y planes siguen en desarrollo.',
               ),
               const SizedBox(height: 16),
               const Text(
@@ -45,6 +51,16 @@ class _HomePage extends StatelessWidget {
                 'garantizan condiciones seguras para una actividad.',
               ),
               const SizedBox(height: 24),
+              FilledButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => HistoryPage(repository: repository),
+                  ),
+                ),
+                icon: const Icon(Icons.bar_chart),
+                label: const Text('Consultar históricos'),
+              ),
+              const SizedBox(height: 12),
               FilledButton(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(builder: (_) => const _ScopePage()),
