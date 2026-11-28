@@ -2,7 +2,10 @@
 
 **AireLibre Ecuador**: planificador de actividades al aire libre con históricos de NASA POWER.
 
-Estado: base de desarrollo. Consulta NASA, comparación y persistencia pendientes. La pantalla inicial no muestra mediciones ni resultados inventados.
+Estado de esta rama: consulta histórica de Quito, Guayaquil y Cuenca implementada
+con datos NASA POWER 2001–2024, gráficos, alternativa textual, copia local y red.
+Comparación de afinidad y planes SQLite pertenecen al rol B y siguen pendientes.
+Ver [evidencia del rol A](evidencias/rol_a.md).
 
 ## Empezar
 
@@ -25,6 +28,13 @@ pwsh -File scripts/check.ps1 -Build
 
 Comprueba dependencias, formato, análisis y pruebas con cobertura; -Build añade compilación web. El hook pre-push lo ejecuta automáticamente y bloquea pushes a main. El control remoto de GitHub se configura aparte: el hook local por sí solo se puede omitir.
 
+También verifica hashes NASA; build incluye motor y fuentes locales. Para servir
+el build: `python -m http.server 8765 --bind 127.0.0.1 --directory build/web` y abrir
+http://127.0.0.1:8765. Python solo es necesario para ese servidor y renovar datos.
+
+Prueba del hook sin contactar GitHub: `pwsh -File scripts/prove-hook.ps1` en
+Windows con Git Bash. Los logs quedan en una copia descartable dentro de build/.
+
 ## Flujo de pareja
 
 ~~~powershell
@@ -34,7 +44,7 @@ git switch -c codex/mi-funcion
 # Editar archivos.
 pwsh -File scripts/check.ps1
 git add <archivos>
-git commit -m "feat: describir el cambio"
+git commit -m "Ya se puede consultar el clima de cada ciudad"
 git push -u origin codex/mi-funcion
 ~~~
 
@@ -46,10 +56,20 @@ Plan de equipo: [reparto equilibrado, PR paso a paso y matriz completa de rúbri
 
 ## Planificación y equipo
 
-[Planificación en Notion](https://app.notion.com/p/4216c087ff0181008c3af580d5a69329). Roles A/B pendientes de asignar: 24 puntos cada uno y 12 compartidos. La evidencia de evaluación se conserva en GitHub.
+[Planificación en Notion](https://app.notion.com/p/4216c087ff0181008c3af580d5a69329).
+César Martínez: rol A confirmado; Pepepancho (josef3883): rol B comunicado,
+pendiente de registrar aceptación/aportes. 24 puntos cada uno y 12 compartidos.
+[Avances](https://app.notion.com/p/4266c087ff018147bc56f3982bd8eb99).
+La evidencia se conserva también en GitHub. El agente no aprueba por el compañero.
 
-Fecha límite registrada: **8 de diciembre de 2026**; confirmar hora y cambios en aula virtual. Avance registrado: 23 de noviembre.
+Fecha límite registrada: **8 de diciembre de 2026**; confirmar hora/cambios en aula
+virtual. Última implementación documentada: 28 de noviembre.
 
 ## Licencia y fuente
 
-MIT para código original. Fuente prevista: [NASA POWER](https://power.larc.nasa.gov/). Todavía no se distribuyen datos NASA. Registrar procedencia y créditos al importarlos; no subir datos personales, documentos privados del curso ni tokens.
+MIT para código original. Datos [NASA POWER](https://power.larc.nasa.gov/)/MERRA-2;
+procedencia y créditos en [docs/api.md](docs/api.md) y assets/nasa. Roboto de
+Flutter, Apache 2.0, licencia en assets/fonts/roboto_license.txt.
+Los históricos no son pronóstico diario ni garantía de seguridad. Actualizaciones
+de red duran la sesión hasta incorporar SQLite de B. No subir datos personales,
+documentos privados del curso ni tokens.
