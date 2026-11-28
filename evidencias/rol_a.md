@@ -27,7 +27,7 @@ Comando final: `pwsh -File scripts/check.ps1 -Build`.
 - Formato y análisis: sin problemas.
 - 17 pruebas: datos, HTTP, timeout, caché/fallback, concurrencia/dispose,
   navegación, consulta con datos reales, errores y accesibilidad.
-- Cobertura local: 322/329 líneas (97.87%); mide fuentes cargadas por los tests,
+- Cobertura local con Dart 3.13.1: 326/333 líneas (97.90%); mide fuentes cargadas por los tests,
   no garantiza corrección ni incluye toda futura funcionalidad.
 - Build web release con motor local y fuentes incluidas. Aviso no bloqueante de
   CupertinoIcons, no utilizada por esta consulta.
@@ -60,11 +60,16 @@ referencias a la entrada del hook real. No ejecuta git push.
 
 Logs: [main-blocked](hooks/main-blocked.txt), [test-blocked](hooks/test-blocked.txt)
 y [test-corrected](hooks/test-corrected.txt). Solo se sustituyó la ruta de la copia
-por `<copia-descartable>`. Esa ejecución tenía 16 tests antes de añadir el caso de
-selector de variable; el check final ejecuta 17.
+por `<copia-descartable>`. La demostración se repitió con el wrapper del SDK
+correcto y 17 tests; esos son los logs conservados aquí.
 
 La primera sonda falló por formato antes de la aserción. No se contó como
 evidencia de fallo de test; se formateó y se comprobó el motivo al repetir.
+
+La primera CI remota detectó Dart global 3.12.2 frente a 3.13.1 de Flutter.
+Se corrigió con scripts/dart.ps1 y comprobación de versiones; se reformatearon
+cuatro archivos con el SDK acordado. El cambio de líneas de formato explica la
+diferencia del reporte anterior (322/329, 97.87%); no se añadieron tests para inflarlo.
 
 ## Controles remotos observados
 
@@ -73,6 +78,15 @@ enforcement_level=everyone. PR #1 observado abierto sin integrar. El conector
 devolvió 403 al consultar permisos del compañero; no demuestra que no sea
 colaborador. No se modificaron accesos. Aprobación y configuración administrativa
 completa corresponden a personas autorizadas; no se elude protección.
+
+PR de consulta: [#2](https://github.com/CesarMartinezNrv/proyecto-final-programacion-de-apps/pull/2),
+base temporal codex/preparacion-inicial; revisión solicitada a josef3883. Primero
+se revisa/integra #1; después se actualiza rama y base a main.
+
+[CI del push e255af7](https://github.com/CesarMartinezNrv/proyecto-final-programacion-de-apps/actions/runs/46191875276):
+success, artefactos airelibre-web y cobertura generados. El estado vigente de
+nuevos commits y del PR se consulta en Checks; no se atribuye aprobación humana
+a una ejecución de Actions.
 
 ## Material del profesor contrastado
 
