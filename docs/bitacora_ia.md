@@ -54,3 +54,13 @@ No se declara que César la hizo.
 
 No se presenta el fallo esperado de la fase roja TDD como un error accidental,
 ni estas verificaciones como sustituto del criterio humano de la asignatura.
+
+### Diferencia real descubierta por CI
+
+La primera CI del commit 2308e04 falló en formato: el check local invocaba Dart
+global 3.12.2, aunque Flutter tenía Dart 3.13.1. El agente había supuesto que
+ambos comandos usaban el mismo SDK. Se compararon versiones y logs: cuatro
+archivos cambiaban de formato con el SDK correcto. Se creó scripts/dart.ps1,
+se usó en check/CI/sonda y se añadió verificación de versión de Flutter/Dart.
+Se reformateó con 3.13.1 y se volvió a ejecutar la verificación antes de subir.
+Ejecución fallida conservada: https://github.com/CesarMartinezNrv/proyecto-final-programacion-de-apps/actions/runs/46191625189.

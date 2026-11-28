@@ -19,9 +19,9 @@ class BundledClimateSource {
     if (uri.scheme != 'https' || uri.host != 'power.larc.nasa.gov') {
       throw const FormatException('Fuente de la copia local inválida');
     }
-    final json =
-        jsonDecode(await loadText('assets/nasa/${city.name}.json'))
-            as Map<String, dynamic>;
+    final json = jsonDecode(
+      await loadText('assets/nasa/${city.name}.json'),
+    ) as Map<String, dynamic>;
     return NasaParser().parse(
       json,
       city: city,

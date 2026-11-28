@@ -305,9 +305,9 @@ class _MonthChart extends StatelessWidget {
                               children: [
                                 Positioned.fill(
                                   child: ColoredBox(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.surfaceContainerHighest,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .surfaceContainerHighest,
                                   ),
                                 ),
                                 Positioned(
@@ -316,9 +316,9 @@ class _MonthChart extends StatelessWidget {
                                   top: 0,
                                   bottom: 0,
                                   child: ColoredBox(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.primary,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .primary,
                                   ),
                                 ),
                                 Positioned(
@@ -330,9 +330,9 @@ class _MonthChart extends StatelessWidget {
                                   top: 0,
                                   bottom: 0,
                                   child: ColoredBox(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onSurface,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurface,
                                   ),
                                 ),
                               ],

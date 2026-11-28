@@ -32,6 +32,10 @@ También verifica hashes NASA; build incluye motor y fuentes locales. Para servi
 el build: `python -m http.server 8765 --bind 127.0.0.1 --directory build/web` y abrir
 http://127.0.0.1:8765. Python solo es necesario para ese servidor y renovar datos.
 
+Para formatear usa `pwsh -File scripts/dart.ps1 format lib test`: así se ejecuta
+el Dart 3.13.1 incluido en Flutter y se evita otro SDK global. check exige las
+versiones acordadas; una comprobación con otro Dart no sustituye la CI.
+
 Prueba del hook sin contactar GitHub: `pwsh -File scripts/prove-hook.ps1` en
 Windows con Git Bash. Los logs quedan en una copia descartable dentro de build/.
 

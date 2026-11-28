@@ -46,7 +46,7 @@ void main() {
   });
 }
 '@ | Set-Content -LiteralPath $probe -Encoding utf8NoBOM
-& dart format $probe
+& (Join-Path $PSScriptRoot 'dart.ps1') format $probe
 if ($LASTEXITCODE -ne 0) { throw 'No se pudo preparar la prueba de bloqueo.' }
 $redExit = Invoke-ProofHook 'refs/heads/codex/probe' 'test-blocked.txt'
 if ($redExit -eq 0) { throw 'El hook permitió una prueba fallida.' }

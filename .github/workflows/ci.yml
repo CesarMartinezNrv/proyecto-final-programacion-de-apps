@@ -33,7 +33,8 @@ jobs:
         shell: pwsh
         run: ./scripts/verify-data.ps1
       - name: Formato
-        run: dart format --output=none --set-exit-if-changed lib test
+        shell: pwsh
+        run: ./scripts/dart.ps1 format --output=none --set-exit-if-changed lib test
       - name: Análisis
         run: flutter analyze --fatal-infos
       - name: Pruebas y cobertura

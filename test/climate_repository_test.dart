@@ -90,72 +90,60 @@ void main() {
     },
   );
 
-  test(
-    'HTTP valida estado, JSON y timeout; conserva copia tras respuesta inválida',
-    () async {
-      final source = BundledClimateSource(loadFile);
-      final saved = await source.load(City.quito);
-      final store = MemoryClimateDatasetStore();
-      await store.replace(saved);
-      final badClient = MockClient((request) async {
-        expect(request.url.host, 'power.larc.nasa.gov');
-        expect(
-          request.url.queryParameters['parameters'],
-          'T2M,PRECTOTCORR,WS2M',
-        );
-        return http.Response('{"messages":["error"]}', 200);
-      });
-      addTearDown(badClient.close);
-      final repo = ClimateRepositoryImpl(
-        bundled: source,
-        fetch: NasaApi(badClient).fetch,
-        store: store,
-      );
-      final result = await repo.load(City.quito, refresh: true);
-      expect(result.dataset, same(saved));
-      expect(result.notice, isNotNull);
-      final failed = MockClient((_) async => http.Response('error', 503));
-      addTearDown(failed.close);
-      await expectLater(
-        NasaApi(failed).fetch(City.quito),
-        throwsA(isA<ClimateFailure>()),
-      );
-      final slow = MockClient((_) async {
-        await Future<void>.delayed(const Duration(milliseconds: 30));
-        return http.Response('{}', 200);
-      });
-      addTearDown(slow.close);
-      await expectLater(
-        NasaApi(
-          slow,
-          timeout: const Duration(milliseconds: 1),
-        ).fetch(City.quito),
-        throwsA(isA<Exception>()),
-      );
-    },
-  );
+  test('HTTP valida estado, JSON y timeout; conserva copia tras respuesta inválida', () async {
+    final source = BundledClimateSource(loadFile);
+    final saved = await source.load(City.quito);
+    final store = MemoryClimateDatasetStore();
+    await store.replace(saved);
+    final badClient = MockClient((request) async {
+      expect(request.url.host, 'power.larc.nasa.gov');
+      expect(request.url.queryParameters['parameters'], 'T2M,PRECTOTCORR,WS2M');
+      return http.Response('{"messages":["error"]}', 200);
+    });
+    addTearDown(badClient.close);
+    final repo = ClimateRepositoryImpl(
+      bundled: source,
+      fetch: NasaApi(badClient).fetch,
+      store: store,
+    );
+    final result = await repo.load(City.quito, refresh: true);
+    expect(result.dataset, same(saved));
+    expect(result.notice, isNotNull);
+    final failed = MockClient((_) async => http.Response('error', 503));
+    addTearDown(failed.close);
+    await expectLater(
+      NasaApi(failed).fetch(City.quito),
+      throwsA(isA<ClimateFailure>()),
+    );
+    final slow = MockClient((_) async {
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+      return http.Response('{}', 200);
+    });
+    addTearDown(slow.close);
+    await expectLater(
+      NasaApi(slow, timeout: const Duration(milliseconds: 1)).fetch(City.quito),
+      throwsA(isA<Exception>()),
+    );
+  });
 
-  test(
-    'enero de Quito coincide con cálculo independiente de la respuesta original',
-    () async {
-      final raw =
-          jsonDecode(await loadFile('assets/nasa/quito.json'))
-              as Map<String, dynamic>;
-      final dataset = NasaParser().parse(
-        raw,
-        city: City.quito,
-        sourceUri: NasaApi.uriFor(City.quito),
-        downloadedAt: DateTime.utc(2026),
-      );
-      final series = raw['properties']['parameter']['T2M'] as Map;
-      var sum = 0.0;
-      for (var year = 2001; year <= 2024; year++) {
-        sum += (series['${year}01'] as num).toDouble();
-      }
-      expect(
-        summarizeMonths(dataset.observations).first.temperatureC,
-        closeTo(sum / 24, 1e-10),
-      );
-    },
-  );
+  test('enero de Quito coincide con cálculo independiente de la respuesta original', () async {
+    final raw = jsonDecode(
+      await loadFile('assets/nasa/quito.json'),
+    ) as Map<String, dynamic>;
+    final dataset = NasaParser().parse(
+      raw,
+      city: City.quito,
+      sourceUri: NasaApi.uriFor(City.quito),
+      downloadedAt: DateTime.utc(2026),
+    );
+    final series = raw['properties']['parameter']['T2M'] as Map;
+    var sum = 0.0;
+    for (var year = 2001; year <= 2024; year++) {
+      sum += (series['${year}01'] as num).toDouble();
+    }
+    expect(
+      summarizeMonths(dataset.observations).first.temperatureC,
+      closeTo(sum / 24, 1e-10),
+    );
+  });
 }
