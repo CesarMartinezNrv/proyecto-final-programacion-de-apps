@@ -8,7 +8,7 @@ $proofRoot = [IO.Path]::GetFullPath((Join-Path $projectRoot ('build/hook-proof-'
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $projectRoot 'build')) + [IO.Path]::DirectorySeparatorChar
 if (-not $proofRoot.StartsWith($buildRoot, [StringComparison]::OrdinalIgnoreCase)) { throw 'Ruta fuera de build.' }
 New-Item -ItemType Directory -Path $proofRoot -Force | Out-Null
-foreach ($name in @('lib', 'test', 'assets', 'scripts', '.githooks', 'pubspec.yaml', 'pubspec.lock', 'analysis_options.yaml')) {
+foreach ($name in @('lib', 'test', 'tool', 'assets', 'scripts', '.githooks', 'pubspec.yaml', 'pubspec.lock', 'analysis_options.yaml')) {
     Copy-Item -LiteralPath (Join-Path $projectRoot $name) -Destination $proofRoot -Recurse
 }
 function Invoke-ProofHook {

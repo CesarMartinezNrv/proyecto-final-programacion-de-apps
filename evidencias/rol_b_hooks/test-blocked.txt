@@ -1,0 +1,80 @@
+
+Versión del SDK
+
+Integridad de datos NASA
+quito: SHA-256 correcto; 288 meses por variable.
+guayaquil: SHA-256 correcto; 288 meses por variable.
+cuenca: SHA-256 correcto; 288 meses por variable.
+
+Dependencias
+Resolving dependencies...
+Downloading packages...
+  code_assets 1.2.1 (2.2.0 available)
+  hooks 2.0.2 (2.2.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  native_toolchain_c 0.19.2 (0.19.6 available)
+  record_use 0.6.0 (1.1.1 available)
+  sqlite3 3.5.2 (3.9.2 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+9 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+Formato
+Formatted 20 files (0 changed) in 0.10 seconds.
+
+Análisis
+Analyzing hook-proof-d86a7349425547a1b5eac7020a6469d5...
+No issues found! (ran in 13.5s)
+
+Pruebas y cobertura
+00:00 +0: loading <copia-descartable>/test/app_test.dart
+00:00 +0: <copia-descartable>/test/climate_repository_test.dart: error de almacenamiento conserva acceso a la copia incluida
+00:00 +1: <copia-descartable>/test/app_test.dart: muestra l├¡mites y permite consultar el alcance y regresar
+00:00 +2: <copia-descartable>/test/app_test.dart: muestra l├¡mites y permite consultar el alcance y regresar
+00:00 +3: <copia-descartable>/test/app_test.dart: muestra l├¡mites y permite consultar el alcance y regresar
+00:00 +4: <copia-descartable>/test/app_test.dart: muestra l├¡mites y permite consultar el alcance y regresar
+00:00 +5: <copia-descartable>/test/app_test.dart: muestra l├¡mites y permite consultar el alcance y regresar
+00:00 +6: <copia-descartable>/test/app_test.dart: muestra l├¡mites y permite consultar el alcance y regresar
+00:00 +7: <copia-descartable>/test/app_test.dart: muestra l├¡mites y permite consultar el alcance y regresar
+00:01 +8: <copia-descartable>/test/app_test.dart: muestra l├¡mites y permite consultar el alcance y regresar
+00:01 +9: <copia-descartable>/test/app_test.dart: muestra l├¡mites y permite consultar el alcance y regresar
+00:01 +10: <copia-descartable>/test/app_test.dart: muestra l├¡mites y permite consultar el alcance y regresar
+00:01 +11: <copia-descartable>/test/app_test.dart: muestra l├¡mites y permite consultar el alcance y regresar
+00:01 +12: <copia-descartable>/test/app_test.dart: muestra l├¡mites y permite consultar el alcance y regresar
+00:01 +13: <copia-descartable>/test/app_test.dart: muestra l├¡mites y permite consultar el alcance y regresar
+00:02 +13 -1: <copia-descartable>/test/app_test.dart: muestra l├¡mites y permite consultar el alcance y regresar
+00:02 +13 -1: <copia-descartable>/test/quality_gate_probe_test.dart: una prueba fallida bloquea el env├¡o [E]
+  Expected: <2>
+    Actual: <1>
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test\quality_gate_probe_test.dart 5:5               main.<fn>
+
+00:02 +14 -1: <copia-descartable>/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:04 +15 -1: <copia-descartable>/test/history_page_test.dart: muestra carga, error y reintento; sin datos conserva procedencia
+00:04 +16 -1: <copia-descartable>/test/sqlite_climate_store_test.dart: (setUpAll)
+00:04 +16 -1: <copia-descartable>/test/history_page_test.dart: etiquetas, contraste y objetivos accesibles en controles
+00:04 +17 -1: <copia-descartable>/test/history_page_test.dart: etiquetas, contraste y objetivos accesibles en controles
+00:04 +18 -1: <copia-descartable>/test/sqlite_climate_store_test.dart: reimportar no duplica y las tres ciudades conservan 864 meses
+00:04 +19 -1: <copia-descartable>/test/history_page_test.dart: cambiar variable mantiene valores, unidades y meses en texto
+00:04 +20 -1: <copia-descartable>/test/history_page_test.dart: cambiar variable mantiene valores, unidades y meses en texto
+00:05 +21 -1: <copia-descartable>/test/history_page_test.dart: cambiar variable mantiene valores, unidades y meses en texto
+00:05 +22 -1: <copia-descartable>/test/sqlite_climate_store_test.dart: procedencia inv├ílida no modifica la versi├│n anterior
+00:05 +23 -1: <copia-descartable>/test/history_page_test.dart: 320px y texto al 200% permiten llegar al ├║ltimo mes
+00:05 +23 -1: <copia-descartable>/test/sqlite_climate_store_test.dart: base m├ís reciente se rechaza sin borrar datos
+error Bad state: La base requiere una versi├│n m├ís reciente de la app. during open, closing...
+00:05 +24 -1: <copia-descartable>/test/history_page_test.dart: 320px y texto al 200% permiten llegar al ├║ltimo mes
+00:05 +25 -1: <copia-descartable>/test/history_page_test.dart: 320px y texto al 200% permiten llegar al ├║ltimo mes
+00:05 +26 -1: Some tests failed.
+
+Failing tests:
+  <copia-descartable>/test/quality_gate_probe_test.dart: una prueba fallida bloquea el env├¡o
+[31;1mException: [0m<copia-descartable>\scripts\check.ps1:11[0m
+[31;1m[0m[36;1mLine |[0m
+[31;1m[0m[36;1m[36;1m  11 | [0m . $LASTEXITCODE -ne 0) { [36;1mthrow "$Label falló (código $LASTEXITCODE)."[0m }[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mPruebas y cobertura falló (código 1).[0m

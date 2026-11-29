@@ -1,6 +1,9 @@
 # Especificación inicial
 
-Este borrador precede a las funciones de negocio. Solo está implementada una pantalla de alcance y su navegación.
+La especificación inicial precede a las funciones de negocio. La rama incluye
+consulta histórica y adaptador SQLite T09a; afinidad, comparación y planes
+siguen pendientes. Los criterios y la evidencia distinguen implementación de
+verificación humana e integración.
 
 ## Requisitos propuestos
 
@@ -78,3 +81,42 @@ preferencias, afinidad, comparación y SQLite/planes. No se simula autoría de B
 Pendientes humanos: revisión de propuesta/contrato por B; aprobación de PR #1;
 validación con lector de pantalla y confirmación de que investigación es nueva
 para el curso. Ninguna prueba automatizada acredita estas revisiones.
+
+## T09a: criterios previos al adaptador SQLite (rol B, 29/11/2026)
+
+El usuario eligió web en navegador como plataforma de entrega. El adaptador
+implementará `ClimateDatasetStore.read/replace` sin cambiar el contrato de A.
+Estos criterios se definieron antes de implementar. Su verificación y límites
+están registrados en evidencias/t09a_sqlite.md. El estudiante ejecutó la prueba
+específica de navegador: las dos fases de escritura/lectura pasaron con 864
+observaciones después de cerrar y reabrir Chrome. Revisión e integración siguen
+pendientes; este resultado no equivale a proyecto completo.
+
+- Migración inicial versionada. Un conjunto por ciudad/período y observaciones
+  únicas por ciudad/período/año/mes, con claves foráneas y SQL parametrizado.
+- Validar el conjunto completo antes de escribir. Conservar ID, período,
+  ciudad, fuente, fecha UTC, versión API, coordenadas y valores nulos.
+- Reemplazar metadatos y observaciones en una sola transacción. Un fallo
+  dentro de esa transacción conserva íntegra la versión anterior.
+- `read` devuelve null si no existe conjunto; tras cerrar/reabrir reconstruye
+  el conjunto guardado. Ciudades distintas no se sobrescriben.
+- La prueba de persistencia web debe usar SQLite real y el almacenamiento
+  del navegador. Un mock en memoria o un build correcto no bastan.
+
+### Escenarios de aceptación T09a
+
+1. Dada una base nueva, al abrirla se aplica la migración inicial una sola vez.
+2. Dado Quito importado dos veces, al leer y contar quedan 288 observaciones;
+   con las tres ciudades hay 864 y no hay claves duplicadas.
+3. Dado un conjunto con valores nulos, al guardar y reabrir conserva los nulos,
+   los valores y todos los metadatos de procedencia.
+4. Dada una copia válida anterior, al fallar una escritura después de comenzar
+   el reemplazo, la transacción revierte y la copia anterior queda intacta.
+5. Dado un conjunto inválido o con claves duplicadas, replace lo rechaza sin
+   modificar la base. El error permite reintentar sin una importación parcial.
+6. Dada una actualización guardada, al recargar la página y cerrar/reabrir el
+   navegador en el mismo origen y perfil, la copia sigue disponible sin red.
+
+Antes de elegir la dependencia se comprobarán soporte web, licencia,
+mantenimiento y avisos de seguridad. T07 requiere todavía documentar los
+umbrales y reglas de afinidad; no se fijan en este cambio de preparación.
