@@ -32,3 +32,31 @@ Fuentes: [paquete oficial](https://pub.dev/packages/http),
 
 La app no solicita ubicación del dispositivo: usa puntos públicos seleccionados.
 No se incluyen los PDFs ni diapositivas privadas del profesor en Git.
+
+## T09a: amenazas de persistencia
+
+| Activo / entrada | Amenaza y protección | Comprobación / límite |
+| --- | --- | --- |
+| Dataset NASA | Duplicados, faltantes convertidos en cero o valores inválidos; validación previa y claves únicas | Nulos conservados, duplicados rechazados y 864 filas tras reimportar las tres ciudades |
+| Procedencia y mediciones | Escritura parcial; transacción de metadatos y observaciones con rollback | Trigger que aborta en el sexto mes; copia anterior intacta tras reabrir |
+| Texto en metadatos | SQL inyectado; consultas parametrizadas | Cadena con comillas y DROP TABLE se conserva como texto |
+| Base y migraciones | Borrar datos al cambiar versión; versión explícita, rechazo de downgrade | No se implementa migración destructiva; futuro esquema de planes necesita prueba v1 a v2 |
+| Almacenamiento del navegador | Bloqueo, cuota, eliminación del perfil, modo privado o cierre abrupto | Fallback con aviso si falla lectura/escritura; no equivale a copia de seguridad ni garantiza conservación ante borrado del perfil o fallo del navegador |
+
+No se añaden secretos ni datos de personas. Las notas y el modelo de amenazas
+de planes siguen pendientes de T09b/T10. Web usa el worker compartido oficial;
+el paquete advierte que su implementación web es experimental. Sin soporte de
+SharedWorker puede usar un worker básico: no se promete escritura simultánea
+segura desde varias pestañas en esa configuración. Demo prevista en Chrome.
+
+Revisión del 29/11/2026: los 20 paquetes nuevos o cambiados del lockfile se
+consultaron en la API oficial pub.dev y sus endpoints de advisories. Ninguno
+de esos endpoints devolvió avisos; no es una auditoría exhaustiva ni garantía
+de ausencia de vulnerabilidades en SQLite o el navegador. Versiones, fechas y
+URLs: `evidencias/dependencias_t09a.json`. Se conserva el lockfile; no se fuerza
+una actualización incompatible con el SDK Flutter fijado por el proyecto.
+Licencias sqflite BSD-2-Clause y sqlite3 MIT, copiadas en
+`web/sqlite_licenses.txt`; avisos de otras dependencias en los NOTICES de Flutter.
+
+Fuentes: [límites web](https://pub.dev/packages/sqflite_common_ffi_web),
+[release wasm](https://github.com/simolus3/sqlite3.dart/releases/tag/sqlite3-3.5.2).

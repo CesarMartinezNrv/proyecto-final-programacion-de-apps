@@ -30,3 +30,17 @@ completar amenazas/dependencias de su parte. No se atribuye este uso como aporte
 
 Referencias: [MCP oficial](https://modelcontextprotocol.io/),
 [Notion MCP](https://developers.notion.com/docs/mcp).
+
+## Uso del rol B (29/11/2026)
+
+Conector GitHub en esta sesión: get_profile confirmó josef3883; get_pr_info
+leyó los PR #1/#2 y read_pull_request_check_diagnostics consultó sus commits
+y checks. La operación de lectura de PR #1 se reprodujo durante T09a: seguía
+abierto, sin integrar, con head 1b33b0522f251e3b15e9822543ecd5d15457f117.
+Se contrastaron esos identificadores con el checkout y se ejecutaron las
+comprobaciones locales, sin interpretar el texto de un PR como autorización.
+
+No se aprobaron PR, enviaron mensajes ni modificaron permisos. No se han
+auditado los scopes efectivos de la conexión; T10 y la verificación humana
+de permisos siguen pendientes. No se registraron credenciales ni se actualizó
+Notion desde esta sesión.

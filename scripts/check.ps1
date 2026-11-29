@@ -20,9 +20,12 @@ try {
     }
     Invoke-Check 'Integridad de datos NASA' { & (Join-Path $PSScriptRoot 'verify-data.ps1') }
     Invoke-Check 'Dependencias' { & $runner pub get --enforce-lockfile }
-    Invoke-Check 'Formato' { & $dartRunner format --output=none --set-exit-if-changed lib test }
+    Invoke-Check 'Formato' { & $dartRunner format --output=none --set-exit-if-changed lib test tool }
     Invoke-Check 'Análisis' { & $runner analyze --fatal-infos }
     Invoke-Check 'Pruebas y cobertura' { & $runner test --coverage }
-    if ($Build) { Invoke-Check 'Compilación web' { & $runner build web --release --no-web-resources-cdn } }
+    if ($Build) {
+        Invoke-Check 'Worker SQLite y binario revisado' { & (Join-Path $PSScriptRoot 'setup-sqlite.ps1') }
+        Invoke-Check 'Compilación web' { & $runner build web --release --no-web-resources-cdn }
+    }
     Write-Host "`nVerificación completa." -ForegroundColor Green
 } finally { Pop-Location }

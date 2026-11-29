@@ -34,11 +34,14 @@ jobs:
         run: ./scripts/verify-data.ps1
       - name: Formato
         shell: pwsh
-        run: ./scripts/dart.ps1 format --output=none --set-exit-if-changed lib test
+        run: ./scripts/dart.ps1 format --output=none --set-exit-if-changed lib test tool
       - name: Análisis
         run: flutter analyze --fatal-infos
       - name: Pruebas y cobertura
         run: flutter test --coverage
+      - name: 'SQLite web: transacción y reapertura de navegador'
+        shell: pwsh
+        run: ./scripts/check-sqlite-web.ps1
       - name: Compilación web
         run: flutter build web --release --no-web-resources-cdn
       - name: Guardar build web
@@ -54,5 +57,15 @@ jobs:
         with:
           name: cobertura
           path: coverage/lcov.info
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Guardar prueba SQLite web
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sqlite-web-probe
+          path: |
+            build/sqlite-web-probe/result.json
+            build/sqlite-web-probe/*-stderr.txt
           if-no-files-found: ignore
           retention-days: 14

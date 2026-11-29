@@ -4,7 +4,8 @@
 
 Estado de esta rama: consulta histórica de Quito, Guayaquil y Cuenca implementada
 con datos NASA POWER 2001–2024, gráficos, alternativa textual, copia local y red.
-Comparación de afinidad y planes SQLite pertenecen al rol B y siguen pendientes.
+T09a añade adaptador SQLite y migración inicial para la caché climática en web.
+Comparación de afinidad y CRUD de planes pertenecen al rol B y siguen pendientes.
 Ver [evidencia del rol A](evidencias/rol_a.md).
 
 ## Empezar
@@ -14,7 +15,8 @@ Git, Flutter **3.47.1** (Dart 3.13.1) y PowerShell 7. Android necesita además S
 ~~~powershell
 pwsh -File scripts/flutter.ps1 pub get
 pwsh -File scripts/setup.ps1
-pwsh -File scripts/flutter.ps1 run -d chrome
+pwsh -File scripts/setup-sqlite.ps1
+pwsh -File scripts/flutter.ps1 run -d chrome --web-port 8080
 ~~~
 
 Cada integrante instala los hooks después de clonar. El script solo configura este repositorio.
@@ -35,6 +37,13 @@ http://127.0.0.1:8765. Python solo es necesario para ese servidor y renovar dato
 Para formatear usa `pwsh -File scripts/dart.ps1 format lib test`: así se ejecuta
 el Dart 3.13.1 incluido en Flutter y se evita otro SDK global. check exige las
 versiones acordadas; una comprobación con otro Dart no sustituye la CI.
+
+Persistencia web: `pwsh -File scripts/check-sqlite-web.ps1` usa Chrome headless
+con un perfil descartable y dos procesos separados. No usa el perfil personal.
+Comprueba 864 observaciones, reimportación, nulos, procedencia, rollback y lectura
+tras cerrar/reabrir. `CHROME_EXECUTABLE` permite indicar la ruta de Chrome.
+Esta prueba necesita que el entorno permita arrancar Chrome y acceder a loopback;
+un bloqueo del entorno no se cuenta como prueba aprobada.
 
 Prueba del hook sin contactar GitHub: `pwsh -File scripts/prove-hook.ps1` en
 Windows con Git Bash. Los logs quedan en una copia descartable dentro de build/.
@@ -74,6 +83,7 @@ virtual. Última implementación documentada: 28 de noviembre.
 MIT para código original. Datos [NASA POWER](https://power.larc.nasa.gov/)/MERRA-2;
 procedencia y créditos en [docs/api.md](docs/api.md) y assets/nasa. Roboto de
 Flutter, Apache 2.0, licencia en assets/fonts/roboto_license.txt.
-Los históricos no son pronóstico diario ni garantía de seguridad. Actualizaciones
-de red duran la sesión hasta incorporar SQLite de B. No subir datos personales,
+Los históricos no son pronóstico diario ni garantía de seguridad. En web las
+actualizaciones se guardan en SQLite dentro de IndexedDB; conserva origen, puerto
+y perfil para recuperarlas. Borrar datos del sitio elimina esa copia. No subir datos personales,
 documentos privados del curso ni tokens.

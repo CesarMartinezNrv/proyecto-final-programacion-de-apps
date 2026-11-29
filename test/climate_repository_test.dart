@@ -12,7 +12,59 @@ import 'package:http/testing.dart';
 
 Future<String> loadFile(String path) => File(path).readAsString();
 
+class FailingStore extends MemoryClimateDatasetStore {
+  bool failRead = false;
+  bool failWrite = false;
+  @override
+  Future<ClimateDataset?> read(City city) {
+    if (failRead) throw StateError('Almacenamiento no disponible');
+    return super.read(city);
+  }
+
+  @override
+  Future<void> replace(ClimateDataset dataset) {
+    if (failWrite) throw const FormatException('Escritura rechazada');
+    return super.replace(dataset);
+  }
+}
+
 void main() {
+  test('error de almacenamiento conserva acceso a la copia incluida', () async {
+    final source = BundledClimateSource(loadFile);
+    final store = FailingStore()..failRead = true;
+    final repo = ClimateRepositoryImpl(
+      bundled: source,
+      fetch: source.load,
+      store: store,
+    );
+    final result = await repo.load(City.quito);
+    expect(result.origin, ClimateOrigin.bundled);
+    expect(result.notice, contains('No se pudo leer el almacenamiento'));
+    expect(result.dataset.observations, hasLength(288));
+  });
+
+  test(
+    'fallo al guardar no anuncia fallo NASA ni reemplaza copia anterior',
+    () async {
+      final source = BundledClimateSource(loadFile);
+      final store = FailingStore();
+      final original = await source.load(City.quito);
+      await store.replace(original);
+      store.failWrite = true;
+      final repo = ClimateRepositoryImpl(
+        bundled: source,
+        fetch: source.load,
+        store: store,
+      );
+      final result = await repo.load(City.quito, refresh: true);
+      expect(result.dataset, same(original));
+      expect(result.notice, contains('No se pudo guardar'));
+      expect(
+        result.notice,
+        isNot(contains('No se pudo actualizar desde NASA')),
+      );
+    },
+  );
   test(
     'las tres copias originales contienen 288 meses y procedencia real',
     () async {
