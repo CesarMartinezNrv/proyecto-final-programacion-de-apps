@@ -47,8 +47,9 @@ Primera afinidad propuesta: 0–3 preferencias cumplidas (temperatura en rango, 
 T07–T09 de B conservan preferencias/afinidad/comparación/planes. El contrato
 ClimateDatasetStore permite reemplazar la caché sin cambiar parser ni vista.
 T09a conecta el adaptador SQLite en web; la copia distribuida es inmutable.
-CRUD de planes y verificación completa de persistencia en navegador siguen
-pendientes; no se presentan como terminados por compilar el adaptador.
+La prueba específica del adaptador en navegador pasó escritura/lectura tras
+cerrar y reabrir Chrome. CRUD de planes y la integración final siguen pendientes;
+no se presentan como terminados por compilar el adaptador.
 
 Dependencia añadida: http 1.6.0 del editor dart.dev, con archivo lock y hashes.
 Sin login, mapas, chatbot ni servicios de pago.

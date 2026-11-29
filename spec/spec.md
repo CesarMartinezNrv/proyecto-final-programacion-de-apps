@@ -87,8 +87,10 @@ para el curso. Ninguna prueba automatizada acredita estas revisiones.
 El usuario eligió web en navegador como plataforma de entrega. El adaptador
 implementará `ClimateDatasetStore.read/replace` sin cambiar el contrato de A.
 Estos criterios se definieron antes de implementar. Su verificación y límites
-están registrados en evidencias/t09a_sqlite.md; no acreditan persistencia web
-comprobada hasta completar la prueba específica de navegador.
+están registrados en evidencias/t09a_sqlite.md. El estudiante ejecutó la prueba
+específica de navegador: las dos fases de escritura/lectura pasaron con 864
+observaciones después de cerrar y reabrir Chrome. Revisión e integración siguen
+pendientes; este resultado no equivale a proyecto completo.
 
 - Migración inicial versionada. Un conjunto por ciudad/período y observaciones
   únicas por ciudad/período/año/mes, con claves foráneas y SQL parametrizado.

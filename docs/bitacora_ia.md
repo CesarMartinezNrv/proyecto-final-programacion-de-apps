@@ -2,6 +2,13 @@
 
 ## T09a: adaptador SQLite (29/11/2026)
 
+Verificación posterior ejecutada por el estudiante desde CMD: prueba de SQLite
+web correcta (write/read, 864 observaciones, cierre y reapertura de Chrome) y
+demostración del hook correcta (salidas 1/1/0). Compartió captura; el agente
+contrastó el JSON de resultados y los tres logs locales y conservó copias en
+evidencias. Se distingue ejecución humana del comando de revisión manual del
+código o del cálculo NASA, que no se acreditan por esa ejecución automática.
+
 Codex implementó AppDatabase y SqliteClimateDatasetStore a partir de los criterios
 ya escritos en spec y el contrato de A. Usó SQLite real en pruebas de archivo,
 SQL parametrizado y un trigger de fallo para verificar rollback. No se alteró
