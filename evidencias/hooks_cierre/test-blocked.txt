@@ -1,0 +1,97 @@
+
+Versión del SDK
+
+Integridad de datos NASA
+quito: SHA-256 correcto; 288 meses por variable.
+guayaquil: SHA-256 correcto; 288 meses por variable.
+cuenca: SHA-256 correcto; 288 meses por variable.
+
+Dependencias
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+Formato
+Formatted 31 files (0 changed) in 0.23 seconds.
+
+Análisis
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4...        
+No issues found! (ran in 6.5s)
+
+Pruebas y cobertura
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_database_test.dart
+00:00 +0: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_database_test.dart: SQLite file survives close/reopen; CRUD targets correct ID; SQL stays data
+00:00 +1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +2: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +3: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +4: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +5: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +6: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +7: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +8: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +9: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +10: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +11: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +12: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +13: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +14: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +15: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +16: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +17: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:01 +18: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:01 +19: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:01 +19 -1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:01 +19 -1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/quality_gate_probe_test.dart: una prueba fallida bloquea el envío [E]
+  Expected: <2>
+    Actual: <1>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test\quality_gate_probe_test.dart 5:5               main.<fn>
+  
+00:02 +19 -1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:02 +20 -1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:02 +21 -1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:02 +22 -1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:02 +23 -1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:02 +24 -1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:02 +25 -1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:02 +26 -1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:02 +26 -1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/sqlite_climate_store_test.dart: base más reciente se rechaza sin borrar datos
+error Bad state: La base requiere una versión más reciente de la app. during open, closing...
+00:02 +27 -1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:02 +28 -1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:02 +29 -1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:03 +30 -1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:03 +31 -1: C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:04 +32 -1: Some tests failed.
+
+Failing tests:
+  C:/Programacion de apps/Proyecto Final/proyecto-final-programacion-de-apps/build/hook-proof-0d8c06bec0d340f98a2d7655bd54d5d4/test/quality_gate_probe_test.dart: una prueba fallida bloquea el envío
+Exception: <copia-descartable>\scripts\check.ps1:11
+Line |
+  11 |  … $LASTEXITCODE -ne 0) { throw "$Label falló (código $LASTEXITCODE)." }
+     |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Pruebas y cobertura falló (código 1).
+

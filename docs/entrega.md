@@ -22,6 +22,9 @@ historial; la migración v2 conserva el esquema climático de B.
   `evidencias/dependencias_cierre.json`; alcance en docs/seguridad.md.
 - Evidencia histórica del hook: `evidencias/rol_b_hooks/`, ejecución humana
   registrada por B. No se confunde esa evidencia con una nueva revisión de código.
+- Demostración repetida por el agente durante este cierre: main bloqueado (1),
+  aserción Expected 2 / Actual 1 bloqueada (1), copia corregida aceptada (0).
+  Logs en `evidencias/hooks_cierre/`.
 - `tool/web_ui_smoke.cjs`: build de producción en Chrome; comparar → crear →
   listar → recargar → editar → cancelar borrado → eliminar; sin errores de página.
   Evidencia `evidencias/web_ui_result.json`, capturas y `evidencias/demo.webm`.
@@ -32,6 +35,11 @@ historial; la migración v2 conserva el esquema climático de B.
 [Guía de uso, reglas, código y defensa](como_funciona.md).
 README reúne instalación, fuente, equipo y enlaces. Diagrama y esquema en
 arquitectura.md; decisiones y errores reales en bitacora_ia.md.
+
+Implementación publicada para revisión en
+[PR #4](https://github.com/CesarMartinezNrv/proyecto-final-programacion-de-apps/pull/4).
+El repositorio exige al menos una aprobación; este PR conserva aportes de ambos
+integrantes y no se ha integrado en main por el agente.
 
 ## Cierre humano y remoto
 
