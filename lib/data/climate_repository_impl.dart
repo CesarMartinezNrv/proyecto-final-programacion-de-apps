@@ -82,6 +82,7 @@ class ClimateRepositoryImpl implements ClimateRepository {
         );
       }
       final dataset = await bundled.load(city);
+      await store.replace(dataset);
       return ClimateHistory(
         dataset: dataset,
         origin: ClimateOrigin.bundled,

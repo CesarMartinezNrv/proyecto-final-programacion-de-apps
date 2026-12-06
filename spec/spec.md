@@ -1,6 +1,7 @@
 # Especificación inicial
 
-Este borrador precede a las funciones de negocio. Solo está implementada una pantalla de alcance y su navegación.
+La especificación inicial se conserva con sus contratos y decisiones históricas.
+El cierre de implementación del 06/12/2026 añade RF03–RF05 sin ampliar RF01–RF06.
 
 ## Requisitos propuestos
 
@@ -78,3 +79,48 @@ preferencias, afinidad, comparación y SQLite/planes. No se simula autoría de B
 Pendientes humanos: revisión de propuesta/contrato por B; aprobación de PR #1;
 validación con lector de pantalla y confirmación de que investigación es nueva
 para el curso. Ninguna prueba automatizada acredita estas revisiones.
+
+## Cierre funcional solicitado por César (06/12/2026)
+
+El usuario solicita completar toda la parte faltante. Se implementan T07–T09
+con ayuda de Codex, sin atribuir estas modificaciones al compañero.
+
+- Plataforma de entrega comprobada: web. SQLite mediante sqflite_common_ffi_web,
+  worker y WASM incluidos en web/. Persistencia del navegador por origen (URL y
+  puerto); no garantiza conservar información si se borran datos del sitio,
+  se usa modo privado o el navegador deniega/expulsa almacenamiento.
+- Android conserva adaptador sqflite nativo; no se afirma validación APK.
+- Actividades: caminar, ciclismo recreativo, picnic. Valores iniciales editables:
+  caminar 15–26 °C, 3 mm/día, 5 m/s; ciclismo 16–28 °C, 2 mm/día, 4 m/s;
+  picnic 18–28 °C, 1 mm/día, 3 m/s. Son ejemplos del producto, no NASA.
+- Reglas affinity-v1: un punto por temperatura dentro del rango inclusivo,
+  lluvia ≤ máximo y viento ≤ máximo. Resultado entero 0–3; no es porcentaje,
+  probabilidad ni recomendación de seguridad. Empates por mes ascendente.
+  Un faltante, -999 o no finito impide clasificar. Las razones muestran valores
+  redondeados a dos decimales; la comparación utiliza la precisión original.
+- Validación: temperaturas finitas entre −60 y 60 y mínimo ≤ máximo; lluvia
+  0–1000 mm/día; viento 0–150 m/s. Son límites de entrada, no umbrales de seguridad.
+- Plan: ID, título 1–100 caracteres, ciudad, actividad, mes 1–12, preferencias,
+  conjunto/período, fecha de descarga, versión de reglas y notas hasta 2000.
+  Se editan título, mes y notas. Para cambiar ciudad/actividad/preferencias se
+  crea otro plan desde comparación; editar un mes no afirma recalcular afinidad.
+- SQLite v1: tabla climate por clave ciudad y JSON validado completo;
+  tabla plans con ID autoincremental y columnas de preferencias/procedencia.
+  Reemplazo climático transaccional y consultas de planes parametrizadas.
+  Los planes conservan procedencia y preferencias, no una copia de mediciones.
+  Una nueva importación puede reemplazar datos de esa ciudad.
+
+### BDD de cierre
+
+1. Dada temperatura 20, lluvia 2 y viento 4 y preferencias 20–20, 2, 4,
+   comparar devuelve 3/3; viento 4.01 devuelve 2/3 y explica el incumplimiento.
+2. Dados dos meses con igual puntaje, el de menor número aparece primero;
+   meses sin todas las variables aparecen al final sin puntaje.
+3. Dado un plan guardado, cerrar/reabrir SQLite conserva ID y valores.
+   Editar ese ID no modifica otro registro; borrar elimina solo el elegido.
+4. Dado un diálogo de eliminación, Cancelar conserva el registro sin escribir.
+5. Dada entrada SQL en notas, se almacena como texto y no se ejecuta.
+6. Dado un conjunto importado dos veces, persiste una sola fila de ciudad
+   con 288 observaciones; un fallo de serialización conserva el anterior.
+7. Dada la copia NASA incluida sin red, comparar → guardar → consultar →
+   editar → cancelar eliminación → eliminar completa el flujo del producto.

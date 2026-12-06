@@ -198,7 +198,7 @@ class _Provenance extends StatelessWidget {
     final origin = switch (history.origin) {
       ClimateOrigin.bundled => 'Copia real incluida en la app',
       ClimateOrigin.network => 'Consulta actualizada desde NASA',
-      ClimateOrigin.session => 'Copia disponible de una actualización anterior',
+      ClimateOrigin.session => 'Copia disponible de una importación anterior',
     };
     return Card.filled(
       margin: EdgeInsets.zero,

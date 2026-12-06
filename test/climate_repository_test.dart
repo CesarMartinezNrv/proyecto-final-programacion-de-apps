@@ -55,7 +55,8 @@ void main() {
       expect(calls, 0);
       final fallback = await repo.load(City.quito, refresh: true);
       expect(calls, 1);
-      expect(fallback.origin, ClimateOrigin.bundled);
+      expect(initial.origin, ClimateOrigin.bundled);
+      expect(fallback.origin, ClimateOrigin.session);
       expect(fallback.notice, contains('No se pudo actualizar'));
       expect(fallback.dataset.downloadedAt, initial.dataset.downloadedAt);
     },

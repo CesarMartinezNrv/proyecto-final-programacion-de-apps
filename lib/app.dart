@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 
 import 'domain/climate_repository.dart';
 import 'presentation/history_page.dart';
+import 'domain/planning.dart';
+import 'presentation/planning_page.dart';
+import 'presentation/plans_page.dart';
 
 class AireLibreApp extends StatelessWidget {
-  const AireLibreApp({super.key, required this.repository});
+  const AireLibreApp({super.key, required this.repository, this.plans});
   final ClimateRepository repository;
+  final PlanRepository? plans;
 
   @override
   Widget build(BuildContext context) {
@@ -15,14 +19,15 @@ class AireLibreApp extends StatelessWidget {
         fontFamily: 'Roboto',
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
       ),
-      home: _HomePage(repository: repository),
+      home: _HomePage(repository: repository, plans: plans),
     );
   }
 }
 
 class _HomePage extends StatelessWidget {
-  const _HomePage({required this.repository});
+  const _HomePage({required this.repository, required this.plans});
   final ClimateRepository repository;
+  final PlanRepository? plans;
 
   @override
   Widget build(BuildContext context) {
@@ -41,9 +46,9 @@ class _HomePage extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               const Text(
-                'Compararemos meses según lluvia, temperatura y viento '
-                'históricos de NASA POWER. Ya puedes explorar los históricos '
-                'de tres ciudades; comparación de afinidad y planes siguen en desarrollo.',
+                'Compara meses según lluvia, temperatura y viento históricos '
+                'de NASA POWER. Explora tres ciudades, ajusta tus preferencias '
+                'y guarda tus planes en este dispositivo.',
               ),
               const SizedBox(height: 16),
               const Text(
@@ -51,6 +56,29 @@ class _HomePage extends StatelessWidget {
                 'garantizan condiciones seguras para una actividad.',
               ),
               const SizedBox(height: 24),
+              if (plans != null) ...[
+                FilledButton.icon(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          PlanningPage(climate: repository, plans: plans!),
+                    ),
+                  ),
+                  icon: const Icon(Icons.compare_arrows),
+                  label: const Text('Comparar meses'),
+                ),
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => PlansPage(repository: plans!),
+                    ),
+                  ),
+                  icon: const Icon(Icons.bookmarks_outlined),
+                  label: const Text('Mis planes'),
+                ),
+                const SizedBox(height: 12),
+              ],
               FilledButton.icon(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -90,7 +118,7 @@ class _ScopePage extends StatelessWidget {
           Text('Actividades: caminar, ciclismo recreativo y picnic.'),
           SizedBox(height: 12),
           Text(
-            'Flujo previsto: elegir ciudad y actividad, comparar meses, '
+            'Flujo: elegir ciudad y actividad, comparar meses, '
             'consultar la explicación y guardar un plan.',
           ),
         ],
