@@ -125,3 +125,42 @@ con ayuda de Codex, sin atribuir estas modificaciones al compañero.
    con 288 observaciones; un fallo de validación/transacción conserva el anterior.
 7. Dada la copia NASA incluida sin red, comparar → guardar → consultar →
    editar → cancelar eliminación → eliminar completa el flujo del producto.
+
+## Verificación del rol B sobre PR #4 (06/12/2026, previa a correcciones)
+
+Se conserva el cierre de César y su autoría. Esta rama de verificación parte
+de 37e26e3, sin merge a main y sin sustituir la rama local T07 de josef3883.
+Se corrigen diferencias con la guía, sin incorporar funciones nuevas al MVP.
+
+- El plan debe conservar una copia de las medias usadas, sus conteos/cobertura,
+  puntuación, período, URL, versión API y coordenadas, además de las preferencias,
+  ID/fecha del conjunto y versión de reglas ya guardados. Actualizar NASA no
+  modifica la explicación del plan. No se recalcula automáticamente.
+- SQLite v3 añade una columna nullable evidence_json a plans. Una migración
+  v2→v3 conserva todas las filas; los planes antiguos sin copia se identifican
+  como tales y no se rellenan con mediciones actuales. También se prueba v1→v3.
+- Crear un plan exige evidencia completa. Editar título y notas mantiene su
+  ID y contexto original. Para otro mes/ciudad/actividad/preferencias se crea un
+  plan desde la comparación correspondiente, evitando asociar valores a otro mes.
+- El detalle de un plan muestra la copia guardada, unidades y cobertura, fecha,
+  período y reglas. Un plan antiguo informa que no conserva las mediciones.
+- Cambiar ciudad/actividad/textos invalida resultados anteriores. Una entrada
+  inválida conserva lo escrito y las últimas preferencias válidas; no habilita
+  guardar resultados de una selección anterior. Una respuesta obsoleta se descarta.
+- Las razones muestran la precisión usada al comparar: un valor 4.0001 no se
+  explica como 4.00 cuando el máximo es 4. Se excluyen tasas y vientos negativos.
+- Errores de lectura/escritura se muestran y permiten reintentar. Fallar al
+  guardar conserva el formulario y quita el estado Guardando; cancelar borrado
+  no escribe y un doble clic no duplica la operación.
+
+### Escenarios adicionales
+
+1. Guardar desde datos reales, reemplazar el conjunto climático y reabrir la
+   base conserva mediciones y explicación del plan original.
+2. Migrar una base v2 con planes sin copia conserva ID, título y notas e indica
+   evidencia ausente; guardar uno nuevo conserva su copia al reabrir.
+3. Una escritura interrumpida o un ID desaparecido muestra error recuperable
+   sin perder título/notas; cancelar eliminación produce cero llamadas de borrado.
+4. Editar cualquier preferencia oculta los resultados anteriores; después de
+   validar y comparar otra vez, mes, ciudad, preferencias y copia coinciden.
+5. Comparaciones simultáneas y cierre durante carga no emiten resultados antiguos.
