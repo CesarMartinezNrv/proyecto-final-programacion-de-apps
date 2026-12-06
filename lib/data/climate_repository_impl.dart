@@ -55,10 +55,9 @@ class ClimateRepositoryImpl implements ClimateRepository {
   @override
   Future<ClimateHistory> load(City city, {bool refresh = false}) async {
     if (refresh) {
+      final ClimateDataset dataset;
       try {
-        final dataset = await fetch(city);
-        await store.replace(dataset);
-        return ClimateHistory(dataset: dataset, origin: ClimateOrigin.network);
+        dataset = await fetch(city);
       } on Exception {
         return _local(
           city,
@@ -67,6 +66,17 @@ class ClimateRepositoryImpl implements ClimateRepository {
               'revisa su fecha de descarga. Puedes volver a intentarlo.',
         );
       }
+      try {
+        await store.replace(dataset);
+      } on Object {
+        return _local(
+          city,
+          notice:
+              'No se pudo guardar la actualización. Se conserva la copia '
+              'disponible; vuelve a intentar guardar actualizando desde NASA.',
+        );
+      }
+      return ClimateHistory(dataset: dataset, origin: ClimateOrigin.network);
     }
     return _local(city);
   }
@@ -81,8 +91,22 @@ class ClimateRepositoryImpl implements ClimateRepository {
           notice: notice,
         );
       }
+    } on Object {
+      notice = [
+        ?notice,
+        'No se pudo leer el almacenamiento. Se usa la copia incluida en la app.',
+      ].join(' ');
+    }
+    try {
       final dataset = await bundled.load(city);
-      await store.replace(dataset);
+      try {
+        await store.replace(dataset);
+      } on Object {
+        notice = [
+          ?notice,
+          'No se pudo guardar la copia incluida; puedes consultar sus datos durante esta sesión.',
+        ].join(' ');
+      }
       return ClimateHistory(
         dataset: dataset,
         origin: ClimateOrigin.bundled,

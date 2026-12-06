@@ -1,5 +1,88 @@
 # Bitácora de IA
 
+## Cierre funcional solicitado por César (06/12/2026)
+
+Solicitud: completar la parte faltante y explicar el programa. Codex realizó
+comparación, actividades/preferencias, CRUD, migración, pruebas y documentación.
+No usó subagentes ni atribuyó este cierre como trabajo del compañero.
+
+El diagnóstico local inicial no contenía el avance remoto de B. La consulta MCP
+GitHub identificó codex/t09-base-datos de josef3883 (68eaeac5). Se descargó e
+integró la rama conservando su AppDatabase, SqliteClimateDatasetStore, pruebas,
+scripts y evidencias; la versión 2 añade planes sin destruir los datos de v1.
+El primer borrador de SQLite del agente se sustituyó por esa integración.
+
+Verificaciones del agente: 32 pruebas, análisis, hashes y build web; SQLite
+real de archivo con cierre/reapertura y migración v1→v2; dos procesos Chrome
+con mismo perfil descartable y 864 observaciones más planes; consulta de las
+54 versiones hosted en pub.dev. No son revisiones humanas del estudiante.
+
+Además se ejecutó la app compilada con Playwright y Chrome: comparar, guardar,
+listar, recargar, editar, cancelar borrado y eliminar, sin errores de página.
+Capturas inspeccionadas y demo sin narración en evidencias/. Los primeros
+selectores buscaban un título individual y role dialog; Flutter expone el plan
+como grupo y AlertDialog como alertdialog. Se corrigieron los selectores del
+test y se ejecutó el flujo completo. No era un fallo de persistencia de la app.
+
+Errores reales durante el cierre:
+
+1. `setState(() => pending = repository.list())` devolvía Future por la expresión
+   de asignación. El flujo de edición lanzó la aserción de Flutter. Se cambió
+   a un bloque síncrono, también en reintento de apertura; el flujo pasó.
+2. La prueba de pantallas buscaba resultados fuera del viewport y luego elegía
+   un Scrollable ambiguo entre los campos. Se dirigió al scroll de ListView y
+   se comprobó el flujo real completo sin aumentar artificialmente la pantalla.
+3. La prueba histórica esperaba esquema 1 tras introducir migración v2. Se
+   actualizaron expectativas y el caso de downgrade a versión 3; se añadió un
+   caso explícito de migración desde las dos tablas originales, conservando NASA.
+4. El formateador detectó siete bloques if sin llaves y un import no usado.
+   Se corrigieron y el análisis final no presenta incidencias.
+
+No se presenta esta sesión como TDD estricto de cada función: se escribieron
+pruebas durante implementación e integración. Se mantienen los registros TDD
+anteriores y la separación entre fallos reales y fallos intencionales del hook.
+
+## T09a: adaptador SQLite (29/11/2026)
+
+Verificación posterior ejecutada por el estudiante desde CMD: prueba de SQLite
+web correcta (write/read, 864 observaciones, cierre y reapertura de Chrome) y
+demostración del hook correcta (salidas 1/1/0). Compartió captura; el agente
+contrastó el JSON de resultados y los tres logs locales y conservó copias en
+evidencias. Se distingue ejecución humana del comando de revisión manual del
+código o del cálculo NASA, que no se acreditan por esa ejecución automática.
+
+Codex implementó AppDatabase y SqliteClimateDatasetStore a partir de los criterios
+ya escritos en spec y el contrato de A. Usó SQLite real en pruebas de archivo,
+SQL parametrizado y un trigger de fallo para verificar rollback. No se alteró
+el contrato de dominio ni se implementaron todavía preferencias/planes.
+Evidencia y límites: evidencias/t09a_sqlite.md. El estudiante informó buen
+funcionamiento visual de la consulta y lectura desordenada/incompleta con
+Narrador; se registró como hallazgo abierto, sin inventar una reproducción.
+
+Errores reales corregidos: una URI de paquete sin barra final hizo que el script
+de worker resolviera un archivo fuera de su directorio; se añadió la barra y se
+volvió a compilar. El probe supuso que getVersion estaba en la API base; el
+compilador detectó la extensión ausente y se usó PRAGMA user_version. El script
+de prueba intentó crear un perfil temporal bajo un padre inexistente; se creó
+primero el directorio padre. El análisis detectó imports relativos desde tool
+hacia lib y se cambiaron a package imports. Los fallos de arranque de Chrome
+no se presentaron como pruebas de persistencia aprobadas.
+
+## Inicio del rol B (29/11/2026)
+
+Codex leyó la consigna y guía locales, el contrato, el código y los PR #1/#2
+mediante GitHub autenticado como josef3883. El usuario eligió web para la
+entrega. Se preparó codex/t09-base-datos y se escribieron criterios T09a antes
+del adaptador. Evidencia de comprobaciones y límites: evidencias/rol_b_inicio.md.
+No se presenta una comprobación del agente como revisión humana ni se han
+aprobado o integrado PR. SQLite y los módulos de B todavía no están implementados.
+
+Incidencias comprobadas: el agente intentó importar pymupdf, ausente del runtime;
+leyó los PDF con pypdf y renderizó páginas con Poppler. La caché Dart elegida por
+el aislamiento era distinta de la instalada; se fijó PUB_CACHE y se utilizó Dart
+del SDK Flutter. La revisión visual por servidor local dio timeout en ambos
+navegadores; no se registró como prueba de navegación satisfactoria.
+
 ## Preparación del repositorio
 
 Herramienta: Codex. Tarea: estructura Flutter inicial, guía de PR, scripts locales y CI. El usuario debe revisar los archivos y ejecutar la aplicación antes de defenderlos.

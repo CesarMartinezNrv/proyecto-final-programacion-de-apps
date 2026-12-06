@@ -2,10 +2,19 @@
 
 **AireLibre Ecuador**: planificador de actividades al aire libre con históricos de NASA POWER.
 
-Estado de esta rama: consulta histórica de Quito, Guayaquil y Cuenca implementada
-con datos NASA POWER 2001–2024, gráficos, alternativa textual, copia local y red.
-Comparación de afinidad y planes SQLite pertenecen al rol B y siguen pendientes.
-Ver [evidencia del rol A](evidencias/rol_a.md).
+Flujo implementado: consultar históricos NASA POWER 2001–2024 de Quito,
+Guayaquil y Cuenca, elegir caminar/ciclismo/picnic, ajustar preferencias,
+comparar los 12 meses con razones y guardar, listar, editar y eliminar planes.
+SQLite conserva datos y planes en el navegador; migración v1→v2 sin borrar
+históricos. Integra la base de josef3883 y completa el flujo con ayuda de Codex.
+
+[Cómo funciona y cómo defenderlo](docs/como_funciona.md) ·
+[Estado de entrega](docs/entrega.md) ·
+[Consulta de César](evidencias/rol_a.md) ·
+[Base SQLite de josef3883](evidencias/t09a_sqlite.md).
+
+![Comparación de meses y explicación](evidencias/comparacion-resultados.png)
+![Planes guardados](evidencias/planes.png)
 
 ## Empezar
 
@@ -14,7 +23,8 @@ Git, Flutter **3.47.1** (Dart 3.13.1) y PowerShell 7. Android necesita además S
 ~~~powershell
 pwsh -File scripts/flutter.ps1 pub get
 pwsh -File scripts/setup.ps1
-pwsh -File scripts/flutter.ps1 run -d chrome
+pwsh -File scripts/setup-sqlite.ps1
+pwsh -File scripts/flutter.ps1 run -d chrome --web-port 8080
 ~~~
 
 Cada integrante instala los hooks después de clonar. El script solo configura este repositorio.
@@ -35,6 +45,13 @@ http://127.0.0.1:8765. Python solo es necesario para ese servidor y renovar dato
 Para formatear usa `pwsh -File scripts/dart.ps1 format lib test`: así se ejecuta
 el Dart 3.13.1 incluido en Flutter y se evita otro SDK global. check exige las
 versiones acordadas; una comprobación con otro Dart no sustituye la CI.
+
+Persistencia web: `pwsh -File scripts/check-sqlite-web.ps1` usa Chrome headless
+con un perfil descartable y dos procesos separados. No usa el perfil personal.
+Comprueba 864 observaciones, reimportación, nulos, procedencia, rollback y lectura
+tras cerrar/reabrir. `CHROME_EXECUTABLE` permite indicar la ruta de Chrome.
+Esta prueba necesita que el entorno permita arrancar Chrome y acceder a loopback;
+un bloqueo del entorno no se cuenta como prueba aprobada.
 
 Prueba del hook sin contactar GitHub: `pwsh -File scripts/prove-hook.ps1` en
 Windows con Git Bash. Los logs quedan en una copia descartable dentro de build/.
@@ -61,19 +78,22 @@ Plan de equipo: [reparto equilibrado, PR paso a paso y matriz completa de rúbri
 ## Planificación y equipo
 
 [Planificación en Notion](https://app.notion.com/p/4216c087ff0181008c3af580d5a69329).
-César Martínez: rol A confirmado; Pepepancho (josef3883): rol B comunicado,
-pendiente de registrar aceptación/aportes. 24 puntos cada uno y 12 compartidos.
+César Martínez: consulta climática del rol A. Pepepancho (josef3883): base SQLite
+del rol B, publicada en codex/t09-base-datos e integrada conservando su historial.
+El cierre funcional del 06/12 se realizó con Codex a petición de César; no se
+atribuye ese cierre como aporte del compañero.
 [Avances](https://app.notion.com/p/4266c087ff018147bc56f3982bd8eb99).
 La evidencia se conserva también en GitHub. El agente no aprueba por el compañero.
 
 Fecha límite registrada: **8 de diciembre de 2026**; confirmar hora/cambios en aula
-virtual. Última implementación documentada: 28 de noviembre.
+virtual. Última implementación documentada: **6 de diciembre de 2026**.
 
 ## Licencia y fuente
 
 MIT para código original. Datos [NASA POWER](https://power.larc.nasa.gov/)/MERRA-2;
 procedencia y créditos en [docs/api.md](docs/api.md) y assets/nasa. Roboto de
 Flutter, Apache 2.0, licencia en assets/fonts/roboto_license.txt.
-Los históricos no son pronóstico diario ni garantía de seguridad. Actualizaciones
-de red duran la sesión hasta incorporar SQLite de B. No subir datos personales,
+Los históricos no son pronóstico diario ni garantía de seguridad. En web las
+actualizaciones se guardan en SQLite dentro de IndexedDB; conserva origen, puerto
+y perfil para recuperarlas. Borrar datos del sitio elimina esa copia. No subir datos personales,
 documentos privados del curso ni tokens.

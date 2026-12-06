@@ -12,7 +12,9 @@ class PlansPage extends StatefulWidget {
 
 class _PlansPageState extends State<PlansPage> {
   late Future<List<SavedPlan>> pending = widget.repository.list();
-  void reload() => setState(() { pending = widget.repository.list(); });
+  void reload() => setState(() {
+    pending = widget.repository.list();
+  });
 
   Future<void> remove(SavedPlan plan) async {
     final confirmed = await showDialog<bool>(

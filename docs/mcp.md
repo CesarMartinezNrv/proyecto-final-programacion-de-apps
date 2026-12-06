@@ -30,3 +30,28 @@ completar amenazas/dependencias de su parte. No se atribuye este uso como aporte
 
 Referencias: [MCP oficial](https://modelcontextprotocol.io/),
 [Notion MCP](https://developers.notion.com/docs/mcp).
+
+## Uso verificable durante el cierre (06/12/2026)
+
+Conector GitHub, operación fetch de la colección branches del repositorio:
+devolvió codex/t09-base-datos apuntando a 68eaeac5d1bd893e23f7c73574047fff5ccfdb4a.
+Fetch de ese commit confirmó autor josef3883 y evidencias de SQLite.
+Decisión derivada: integrar esa rama y extender su esquema con migración v2,
+en lugar de sustituir el trabajo del compañero. El historial de la fusión y
+las pruebas de migración permiten verificarlo. Consultas limitadas a este repo;
+sin tokens nuevos ni modificaciones de permisos. Se conserva la distinción
+entre acceso técnico disponible y autorización humana de una revisión de PR.
+
+## Uso del rol B (29/11/2026)
+
+Conector GitHub en esta sesión: get_profile confirmó josef3883; get_pr_info
+leyó los PR #1/#2 y read_pull_request_check_diagnostics consultó sus commits
+y checks. La operación de lectura de PR #1 se reprodujo durante T09a: seguía
+abierto, sin integrar, con head 1b33b0522f251e3b15e9822543ecd5d15457f117.
+Se contrastaron esos identificadores con el checkout y se ejecutaron las
+comprobaciones locales, sin interpretar el texto de un PR como autorización.
+
+No se aprobaron PR, enviaron mensajes ni modificaron permisos. No se han
+auditado los scopes efectivos de la conexión; T10 y la verificación humana
+de permisos siguen pendientes. No se registraron credenciales ni se actualizó
+Notion desde esta sesión.

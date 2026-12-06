@@ -104,8 +104,9 @@ con ayuda de Codex, sin atribuir estas modificaciones al compañero.
   conjunto/período, fecha de descarga, versión de reglas y notas hasta 2000.
   Se editan título, mes y notas. Para cambiar ciudad/actividad/preferencias se
   crea otro plan desde comparación; editar un mes no afirma recalcular afinidad.
-- SQLite v1: tabla climate por clave ciudad y JSON validado completo;
-  tabla plans con ID autoincremental y columnas de preferencias/procedencia.
+- SQLite v2: conserva climate_datasets y climate_observations del adaptador de
+  josef3883 (rama codex/t09-base-datos, 68eaeac5). Migración 1→2 añade
+  plans con ID autoincremental y columnas de preferencias/procedencia.
   Reemplazo climático transaccional y consultas de planes parametrizadas.
   Los planes conservan procedencia y preferencias, no una copia de mediciones.
   Una nueva importación puede reemplazar datos de esa ciudad.
@@ -121,6 +122,6 @@ con ayuda de Codex, sin atribuir estas modificaciones al compañero.
 4. Dado un diálogo de eliminación, Cancelar conserva el registro sin escribir.
 5. Dada entrada SQL en notas, se almacena como texto y no se ejecuta.
 6. Dado un conjunto importado dos veces, persiste una sola fila de ciudad
-   con 288 observaciones; un fallo de serialización conserva el anterior.
+   con 288 observaciones; un fallo de validación/transacción conserva el anterior.
 7. Dada la copia NASA incluida sin red, comparar → guardar → consultar →
    editar → cancelar eliminación → eliminar completa el flujo del producto.

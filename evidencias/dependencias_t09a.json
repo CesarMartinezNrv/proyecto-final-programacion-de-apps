@@ -1,0 +1,245 @@
+{
+  "checkedOn": "2026-11-29",
+  "packages": [
+    {
+      "package": "args",
+      "version": "2.7.0",
+      "published": "2025-03-12T17:56:09.371210Z",
+      "latest": "2.7.0",
+      "metadataUrl": "https://pub.dev/api/packages/args",
+      "advisoriesUrl": "https://pub.dev/api/packages/args/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "code_assets",
+      "version": "1.2.1",
+      "published": "2026-06-01T07:31:45.772811Z",
+      "latest": "2.2.0",
+      "metadataUrl": "https://pub.dev/api/packages/code_assets",
+      "advisoriesUrl": "https://pub.dev/api/packages/code_assets/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "crypto",
+      "version": "3.0.8",
+      "published": "2026-10-26T07:36:22.513425Z",
+      "latest": "3.0.8",
+      "metadataUrl": "https://pub.dev/api/packages/crypto",
+      "advisoriesUrl": "https://pub.dev/api/packages/crypto/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "dev_build",
+      "version": "1.2.2+1",
+      "published": "2026-11-16T17:10:59.741669Z",
+      "latest": "1.2.2+1",
+      "metadataUrl": "https://pub.dev/api/packages/dev_build",
+      "advisoriesUrl": "https://pub.dev/api/packages/dev_build/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "ffi",
+      "version": "2.2.0",
+      "published": "2026-02-11T14:08:51.217392Z",
+      "latest": "2.2.0",
+      "metadataUrl": "https://pub.dev/api/packages/ffi",
+      "advisoriesUrl": "https://pub.dev/api/packages/ffi/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "file",
+      "version": "7.0.1",
+      "published": "2024-10-08T15:54:11.380188Z",
+      "latest": "7.0.1",
+      "metadataUrl": "https://pub.dev/api/packages/file",
+      "advisoriesUrl": "https://pub.dev/api/packages/file/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "glob",
+      "version": "2.2.0",
+      "published": "2026-08-28T20:42:21.504780Z",
+      "latest": "2.2.0",
+      "metadataUrl": "https://pub.dev/api/packages/glob",
+      "advisoriesUrl": "https://pub.dev/api/packages/glob/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "hooks",
+      "version": "2.0.2",
+      "published": "2026-06-02T15:17:50.909086Z",
+      "latest": "2.2.0",
+      "metadataUrl": "https://pub.dev/api/packages/hooks",
+      "advisoriesUrl": "https://pub.dev/api/packages/hooks/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "logging",
+      "version": "1.3.0",
+      "published": "2024-10-17T08:24:13.742058Z",
+      "latest": "1.3.0",
+      "metadataUrl": "https://pub.dev/api/packages/logging",
+      "advisoriesUrl": "https://pub.dev/api/packages/logging/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "native_toolchain_c",
+      "version": "0.19.2",
+      "published": "2026-06-29T08:34:37.803930Z",
+      "latest": "0.19.6",
+      "metadataUrl": "https://pub.dev/api/packages/native_toolchain_c",
+      "advisoriesUrl": "https://pub.dev/api/packages/native_toolchain_c/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "pool",
+      "version": "1.5.3",
+      "published": "2026-08-28T20:42:37.375742Z",
+      "latest": "1.5.3",
+      "metadataUrl": "https://pub.dev/api/packages/pool",
+      "advisoriesUrl": "https://pub.dev/api/packages/pool/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "process_run",
+      "version": "1.4.4+1",
+      "published": "2026-11-16T17:06:45.769966Z",
+      "latest": "1.4.4+1",
+      "metadataUrl": "https://pub.dev/api/packages/process_run",
+      "advisoriesUrl": "https://pub.dev/api/packages/process_run/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "pub_semver",
+      "version": "2.2.1",
+      "published": "2026-08-28T20:42:44.331700Z",
+      "latest": "2.2.1",
+      "metadataUrl": "https://pub.dev/api/packages/pub_semver",
+      "advisoriesUrl": "https://pub.dev/api/packages/pub_semver/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "record_use",
+      "version": "0.6.0",
+      "published": "2026-03-25T12:19:08.173499Z",
+      "latest": "1.1.1",
+      "metadataUrl": "https://pub.dev/api/packages/record_use",
+      "advisoriesUrl": "https://pub.dev/api/packages/record_use/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "sqflite_common",
+      "version": "2.5.17",
+      "published": "2026-11-10T01:12:22.101404Z",
+      "latest": "2.5.17",
+      "metadataUrl": "https://pub.dev/api/packages/sqflite_common",
+      "advisoriesUrl": "https://pub.dev/api/packages/sqflite_common/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "sqflite_common_ffi",
+      "version": "2.4.7",
+      "published": "2026-11-11T10:38:28.186265Z",
+      "latest": "2.4.7",
+      "metadataUrl": "https://pub.dev/api/packages/sqflite_common_ffi",
+      "advisoriesUrl": "https://pub.dev/api/packages/sqflite_common_ffi/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "sqflite_common_ffi_web",
+      "version": "1.2.2",
+      "published": "2026-11-10T01:12:33.391350Z",
+      "latest": "1.2.2",
+      "metadataUrl": "https://pub.dev/api/packages/sqflite_common_ffi_web",
+      "advisoriesUrl": "https://pub.dev/api/packages/sqflite_common_ffi_web/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "sqlite3",
+      "version": "3.5.2",
+      "published": "2026-08-19T21:57:37.453986Z",
+      "latest": "3.9.2",
+      "metadataUrl": "https://pub.dev/api/packages/sqlite3",
+      "advisoriesUrl": "https://pub.dev/api/packages/sqlite3/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "synchronized",
+      "version": "3.6.1+1",
+      "published": "2026-11-09T14:40:26.044277Z",
+      "latest": "3.6.1+1",
+      "metadataUrl": "https://pub.dev/api/packages/synchronized",
+      "advisoriesUrl": "https://pub.dev/api/packages/synchronized/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "package": "yaml",
+      "version": "3.1.4",
+      "published": "2026-08-28T20:42:59.265928Z",
+      "latest": "3.1.4",
+      "metadataUrl": "https://pub.dev/api/packages/yaml",
+      "advisoriesUrl": "https://pub.dev/api/packages/yaml/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    }
+  ]
+}

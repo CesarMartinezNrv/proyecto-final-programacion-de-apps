@@ -7,6 +7,8 @@ import 'data/climate_repository_impl.dart';
 import 'data/nasa_api.dart';
 import 'data/app_database.dart';
 import 'data/database_factory.dart';
+import 'data/sqlite_climate_dataset_store.dart';
+import 'data/sqlite_plan_repository.dart';
 import 'domain/climate_repository.dart';
 
 void main() {
@@ -42,9 +44,12 @@ class _CompositionRootState extends State<_CompositionRoot> {
         repository ??= ClimateRepositoryImpl(
           bundled: BundledClimateSource(rootBundle.loadString),
           fetch: NasaApi(client).fetch,
-          store: database!,
+          store: SqliteClimateDatasetStore(database!),
         );
-        return AireLibreApp(repository: repository!, plans: database!);
+        return AireLibreApp(
+          repository: repository!,
+          plans: SqlitePlanRepository(database!),
+        );
       }
       return MaterialApp(
         home: Scaffold(
@@ -60,8 +65,9 @@ class _CompositionRootState extends State<_CompositionRoot> {
                         ),
                       ),
                       TextButton(
-                    onPressed: () =>
-                        setState(() { pending = openAppDatabase(); }),
+                        onPressed: () => setState(() {
+                          pending = openAppDatabase();
+                        }),
                         child: const Text('Reintentar'),
                       ),
                     ],
