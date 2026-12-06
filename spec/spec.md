@@ -167,3 +167,34 @@ Se corrigen diferencias con la guía, sin incorporar funciones nuevas al MVP.
 4. Editar cualquier preferencia oculta los resultados anteriores; después de
    validar y comparar otra vez, mes, ciudad, preferencias y copia coinciden.
 5. Comparaciones simultáneas y cierre durante carga no emiten resultados antiguos.
+
+## Seguimiento del PR #5 y accesibilidad web (06/12/2026, antes del código)
+
+El usuario confirmó que usó Narrador con Chrome, sin recordar el texto omitido.
+Se conserva el hallazgo abierto. La documentación oficial y el SDK 3.47.1
+confirman que ensureSemantics está disponible: se activará al montar la raíz
+web, también mientras abre SQLite, manteniendo el handle durante su vida y
+liberándolo al desmontarla. No se exigirá descubrir el botón invisible del motor.
+No se usarán APIs nuevas de Flutter 3.50 ni se cambiará el SDK.
+
+El idioma de la interfaz y de sus controles Material debe ser español, incluido
+el botón de volver, selección y diálogos. Se incorpora flutter_localizations
+del mismo SDK; se revisa intl resuelto por ese SDK antes de añadirlo al lock.
+Se marcan como encabezados el título de inicio y los resultados de comparación.
+No se impone un orden artificial a tarjetas que ya están en una columna; el
+orden real con Narrador se vuelve a escuchar antes de declararlo corregido.
+
+Escenarios previos:
+1. Abrir el build web expone botones y encabezados al árbol accesible sin pulsar
+   Enable accessibility; la espera de apertura SQLite también tiene etiqueta.
+2. Entrar a una pantalla secundaria anuncia Volver/Atrás en español; regresar
+   funciona sin cambiar datos ni preferencias. Se prueba la localización real.
+3. El handle propio se libera al desmontar y no cierra el de otro cliente.
+4. El flujo web automatizado inicia sin activar manualmente accesibilidad y
+   comprueba comparar, crear, detalle archivado, recargar, editar y borrar.
+5. La guía de repetición humana indica Chrome/Narrador, versión, recorrido y
+   resultado; un check automático no se presenta como una lectura humana.
+
+La ejecución Windows del usuario ya superó la sonda SQLite v3 en 66873b8;
+se versiona su JSON sin volver a atribuir el fallo anterior del entorno como
+resultado vigente. Se actualizan entrega y API con el almacenamiento real.
