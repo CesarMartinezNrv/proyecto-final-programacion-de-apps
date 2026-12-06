@@ -25,6 +25,8 @@ SDK fijado, formato limpio, análisis sin incidencias, **44 pruebas aprobadas**,
 worker/WASM verificados y build web generado. Log completo en
 rol_b_20261206/check.txt. El cierre fallido de Chrome se conserva en
 rol_b_20261206/browser-error.txt.
+Se retiraron únicamente espacios al final de líneas de estos logs para mantener
+limpio el diff; no se cambian resultados, mensajes ni códigos de salida.
 
 Pruebas nuevas o ampliadas: app_database_test (migración con plan v2, fallo SQL,
 ID correcto), guide_regressions_test (copia con NASA real/actualización/reapertura),
@@ -67,3 +69,8 @@ checkout y política consultada; scopes completos no expuestos, detalle en docs/
 Los umbrales de la guía estaban por acordar. Se mantienen los ejemplos editables
 documentados por César en spec; no se inventan umbrales obligatorios ni se presenta
 esa elección como aprobación explícita del profesor o del compañero.
+
+Intento de publicación de B: git push -u origin codex/verificacion-rol-b terminó
+con código 1. sh/credential-manager falló con NtCreateDirectoryObject, acceso
+denegado (0xC0000022), y no pudo obtener autenticación. No se desactivó el hook
+ni se guardó ninguna credencial; la rama queda local hasta publicar desde CMD.
