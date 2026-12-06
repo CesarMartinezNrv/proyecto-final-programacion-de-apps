@@ -1,0 +1,13 @@
+Compiled 14,460,649 input bytes (9,029,555 characters source) to 289,254 characters JavaScript in 2.00 seconds
+Compiled 14,754,347 input bytes (9,323,253 characters source) to 325,294 characters JavaScript in 2.25 seconds
+Running build hooks...Running build hooks...Unhandled exception:
+Bad state: Chrome exited (-2147483645): 
+#0      main.<anonymous closure> (file:///C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/tool/verify_sqlite_web.dart:97:13)
+<asynchronous suspension>
+#1      Future.any.onValue (dart:async/future.dart:658:5)
+<asynchronous suspension>
+Exception: C:\Users\USER\Documents\Codex\2026-11-29\vera\work\revision-integracion\scripts\check-sqlite-web.ps1:12
+Line |
+  12 |  … ITCODE -ne 0) { throw 'La prueba de persistencia SQLite web falló.' }
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | La prueba de persistencia SQLite web falló.

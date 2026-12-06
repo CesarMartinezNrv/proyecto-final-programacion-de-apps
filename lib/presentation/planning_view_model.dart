@@ -27,7 +27,6 @@ class PlanningViewModel extends ChangeNotifier {
     final request = ++_request;
     city = selectedCity;
     activity = selectedActivity;
-    preferences = p;
     history = null;
     results = [];
     error = p.error;
@@ -38,8 +37,9 @@ class PlanningViewModel extends ChangeNotifier {
       final data = await climate.load(city);
       if (_disposed || request != _request) return;
       history = data;
+      preferences = p;
       results = compareMonths(data.months, p);
-    } on Exception {
+    } on Object {
       if (_disposed || request != _request) return;
       error = 'No se pudo cargar la comparación. Intenta de nuevo.';
     }
@@ -48,6 +48,15 @@ class PlanningViewModel extends ChangeNotifier {
   }
 
   SavedPlan draft(int month) {
+    if (history == null || loading) {
+      throw StateError('Primero confirma una comparación.');
+    }
+    final matches = results.where(
+      (r) => r.summary.month == month && r.score != null,
+    );
+    if (matches.length != 1) {
+      throw ArgumentError('El mes no tiene una comparación válida.');
+    }
     final d = history!.dataset;
     return SavedPlan(
       title: '${activity.label} en ${city.label}',
@@ -57,7 +66,18 @@ class PlanningViewModel extends ChangeNotifier {
       preferences: preferences,
       datasetId: d.id,
       downloadedAt: d.downloadedAt,
+      evidence: PlanEvidence.capture(d, matches.single.summary, preferences),
     );
+  }
+
+  void invalidateComparison() {
+    if (_disposed) return;
+    _request++;
+    history = null;
+    results = [];
+    loading = false;
+    error = null;
+    notifyListeners();
   }
 
   @override

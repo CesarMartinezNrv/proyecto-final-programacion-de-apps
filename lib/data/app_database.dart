@@ -18,7 +18,7 @@ class AppDatabase {
       min_temp REAL NOT NULL, max_temp REAL NOT NULL,
       rain REAL NOT NULL, wind REAL NOT NULL,
       dataset TEXT NOT NULL, downloaded TEXT NOT NULL,
-      rules TEXT NOT NULL, notes TEXT NOT NULL)
+      rules TEXT NOT NULL, notes TEXT NOT NULL, evidence_json TEXT)
   ''');
 
   Future<Database> _open() async {
@@ -26,7 +26,7 @@ class AppDatabase {
       return await factory.openDatabase(
         path,
         options: OpenDatabaseOptions(
-          version: 2,
+          version: 3,
           onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
           onCreate: (db, version) async {
             await db.execute('''
@@ -58,7 +58,13 @@ class AppDatabase {
             await _createPlans(db);
           },
           onUpgrade: (db, oldVersion, newVersion) async {
-            if (oldVersion < 2) await _createPlans(db);
+            if (oldVersion < 2) {
+              await _createPlans(db);
+            } else if (oldVersion < 3) {
+              await db.execute(
+                'ALTER TABLE plans ADD COLUMN evidence_json TEXT',
+              );
+            }
           },
           onDowngrade: (db, oldVersion, newVersion) async {
             throw StateError(

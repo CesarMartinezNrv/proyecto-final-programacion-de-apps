@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 
 (async () => {
   const base = process.env.AIRELIBRE_URL || 'http://127.0.0.1:8766';
-  const output = path.resolve('evidencias');
+  const output = path.resolve(process.env.AIRELIBRE_EVIDENCE_DIR || 'evidencias');
   await fs.mkdir(output, { recursive: true });
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 },
@@ -45,6 +45,10 @@ const assert = require('node:assert/strict');
     await button('Mis planes').click();
     await page.getByRole('group', { name: /^Demo: caminar en Quito / }).waitFor();
     await shot('planes');
+    await button('Ver detalle').click();
+    await page.getByText('Copia de la comparación · 2001–2024', { exact: true }).waitFor();
+    await shot('detalle-plan');
+    await button('Back').click();
     // New document, same browser profile and origin: production app reads SQLite.
     await enable();
     await button('Mis planes').click();
@@ -61,7 +65,7 @@ const assert = require('node:assert/strict');
     await page.getByText('Todavía no hay planes. Compara meses y guarda uno.', { exact: true }).waitFor();
     assert.deepEqual(errors, []);
     await fs.writeFile(path.join(output, 'web_ui_result.json'), JSON.stringify({
-      checkedAt: new Date().toISOString(), ok: true, flow: ['compare real bundled NASA', 'create', 'list', 'reload', 'edit', 'cancel deletion', 'delete'], pageErrors: errors,
+      checkedAt: new Date().toISOString(), ok: true, flow: ['compare real bundled NASA', 'create', 'list', 'archived detail', 'reload', 'edit', 'cancel deletion', 'delete'], pageErrors: errors,
     }, null, 2) + '\n');
     console.log('PASS: production build compare/create/read/reload/edit/cancel/delete; no page errors.');
   } catch (e) {

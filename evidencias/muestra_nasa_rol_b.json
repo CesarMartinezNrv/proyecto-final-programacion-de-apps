@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-06",
+  "input": "assets\\nasa\\quito.json",
+  "method": "Python Decimal on January 2001-2024 raw JSON; equal valid-year weights; not a human review",
+  "results": [
+    {
+      "parameter": "T2M",
+      "count": 24,
+      "mean": "17.23708333333333333333333333",
+      "expected_in_guide": "17.2370833333"
+    },
+    {
+      "parameter": "PRECTOTCORR",
+      "count": 24,
+      "mean": "4.632083333333333333333333333",
+      "expected_in_guide": "4.6320833333"
+    },
+    {
+      "parameter": "WS2M",
+      "count": 24,
+      "mean": "1.810416666666666666666666667",
+      "expected_in_guide": "1.8104166667"
+    }
+  ],
+  "units": {
+    "PRECTOTCORR": {
+      "units": "mm/day",
+      "longname": "Precipitation Corrected"
+    },
+    "T2M": {
+      "units": "C",
+      "longname": "Temperature at 2 Meters"
+    },
+    "WS2M": {
+      "units": "m/s",
+      "longname": "Wind Speed at 2 Meters"
+    }
+  },
+  "ok": true
+}

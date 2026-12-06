@@ -19,6 +19,7 @@ class _PlanningPageState extends State<PlanningPage> {
   final form = GlobalKey<FormState>();
   City city = City.quito;
   Activity activity = Activity.walking;
+  final drafts = <Activity, List<String>>{};
   final fields = List.generate(4, (_) => TextEditingController());
 
   @override
@@ -29,9 +30,16 @@ class _PlanningPageState extends State<PlanningPage> {
 
   void defaults() {
     final p = activity.defaults;
-    final values = [p.minTemperature, p.maxTemperature, p.maxRain, p.maxWind];
+    final values =
+        drafts[activity] ??
+        [
+          p.minTemperature,
+          p.maxTemperature,
+          p.maxRain,
+          p.maxWind,
+        ].map((v) => v.toString()).toList();
     for (var i = 0; i < fields.length; i++) {
-      fields[i].text = values[i].toString();
+      fields[i].text = values[i];
     }
   }
 
@@ -61,6 +69,7 @@ class _PlanningPageState extends State<PlanningPage> {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 800),
           child: ListView(
+            key: const PageStorageKey('comparison-scroll'),
             padding: const EdgeInsets.all(20),
             children: [
               const Text(
@@ -77,11 +86,21 @@ class _PlanningPageState extends State<PlanningPage> {
                       decoration: const InputDecoration(labelText: 'Ciudad'),
                       items: [
                         for (final c in City.values)
-                          DropdownMenuItem(value: c, child: Text(c.label)),
+                          DropdownMenuItem(
+                            value: c,
+                            child: Text(
+                              c.label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                       ],
                       onChanged: model.loading
                           ? null
-                          : (v) => setState(() => city = v!),
+                          : (v) => setState(() {
+                              city = v!;
+                              model.invalidateComparison();
+                            }),
                     ),
                     DropdownButtonFormField<Activity>(
                       initialValue: activity,
@@ -89,13 +108,24 @@ class _PlanningPageState extends State<PlanningPage> {
                       decoration: const InputDecoration(labelText: 'Actividad'),
                       items: [
                         for (final a in Activity.values)
-                          DropdownMenuItem(value: a, child: Text(a.label)),
+                          DropdownMenuItem(
+                            value: a,
+                            child: Text(
+                              a.label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                       ],
                       onChanged: model.loading
                           ? null
                           : (v) => setState(() {
+                              drafts[activity] = fields
+                                  .map((f) => f.text)
+                                  .toList();
                               activity = v!;
                               defaults();
+                              model.invalidateComparison();
                             }),
                     ),
                     for (var i = 0; i < fields.length; i++)
@@ -103,6 +133,7 @@ class _PlanningPageState extends State<PlanningPage> {
                         padding: const EdgeInsets.only(top: 12),
                         child: TextFormField(
                           controller: fields[i],
+                          onChanged: (_) => model.invalidateComparison(),
                           enabled: !model.loading,
                           keyboardType: const TextInputType.numberWithOptions(
                             decimal: true,
@@ -115,6 +146,7 @@ class _PlanningPageState extends State<PlanningPage> {
                               'Lluvia máxima (mm/día)',
                               'Viento máximo (m/s)',
                             ][i],
+                            errorMaxLines: 4,
                           ),
                           validator: (text) {
                             final n = double.tryParse(
@@ -150,12 +182,26 @@ class _PlanningPageState extends State<PlanningPage> {
                   'NASA POWER · $firstYear–$lastYear · descarga ${history.dataset.downloadedAt.toUtc().toIso8601String()}',
                 ),
                 if (history.notice != null) Text(history.notice!),
+                SelectableText(history.dataset.sourceUri.toString()),
+                if (history.months.every((m) => !m.hasAnyData))
+                  const Text(
+                    'Sin datos válidos para este período. No se clasifican los meses.',
+                  )
+                else if (model.results.every((m) => m.score == null))
+                  const Text(
+                    'Datos insuficientes: ningún mes tiene las tres variables requeridas.',
+                  ),
                 const Text(
                   'Afinidad: preferencias cumplidas (0–3), no probabilidad. Empates por orden del mes. Los históricos no son pronóstico ni garantía de seguridad. Expande cada mes para ver las reglas.',
                 ),
                 for (final result in model.results)
                   Card(
                     child: ExpansionTile(
+                      key: PageStorageKey((
+                        model.city,
+                        model.activity,
+                        result.summary.month,
+                      )),
                       title: Text(monthNames[result.summary.month - 1]),
                       subtitle: Text(
                         result.score == null
@@ -171,7 +217,7 @@ class _PlanningPageState extends State<PlanningPage> {
                             child: Text(reason),
                           ),
                         Text(
-                          'Cobertura temperatura: ${result.summary.temperatureYears}/24; lluvia: ${result.summary.rainYears}/24; viento: ${result.summary.windYears}/24 años.',
+                          'Cobertura temperatura: ${result.summary.temperatureYears}/${result.summary.expectedYears}; lluvia: ${result.summary.rainYears}/${result.summary.expectedYears}; viento: ${result.summary.windYears}/${result.summary.expectedYears} años.',
                         ),
                         if (result.score != null)
                           FilledButton.icon(

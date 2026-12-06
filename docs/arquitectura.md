@@ -88,7 +88,7 @@ Fuentes: [sqflite web](https://pub.dev/packages/sqflite_common_ffi_web),
 
 ```mermaid
 flowchart TD
-  Composition[main.dart] --> Database[AppDatabase v2]
+  Composition[main.dart] --> Database[AppDatabase v3]
   Comparison[PlanningPage: formulario y resultados] --> VM[PlanningViewModel]
   VM --> Climate[ClimateRepository]
   VM --> Rules[compareMonths: dominio puro]
@@ -109,8 +109,14 @@ La lista usa FutureBuilder para carga/error/vacío/listo; guardado bloquea doble
 clic, devuelve error recuperable y solo sale cuando termina la escritura.
 
 plans: id, title, city, activity, month, min_temp, max_temp, rain, wind,
-dataset, downloaded, rules, notes. El ID determina qué registro se modifica.
+dataset, downloaded, rules, notes, evidence_json. El ID determina qué registro se modifica.
 No lleva FK a climate_datasets: el plan conserva procedencia incluso si una
-importación posterior reemplaza los históricos. No guarda puntaje ni promete
-reconstruir exactamente mediciones antiguas; sí conserva preferencias y versión
-de reglas. No existe backend propio, login ni sincronización entre dispositivos.
+importación posterior reemplaza los históricos. evidence_json contiene una copia
+versionada de medias, conteos, puntuación, período, URL, API y coordenadas; no se
+modifica al editar título/notas. PlanEvidence es dominio inmutable y la codificación
+JSON pertenece al repositorio de datos. La migración 2→3 añade esa columna
+nullable; las filas antiguas quedan sin copia, identificadas en el detalle, y
+las nuevas la requieren. La migración 1→3 crea plans directamente en su forma
+vigente. Las tablas del contrato climático no cambian. Editar el contexto exige
+crear otro plan; el repositorio protege esta condición dentro de una transacción.
+No existe backend propio, login ni sincronización entre dispositivos.

@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 class TestPlans implements PlanRepository {
   final rows = <int, SavedPlan>{};
   int next = 0;
+  int deleteCalls = 0;
   @override
   Future<List<SavedPlan>> list() async => rows.values.toList();
   @override
@@ -24,12 +25,15 @@ class TestPlans implements PlanRepository {
       datasetId: p.datasetId,
       downloadedAt: p.downloadedAt,
       notes: p.notes,
+      rules: p.rules,
+      evidence: p.evidence,
     );
     return id;
   }
 
   @override
   Future<void> delete(int id) async {
+    deleteCalls++;
     rows.remove(id);
   }
 }
@@ -66,12 +70,20 @@ void main() {
             .first,
       );
       expect(find.textContaining('NASA POWER · 2001–2024'), findsOneWidget);
-      final tile = find.byType(ExpansionTile).first;
-      await tester.ensureVisible(tile);
+      final tile = find.widgetWithText(ExpansionTile, 'Junio');
+      await tester.scrollUntilVisible(
+        tile,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(tile);
       await tester.pumpAndSettle();
-      final save = find.widgetWithText(FilledButton, 'Guardar plan').first;
-      await tester.ensureVisible(save);
+      final save = find.widgetWithText(FilledButton, 'Guardar plan');
+      await tester.scrollUntilVisible(
+        save,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(save);
       await tester.pumpAndSettle();
       await tester.enterText(
@@ -102,11 +114,13 @@ void main() {
       await tester.tap(find.text('Cancelar'));
       await tester.pumpAndSettle();
       expect(plans.rows.length, 1);
+      expect(plans.deleteCalls, 0);
       await tester.tap(find.text('Eliminar'));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(FilledButton, 'Eliminar'));
       await tester.pumpAndSettle();
       expect(plans.rows, isEmpty);
+      expect(plans.deleteCalls, 1);
       expect(find.textContaining('Todavía no hay planes'), findsOneWidget);
     },
   );

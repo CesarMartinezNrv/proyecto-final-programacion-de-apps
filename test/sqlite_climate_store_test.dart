@@ -78,13 +78,13 @@ void main() {
         ],
       );
       await store.replace(nullable);
-      expect(await (await database.connection).getVersion(), 2);
+      expect(await (await database.connection).getVersion(), 3);
       await database.close();
       expect(await File(path).exists(), isTrue);
       database = AppDatabase(databaseFactoryFfi, path: path);
       store = SqliteClimateDatasetStore(database);
       sameDataset((await store.read(City.quito))!, nullable);
-      expect(await (await database.connection).getVersion(), 2);
+      expect(await (await database.connection).getVersion(), 3);
     },
   );
 
@@ -182,14 +182,14 @@ void main() {
 
   test('base más reciente se rechaza sin borrar datos', () async {
     await store.replace(await bundled(City.quito));
-    await (await database.connection).setVersion(3);
+    await (await database.connection).setVersion(4);
     await database.close();
     database = AppDatabase(databaseFactoryFfi, path: path);
     store = SqliteClimateDatasetStore(database);
     await expectLater(store.read(City.quito), throwsStateError);
     final newer = await databaseFactoryFfi.openDatabase(path);
     try {
-      expect(await newer.getVersion(), 3);
+      expect(await newer.getVersion(), 4);
       expect(
         (await newer.rawQuery('SELECT COUNT(*) AS n FROM climate_observations'))
             .single['n'],

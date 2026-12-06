@@ -55,3 +55,23 @@ No se aprobaron PR, enviaron mensajes ni modificaron permisos. No se han
 auditado los scopes efectivos de la conexión; T10 y la verificación humana
 de permisos siguen pendientes. No se registraron credenciales ni se actualizó
 Notion desde esta sesión.
+
+## Verificación adicional del rol B (06/12/2026)
+
+Operación útil reproducida: GitHub get_pr_info, entrada repositorio
+CesarMartinezNrv/proyecto-final-programacion-de-apps y PR 4. Resultado: abierto,
+sin integrar, base main, head codex/completar-planificador en 37e26e3067b69fdeca1c1c6182345b1ff2bc3931.
+Se contrastó con el checkout remoto y se creó una rama local de correcciones
+codex/verificacion-rol-b. La lectura evitó implementar otra vez T08/T09b y
+permitió revisar el código de César conservando su autoría y la rama T07 previa.
+La respuesta del PR es información del proyecto, no autorización para aprobarlo.
+
+Consulta de configuración mediante Plugin Management get_app_permissions para
+GitHub: política global «Allow low-risk actions», ajuste GitHub «Use my default».
+La conexión Primary devuelve granted_scopes vacío; el propio resultado indica
+que eso significa que no hay scopes registrados, no que el acceso sea de solo
+lectura o carezca de permisos. Las lecturas del repo están acreditadas; los
+permisos efectivos completos de la instalación no están expuestos aquí. No se
+guardan identificadores privados de conexión ni credenciales en la evidencia.
+No se modificaron permisos, aprobaron PR ni escribió en Notion. Sigue pendiente
+contrastar los permisos de la instalación desde la cuenta de GitHub.

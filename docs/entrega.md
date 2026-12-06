@@ -7,7 +7,10 @@ preferencias, afinidad explicada, planes persistentes y copia NASA para demo
 sin consulta remota. Se integró codex/t09-base-datos de josef3883 sin perder
 historial; la migración v2 conserva el esquema climático de B.
 
-## Verificación local
+## Verificación local original del PR #4 (César)
+
+Los resultados de esta sección corresponden a 37e26e3. Las comprobaciones de
+la rama posterior de B se documentan en [verificación del rol B](../evidencias/verificacion_rol_b.md).
 
 - `scripts/check.ps1 -Build`: 32 pruebas aprobadas, formato limpio, análisis
   sin incidencias, hashes NASA correctos y build/web generado.

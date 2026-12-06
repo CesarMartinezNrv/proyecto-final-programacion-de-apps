@@ -12,40 +12,47 @@ class PlansPage extends StatefulWidget {
 
 class _PlansPageState extends State<PlansPage> {
   late Future<List<SavedPlan>> pending = widget.repository.list();
+  bool removing = false;
   void reload() => setState(() {
     pending = widget.repository.list();
   });
 
   Future<void> remove(SavedPlan plan) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('¿Eliminar plan?'),
-        content: Text(plan.title),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Eliminar'),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true || !mounted) return;
+    if (removing) return;
+    setState(() => removing = true);
     try {
-      await widget.repository.delete(plan.id!);
-      if (mounted) reload();
-    } on Exception {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('No se pudo eliminar. Intenta de nuevo.'),
-          ),
-        );
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('¿Eliminar plan?'),
+          content: Text(plan.title),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Eliminar'),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true || !mounted) return;
+      try {
+        await widget.repository.delete(plan.id!);
+        if (mounted) reload();
+      } on Object {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('No se pudo eliminar. Intenta de nuevo.'),
+            ),
+          );
+        }
       }
+    } finally {
+      if (mounted) setState(() => removing = false);
     }
   }
 
@@ -112,6 +119,15 @@ class _PlansPageState extends State<PlansPage> {
                             spacing: 12,
                             children: [
                               TextButton.icon(
+                                icon: const Icon(Icons.description_outlined),
+                                label: const Text('Ver detalle'),
+                                onPressed: () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => PlanDetailsPage(plan: p),
+                                  ),
+                                ),
+                              ),
+                              TextButton.icon(
                                 icon: const Icon(Icons.edit_outlined),
                                 label: const Text('Editar'),
                                 onPressed: () async {
@@ -129,7 +145,7 @@ class _PlansPageState extends State<PlansPage> {
                               TextButton.icon(
                                 icon: const Icon(Icons.delete_outline),
                                 label: const Text('Eliminar'),
-                                onPressed: () => remove(p),
+                                onPressed: removing ? null : () => remove(p),
                               ),
                             ],
                           ),
@@ -144,6 +160,96 @@ class _PlansPageState extends State<PlansPage> {
       },
     ),
   );
+}
+
+class PlanDetailsPage extends StatelessWidget {
+  const PlanDetailsPage({super.key, required this.plan});
+  final SavedPlan plan;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = plan.evidence;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Detalle del plan')),
+      body: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 800),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    plan.title,
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  '${plan.city.label} · ${plan.activity.label} · ${monthNames[plan.month - 1]}',
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Preferencias: ${plan.preferences.minTemperature}–${plan.preferences.maxTemperature} °C; '
+                  'lluvia ≤ ${plan.preferences.maxRain} mm/día; viento ≤ ${plan.preferences.maxWind} m/s.',
+                ),
+                const SizedBox(height: 12),
+                if (e == null)
+                  const Text(
+                    'Plan anterior sin copia de las mediciones. No se rellenan con datos actuales. '
+                    'Crea otro desde una comparación para conservar sus valores.',
+                  )
+                else ...[
+                  Text(
+                    'Copia de la comparación · ${e.periodStart}–${e.periodEnd}',
+                  ),
+                  Text('${e.score}/3 preferencias cumplidas'),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Temperatura: ${e.summary.temperatureC} °C · '
+                    '${e.summary.temperatureYears}/${e.summary.expectedYears} años',
+                  ),
+                  Text(
+                    'Lluvia: ${e.summary.rainMmPerDay} mm/día · '
+                    '${e.summary.rainYears}/${e.summary.expectedYears} años',
+                  ),
+                  Text(
+                    'Viento: ${e.summary.windMps} m/s · '
+                    '${e.summary.windYears}/${e.summary.expectedYears} años',
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Estos valores se conservaron al guardar el plan. Actualizar NASA no los recalcula.',
+                  ),
+                  SelectableText(e.sourceUri.toString()),
+                  Text(
+                    'API ${e.apiVersion} · Coordenadas: ${e.gridLatitude}, ${e.gridLongitude}',
+                  ),
+                ],
+                const SizedBox(height: 12),
+                Text('Conjunto: ${plan.datasetId}'),
+                Text(
+                  'Descarga: ${plan.downloadedAt.toUtc().toIso8601String()} (UTC)',
+                ),
+                Text('Reglas: ${plan.rules}'),
+                if (plan.notes.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  Text('Notas: ${plan.notes}'),
+                ],
+                const SizedBox(height: 16),
+                const Text(
+                  'Históricos, no pronóstico diario ni garantía de seguridad.',
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class PlanEditorPage extends StatefulWidget {
@@ -174,7 +280,7 @@ class _PlanEditorPageState extends State<PlanEditorPage> {
   }
 
   Future<void> save() async {
-    if (!form.currentState!.validate()) return;
+    if (saving || !form.currentState!.validate()) return;
     setState(() {
       saving = true;
       error = null;
@@ -193,6 +299,7 @@ class _PlanEditorPageState extends State<PlanEditorPage> {
           downloadedAt: p.downloadedAt,
           rules: p.rules,
           notes: notes.text,
+          evidence: p.evidence,
         ),
       );
       if (mounted) {
@@ -201,7 +308,7 @@ class _PlanEditorPageState extends State<PlanEditorPage> {
         );
         Navigator.pop(context);
       }
-    } on Exception {
+    } on Object {
       if (mounted) {
         setState(() {
           saving = false;
@@ -233,15 +340,9 @@ class _PlanEditorPageState extends State<PlanEditorPage> {
                 validator: (v) =>
                     v == null || v.trim().isEmpty ? 'Escribe un título.' : null,
               ),
-              DropdownButtonFormField<int>(
-                initialValue: month,
-                isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Mes del plan'),
-                items: [
-                  for (var i = 1; i <= 12; i++)
-                    DropdownMenuItem(value: i, child: Text(monthNames[i - 1])),
-                ],
-                onChanged: saving ? null : (v) => setState(() => month = v!),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Text('Mes de la comparación: ${monthNames[month - 1]}'),
               ),
               TextFormField(
                 controller: notes,
@@ -254,7 +355,7 @@ class _PlanEditorPageState extends State<PlanEditorPage> {
                 ),
               ),
               const Text(
-                'Se conserva el conjunto y las preferencias de la comparación original. Cambiar el mes no recalcula afinidad; para otras preferencias crea un plan desde una nueva comparación.',
+                'Se conservan el mes, las preferencias y los datos de la comparación original. Para otro mes, ciudad o actividad, crea un plan desde una nueva comparación.',
               ),
               if (error != null)
                 Semantics(liveRegion: true, child: Text(error!)),

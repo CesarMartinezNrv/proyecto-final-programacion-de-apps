@@ -5,7 +5,7 @@
 Flujo implementado: consultar históricos NASA POWER 2001–2024 de Quito,
 Guayaquil y Cuenca, elegir caminar/ciclismo/picnic, ajustar preferencias,
 comparar los 12 meses con razones y guardar, listar, editar y eliminar planes.
-SQLite conserva datos y planes en el navegador; migración v1→v2 sin borrar
+SQLite conserva datos y planes en el navegador; migraciones v1/v2→v3 sin borrar
 históricos. Integra la base de josef3883 y completa el flujo con ayuda de Codex.
 
 [Cómo funciona y cómo defenderlo](docs/como_funciona.md) ·

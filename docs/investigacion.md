@@ -69,6 +69,13 @@ aparecía `type double is not a subtype of bool?`. Se dio clave propia a procede
 por ciudad; el mismo caso pasó. También se corrigió un const inválido de Semantics
 detectado por analyze.
 
-Validación humana de B: recorrer consulta con lector, cambiar ciudad y variable,
+Actualización de B (06/12/2026): el usuario informó que probó Narrador en Windows
+y que leía textos desordenados y omitía contenido. Es un hallazgo abierto,
+no una validación satisfactoria. No se dispone de navegador/versión y recorrido
+exactos para reproducirlo. Las nuevas pruebas de comparación y detalle a 320 px
+y 200% comprueban disposición, no que ese problema de lectura esté corregido.
+El apartado anterior describe las comprobaciones originales de A.
+
+Para repetir la validación humana de B: recorrer consulta con lector, cambiar ciudad y variable,
 escuchar encabezados/unidades/cobertura y repetir con texto grande. Registrar
 dispositivo, lector y resultados reales; no marcar revisado antes de hacerlo.

@@ -89,6 +89,41 @@ Herramienta: Codex. Tarea: estructura Flutter inicial, guía de PR, scripts loca
 
 Verificación: registrar resultados reales de análisis, pruebas y compilación en evidencias/preparacion.md.
 
+## Revisión y correcciones del rol B · 06/12/2026
+
+Solicitud de josef3883: avanzar según la guía proporcionada, sin inventar
+requisitos y conservando la decisión de no integrar aún. Herramientas: Codex,
+terminal, conector GitHub y consulta de permisos del cliente. No se usaron
+subagentes ni se publicaron mensajes o cambios en Notion.
+
+Se descubrió el PR #4 de César antes de duplicar T08/T09b. La rama de revisión
+parte de 37e26e3, conserva esa autoría y no sustituye codex/t07-preferencias,
+que sigue local con la implementación anterior de B. Se escribió primero
+el alcance de corrección en spec (commit e6ba77a). Se mantienen los ejemplos
+editables definidos en el PR #4; la guía no fija valores numéricos definitivos.
+No se presentan como umbrales NASA ni como límites de seguridad.
+
+Hallazgos sustantivos:
+
+1. Durante la implementación de la copia, la prueba de reapertura dio
+   Expected: not null / Actual: null: el repositorio aún descartaba evidence.
+   Se añadió su persistencia versionada, migración no destructiva y prueba
+   con actualización climática y reapertura del archivo real.
+2. Las razones originales redondeaban a dos decimales aunque comparaban la
+   precisión original: 4.0001 podía explicarse como 4.00 incumpliendo máximo 4.
+   Se conserva el valor decisivo y se prueban ambos lados de cada límite.
+3. El repositorio lanza StateError al editar un ID que desapareció; la vista
+   capturaba solo Exception y podía permanecer en Guardando. Se controla el
+   error, conserva texto y permite reintento; prueba de widget con StateError.
+4. Editar preferencias dejaba visibles resultados de otra entrada. Ahora
+   invalida consulta y solicitudes pendientes; se prueba edición y orden de
+   respuestas. El contexto y copia de un plan ya guardado son inmutables.
+
+También se controla guardado duplicado antes de que el botón se redibuje y se
+prueba que Cancelar borrado produzca cero llamadas de eliminación. No se
+añadieron dependencias. Resultados y límites actuales en
+evidencias/verificacion_rol_b.md, diferenciados de las evidencias previas de A.
+
 Incidencias reales de preparación: el wrapper de Flutter de Windows no respondió en este entorno; la herramienta instalada sí respondió al invocarse con el Dart SDK y su snapshot. Se añadió scripts/flutter.ps1 para esa invocación sin modificar el SDK.
 
 Durante la edición, el agente propuso un parche con contexto que no coincidía con la plantilla Flutter y fue rechazado; leyó el archivo exacto y corrigió el parche antes de aplicarlo.

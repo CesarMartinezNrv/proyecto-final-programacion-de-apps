@@ -105,8 +105,14 @@ Future<void> main() async {
     }
     final version = (await db.rawQuery('PRAGMA user_version'))
         .single['user_version'];
-    require(version == 2, 'schema version 2');
+    require(version == 3, 'schema version 3');
     final plans = SqlitePlanRepository(database);
+    final planSource = (await store.read(City.quito))!;
+    final evidence = PlanEvidence.capture(
+      planSource,
+      summarizeMonths(planSource.observations)[7],
+      Activity.walking.defaults,
+    );
     if (phase == 'write') {
       for (final p in await plans.list()) {
         await plans.delete(p.id!);
@@ -119,7 +125,8 @@ Future<void> main() async {
           month: 8,
           preferences: Activity.walking.defaults,
           datasetId: 'quito-power-2001-2024',
-          downloadedAt: DateTime.utc(2026, 12, 6),
+          downloadedAt: planSource.downloadedAt,
+          evidence: evidence,
         ),
       );
     }
@@ -130,6 +137,13 @@ Future<void> main() async {
           saved.single.month == 8,
       'plan persists across browsers',
     );
+    require(
+      saved.single.evidence?.summary.temperatureC ==
+              evidence.summary.temperatureC &&
+          saved.single.evidence?.score == evidence.score &&
+          saved.single.evidence?.sourceUri == evidence.sourceUri,
+      'archived comparison persists across browsers',
+    );
     if (phase == 'read') {
       final p = saved.single;
       await plans.save(
@@ -138,13 +152,19 @@ Future<void> main() async {
           title: 'Editado en navegador',
           city: p.city,
           activity: p.activity,
-          month: 9,
+          month: p.month,
           preferences: p.preferences,
           datasetId: p.datasetId,
           downloadedAt: p.downloadedAt,
+          evidence: p.evidence,
+          rules: p.rules,
         ),
       );
-      require((await plans.list()).single.month == 9, 'edit plan');
+      require(
+        (await plans.list()).single.month == 8 &&
+            (await plans.list()).single.title == 'Editado en navegador',
+        'edit title, preserve month',
+      );
       await plans.delete(p.id!);
       require((await plans.list()).isEmpty, 'delete plan');
     }
@@ -153,6 +173,7 @@ Future<void> main() async {
       'observations': count,
       'schema': version,
       'plans': 'PASS',
+      'archivedComparison': 'PASS',
     });
   } catch (error, stack) {
     report.addAll({'ok': false, 'error': '$error', 'stack': '$stack'});

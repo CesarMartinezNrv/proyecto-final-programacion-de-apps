@@ -69,8 +69,10 @@ Fuentes: [límites web](https://pub.dev/packages/sqflite_common_ffi_web),
 | Título/notas | 1–100 y hasta 2000 caracteres; Text de Flutter y parámetros SQL | Datos locales sin cifrado ni autenticación; usar ejemplos sin información personal |
 | Identidad del registro | UPDATE/DELETE por id con whereArgs; guardar no reemplaza otro ID | Se rechaza actualizar un ID inexistente |
 | Eliminación accidental | Diálogo explícito; Cancelar no llama al repositorio | No hay papelera tras confirmar |
-| Migración | Versión 2 añade plans y conserva tablas climáticas; downgrade rechazado | No es backup ante eliminación del perfil |
-| Conjunto reemplazado | Plan conserva ID, descarga, reglas y preferencias | No archiva todas las versiones de mediciones |
+| Migración | v3 añade evidence_json en la transacción de apertura; pruebas 1→3 y 2→3, downgrade rechazado | No es backup ante eliminación del perfil; planes antiguos sin evidencia se identifican |
+| Conjunto reemplazado | Plan conserva copia de valores, conteos, puntuación, período y procedencia; edición solo de título/notas | No archiva todos los conjuntos NASA; solo lo usado por cada plan |
+| Fallo al editar un plan | UPDATE por ID en transacción; un trigger que aborta deja registro y copia intactos | La UI conserva el texto y permite reintentar; no garantiza disponibilidad del almacenamiento |
+| Respuesta atrasada o selección editada | Invalidación de comparación y contador de solicitudes en ViewModel | No equivale a verificar calidad de los datos externos |
 
 SQLite web 1.3.2 y sqlite3 3.9.3: worker recompilado desde el paquete oficial con
 el lockfile del proyecto. WASM oficial de
@@ -85,3 +87,10 @@ El único aviso retornado es GHSA-4rgh-jx4f-qfcq de http anterior a 0.13.3;
 la versión utilizada es 1.6.0. Los otros endpoints no devolvieron avisos.
 Esto no certifica ausencia de vulnerabilidades ni es auditoría del navegador.
 Las versiones permanecen bloqueadas; no se actualiza el SDK fuera del contrato.
+
+La sesión de B repitió la consulta de las 54 versiones el 06/12/2026, con cero
+errores y el mismo aviso histórico de http no aplicable a 1.6.0. Se conservaron
+las respuestas en dependencias_cierre.json; no se añadieron paquetes para estas
+correcciones. La comprobación de permisos registrada en docs/mcp.md muestra
+la política del cliente; la herramienta no expone scopes efectivos de GitHub.
+No se declara mínimo privilegio verificado ni se amplían accesos.

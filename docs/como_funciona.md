@@ -37,14 +37,17 @@ para recuperar los mismos planes. No abrir index.html como file://.
    exactamente esos valores y presenta los meses ordenados.
 4. Expandir un mes: leer qué cumple, qué no, valores, umbrales y cobertura.
 5. **Guardar plan**: escribir título y notas; confirmar Guardar cambios.
-6. **Mis planes**: consultar lo guardado, editar título/mes/notas o eliminar.
+6. **Mis planes**: abrir Ver detalle, editar título/notas o eliminar.
    Cancelar el diálogo de eliminación conserva el registro.
 7. Recargar el navegador: SQLite conserva los planes del mismo origen y perfil.
 
 Los formularios aceptan coma o punto decimal. Los valores iniciales de cada
 actividad son ejemplos editables. Para cambiar ciudad, actividad o preferencias
-de un plan, crear otro desde una nueva comparación. Editar su mes no recalcula
-afinidad ni lo convierte en una fecha de pronóstico.
+o mes de un plan, crear otro desde una nueva comparación. El detalle conserva
+las medias, cobertura, puntuación y procedencia originales aunque NASA se actualice.
+Los planes antiguos sin esa copia lo indican; no se rellenan con datos actuales.
+Los borradores de preferencias por actividad se conservan mientras está abierta
+la pantalla. Editar la selección o el texto retira los resultados hasta comparar de nuevo.
 
 ## Cómo se calculan los históricos
 
@@ -72,7 +75,8 @@ Ejemplo didáctico, no medición NASA: con preferencias 18–26 °C, 3 mm/día y
 4 m/s, un mes con 22 °C, 2 mm/día y 5 m/s cumple temperatura y lluvia: 2/3.
 No significa 67 % de probabilidad de buen clima. Se ordena por puntaje
 descendente y, ante empate, por número del mes. Si falta una variable no se
-clasifica. Las reglas usan precisión original, aunque las razones redondean.
+clasifica. Las reglas y las razones usan la precisión original; 4.0001 m/s
+no se muestra como 4.00 si el máximo es 4 m/s. Se conserva la cobertura parcial.
 
 La función `compareMonths` en `lib/domain/planning.dart` hace este cálculo
 sin Flutter, red ni SQLite. Esto permite probar límites y empates directamente.
@@ -87,7 +91,7 @@ sin Flutter, red ni SQLite. Esto permite probar límites y empates directamente.
 | lib/data/nasa_api.dart | Petición HTTP con timeout al endpoint NASA |
 | lib/data/nasa_parser.dart | Valida unidades, período, datos y procedencia |
 | lib/data/climate_repository_impl.dart | Decide usar SQLite, copia incluida o actualización |
-| lib/data/app_database.dart | Esquema SQLite y migración de versión 1 a 2 |
+| lib/data/app_database.dart | Esquema SQLite y migraciones de versiones 1/2 a 3 |
 | lib/data/sqlite_climate_dataset_store.dart | Importación atómica de históricos; aporte de B |
 | lib/data/sqlite_plan_repository.dart | Crear, listar, actualizar y borrar con parámetros |
 | lib/presentation/*view_model.dart | Estado asíncrono y conexión con las reglas |
@@ -115,6 +119,9 @@ Pruebas clave: `planning_test.dart` (límites, empates, faltantes),
 `app_database_test.dart` (persistencia real, ID, SQL como texto y migración),
 `planning_flow_test.dart` (flujo de pantallas), `sqlite_climate_store_test.dart`
 (rollback y procedencia), más las pruebas climáticas y de accesibilidad de A.
+`guide_regressions_test.dart` verifica que actualizar NASA y reabrir no cambie
+el plan; `planning_resilience_test.dart` prueba errores, respuestas atrasadas y
+texto grande. Estas comprobaciones no acreditan que Narrador lea correctamente.
 
 ## Guion para explicar en la defensa
 

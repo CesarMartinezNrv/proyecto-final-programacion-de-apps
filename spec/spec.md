@@ -82,6 +82,9 @@ para el curso. Ninguna prueba automatizada acredita estas revisiones.
 
 ## Cierre funcional solicitado por César (06/12/2026)
 
+Registro de la implementación original del PR #4. Las decisiones de edición,
+redondeo y almacenamiento quedan sustituidas por la verificación de B al final.
+
 El usuario solicita completar toda la parte faltante. Se implementan T07–T09
 con ayuda de Codex, sin atribuir estas modificaciones al compañero.
 
