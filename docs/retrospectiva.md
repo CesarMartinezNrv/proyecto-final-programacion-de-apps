@@ -26,7 +26,9 @@ Se mantuvo el alcance original; sin login, mapas, pagos o chatbot.
 ## Límites y próximos pasos
 
 El navegador puede borrar almacenamiento; no hay sincronización ni backups.
-El plan conserva procedencia/preferencias, no cada versión de los datos.
+El plan nuevo conserva la copia de medias, cobertura y procedencia utilizadas;
+no se archivan todos los conjuntos NASA. La migración v3 conserva planes
+antiguos sin inventar una copia que no tenían y los identifica en su detalle.
 Falta resolver y verificar humanamente el hallazgo de Narrador registrado por B;
 las pruebas de accesibilidad de A no lo cierran. APK no validado.
 La revisión cruzada, release en main y defensa requieren participación real de

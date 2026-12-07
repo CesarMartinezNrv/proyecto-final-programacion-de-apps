@@ -174,9 +174,12 @@ class _PlanningPageState extends State<PlanningPage> {
               if (model.error != null)
                 Semantics(liveRegion: true, child: Text(model.error!)),
               if (model.history case final history?) ...[
-                Text(
-                  'Resultados: ${model.city.label} · ${model.activity.label}',
-                  style: Theme.of(context).textTheme.titleLarge,
+                Semantics(
+                  header: true,
+                  child: Text(
+                    'Resultados: ${model.city.label} · ${model.activity.label}',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
                 ),
                 Text(
                   'NASA POWER · $firstYear–$lastYear · descarga ${history.dataset.downloadedAt.toUtc().toIso8601String()}',

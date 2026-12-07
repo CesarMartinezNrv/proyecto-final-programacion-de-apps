@@ -76,6 +76,32 @@ exactos para reproducirlo. Las nuevas pruebas de comparación y detalle a 320 px
 y 200% comprueban disposición, no que ese problema de lectura esté corregido.
 El apartado anterior describe las comprobaciones originales de A.
 
+### Correcciones posteriores al PR #5
+
+Se verificó en la documentación oficial que Flutter web expone Semantics al DOM
+después de activar un botón invisible, o si el programa solicita ensureSemantics.
+La API está presente en el SDK 3.47.1 instalado; no se usan las mejoras que la
+documentación actual reserva a Flutter 3.50. AppSemantics mantiene ese recurso
+desde la raíz web, incluso mientras abre SQLite, y libera únicamente su handle
+al desmontarse. Las pruebas verifican disponibilidad inicial y convivencia con
+otro cliente. Inicio y resultados de comparación tienen encabezado semántico.
+
+Se añadió flutter_localizations del mismo SDK para que controles Material se
+anuncien en español. Una prueba real dio Expected Atrás / Actual Back antes
+del cambio; después verifica Atrás y la navegación. intl 0.20.3 es la única
+dependencia hosted añadida: revisión y licencia en docs/seguridad.md.
+El flujo de producción actualizado ya no pulsa Enable accessibility para iniciar
+la prueba. Que ese flujo esté preparado no significa que haya pasado; los
+resultados reales de la nueva versión se registran por separado.
+
+Estas correcciones atienden dos problemas comprobables. No se afirma que sean
+la causa completa de la lectura desordenada reportada, ni que Narrador ya lea
+todo correctamente. El usuario confirmó Chrome y no recuerda el texto exacto.
+Repetición preparada en [prueba de Narrador](prueba_narrador.md).
+
+Fuentes: [activación web](https://docs.flutter.dev/ui/accessibility/web-accessibility),
+[lifetime del handle](https://api.flutter.dev/flutter/semantics/SemanticsBinding/ensureSemantics.html).
+
 Para repetir la validación humana de B: recorrer consulta con lector, cambiar ciudad y variable,
 escuchar encabezados/unidades/cobertura y repetir con texto grande. Registrar
 dispositivo, lector y resultados reales; no marcar revisado antes de hacerlo.

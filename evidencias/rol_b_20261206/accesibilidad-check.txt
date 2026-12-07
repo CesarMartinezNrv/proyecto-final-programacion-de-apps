@@ -1,0 +1,116 @@
+
+Versión del SDK
+
+Integridad de datos NASA
+quito: SHA-256 correcto; 288 meses por variable.
+guayaquil: SHA-256 correcto; 288 meses por variable.
+cuenca: SHA-256 correcto; 288 meses por variable.
+
+Dependencias
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+Formato
+Formatted 34 files (0 changed) in 0.35 seconds.
+
+Análisis
+Analyzing revision-integracion...
+No issues found! (ran in 23.5s)
+
+Pruebas y cobertura
+00:00 +0: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart
+00:00 +0: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_database_test.dart: migration v2 to v3 preserves legacy plans without inventing evidence
+00:00 +0 -1: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/climate_repository_test.dart [E]
+  Failed to load "C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/climate_repository_test.dart":
+  Unexpected end of input (at character 1)
+
+  ^
+
+00:01 +1 -1: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:01 +2 -1: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: false
+  Actual: <true>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart:12:7)
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart line 12
+The test description was:
+  expone el encabezado inicial sin activar accesibilidad manualmente
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +3 -1: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:01 +3 -2: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +3 -2: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente [E]
+  Test failed. See exception logs above.
+  The test description was: expone el encabezado inicial sin activar accesibilidad manualmente
+
+00:02 +3 -3: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/guide_regressions_test.dart [E]
+  Failed to load "C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/guide_regressions_test.dart":
+  Unexpected end of input (at character 1)
+
+  ^
+
+00:02 +4 -3: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:02 +5 -3: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:03 +5 -4: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_view_model_test.dart [E]
+  Failed to load "C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_view_model_test.dart":
+  Unexpected end of input (at character 1)
+
+  ^
+
+00:06 +6 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:06 +7 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:06 +8 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:08 +9 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:08 +10 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:09 +11 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:13 +12 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:13 +13 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:13 +14 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:15 +15 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:16 +16 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:16 +17 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:16 +18 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:16 +19 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:16 +20 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:17 +21 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:17 +21 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/sqlite_climate_store_test.dart: base más reciente se rechaza sin borrar datos
+error Bad state: La base requiere una versión más reciente de la app. during open, closing...
+00:17 +22 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:17 +23 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:17 +24 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:17 +25 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:18 +26 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:19 +27 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:19 +28 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:19 +29 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:20 +30 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:20 +31 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_resilience_test.dart: editing preferences removes old results and blocks saving until compared again
+00:21 +32 -4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_resilience_test.dart: archived detail is readable at 320px and 200 percent text scale
+00:22 +33 -4: Some tests failed.
+
+Failing tests:
+  C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+  C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/climate_repository_test.dart: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/climate_repository_test.dart
+  C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/guide_regressions_test.dart: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/guide_regressions_test.dart
+  C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_view_model_test.dart: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_view_model_test.dart
+Exception: C:\Users\USER\Documents\Codex\2026-11-29\vera\work\revision-integracion\scripts\check.ps1:11
+Line |
+  11 |  … $LASTEXITCODE -ne 0) { throw "$Label falló (código $LASTEXITCODE)." }
+     |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Pruebas y cobertura falló (código -1073741816).

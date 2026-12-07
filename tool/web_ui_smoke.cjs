@@ -21,8 +21,10 @@ const assert = require('node:assert/strict');
   const button = name => page.getByRole('button', { name, exact: true });
   const enable = async () => {
     await page.goto(base);
-    await button('Enable accessibility').dispatchEvent('click');
+    // The production bootstrap must expose semantics without the hidden opt-in.
     await button('Comparar meses').waitFor();
+    assert.equal(await page.locator('html').getAttribute('lang'), 'es');
+    await page.getByRole('heading', { name: 'Planifica tu próxima actividad', exact: true }).waitFor();
   };
   try {
     await enable();
@@ -41,14 +43,14 @@ const assert = require('node:assert/strict');
     await shot('guardar-plan');
     await button('Guardar cambios').click();
     await page.getByRole('heading', { name: 'Comparar meses', exact: true }).waitFor();
-    await button('Back').click();
+    await button('Atrás').click();
     await button('Mis planes').click();
     await page.getByRole('group', { name: /^Demo: caminar en Quito / }).waitFor();
     await shot('planes');
     await button('Ver detalle').click();
     await page.getByText('Copia de la comparación · 2001–2024', { exact: true }).waitFor();
     await shot('detalle-plan');
-    await button('Back').click();
+    await button('Atrás').click();
     // New document, same browser profile and origin: production app reads SQLite.
     await enable();
     await button('Mis planes').click();
@@ -65,7 +67,7 @@ const assert = require('node:assert/strict');
     await page.getByText('Todavía no hay planes. Compara meses y guarda uno.', { exact: true }).waitFor();
     assert.deepEqual(errors, []);
     await fs.writeFile(path.join(output, 'web_ui_result.json'), JSON.stringify({
-      checkedAt: new Date().toISOString(), ok: true, flow: ['compare real bundled NASA', 'create', 'list', 'archived detail', 'reload', 'edit', 'cancel deletion', 'delete'], pageErrors: errors,
+      checkedAt: new Date().toISOString(), ok: true, automaticSemantics: true, locale: 'es', flow: ['compare real bundled NASA', 'create', 'list', 'archived detail', 'reload', 'edit', 'cancel deletion', 'delete'], pageErrors: errors,
     }, null, 2) + '\n');
     console.log('PASS: production build compare/create/read/reload/edit/cancel/delete; no page errors.');
   } catch (e) {

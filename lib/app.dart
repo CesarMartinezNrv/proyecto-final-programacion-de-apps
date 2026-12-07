@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'domain/climate_repository.dart';
 import 'presentation/history_page.dart';
@@ -14,6 +15,9 @@ class AireLibreApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      locale: const Locale('es'),
+      supportedLocales: const [Locale('es')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       title: 'AireLibre Ecuador',
       theme: ThemeData(
         fontFamily: 'Roboto',
@@ -40,9 +44,12 @@ class _HomePage extends StatelessWidget {
             padding: const EdgeInsets.all(24),
             shrinkWrap: true,
             children: [
-              Text(
-                'Planifica tu próxima actividad',
-                style: Theme.of(context).textTheme.headlineMedium,
+              Semantics(
+                header: true,
+                child: Text(
+                  'Planifica tu próxima actividad',
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
               ),
               const SizedBox(height: 16),
               const Text(

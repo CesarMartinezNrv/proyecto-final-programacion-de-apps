@@ -120,3 +120,9 @@ las nuevas la requieren. La migración 1→3 crea plans directamente en su forma
 vigente. Las tablas del contrato climático no cambian. Editar el contexto exige
 crear otro plan; el repositorio protege esta condición dentro de una transacción.
 No existe backend propio, login ni sincronización entre dispositivos.
+
+AppSemantics envuelve la composición en web y mantiene vivo un SemanticsHandle
+durante la vida de la raíz; no calcula reglas ni accede a repositorios. La
+localización Material en español se configura tanto en la app como durante la
+apertura/error de SQLite. Se usa flutter_localizations del SDK fijado; el árbol
+semántico está disponible sin que el usuario descubra el botón invisible del motor.

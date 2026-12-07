@@ -1,6 +1,7 @@
 # Verificación del rol B · 06/12/2026
 
-Rama local codex/verificacion-rol-b, basada en PR #4 de César (37e26e3).
+Rama codex/verificacion-rol-b publicada, con PR #5 abierto por josef3883,
+basada en PR #4 de César (37e26e3).
 Se conserva la rama T07 previa de josef3883. Es una revisión técnica asistida,
 no una aprobación humana ni una integración en main.
 
@@ -40,6 +41,22 @@ web de producción porque depende del mismo navegador. Se requiere repetir desde
 CMD fuera de este entorno. No se sustituyen las evidencias originales de A ni
 el PASS humano anterior de B en v1 por un PASS de la nueva versión.
 
+### Repetición posterior ejecutada por el usuario en Windows
+
+El usuario ejecutó verificar-y-subir-rol-b.cmd y compartió la captura final de
+publicación correcta de 66873b8. Se leyó build/sqlite-web-probe/result.json:
+write y read ok, **864 observaciones, esquema 3, plans PASS y archivedComparison
+PASS**. Copia exacta versionada en rol_b_20261206/sqlite-web-v3-user.json.
+Esto verifica la sonda en dos procesos Chrome con el mismo perfil descartable;
+no se presenta como prueba de Narrador ni del flujo de pantallas de producción.
+
+GitHub confirmó el PR #5 abierto y el commit 66873b8. CI push
+[47716108502](https://github.com/CesarMartinezNrv/proyecto-final-programacion-de-apps/actions/runs/47716108502)
+y job de PR
+[47716498314](https://github.com/CesarMartinezNrv/proyecto-final-programacion-de-apps/actions/runs/47716498314)
+completados con success, incluidos SQLite web y build. Corresponden a 66873b8,
+no certifican automáticamente los commits posteriores de accesibilidad.
+
 Muestra NASA independiente con Python Decimal sobre el JSON original de Quito:
 24 valores válidos de enero por variable, 2001–2024; T2M 17.2370833333333 °C,
 PRECTOTCORR 4.6320833333333 mm/día, WS2M 1.8104166666667 m/s. Coincide con
@@ -55,14 +72,14 @@ checkout y política consultada; scopes completos no expuestos, detalle en docs/
 
 ## Pendientes reales
 
-- Probar la nueva sonda SQLite v3 en navegador y repetir instalación/demostración
-  desde el build final. Las pruebas de archivo nativo no sustituyen esa comprobación.
+- Repetir instalación/demostración desde el build final. La sonda SQLite v3
+  ya pasó en Windows y CI para 66873b8; cambios posteriores requieren sus checks.
 - Narrador: usuario reportó orden extraño y contenido omitido en Windows.
   Sigue abierto; falta registrar navegador/versión, recorrido exacto y repetir
   lectura de encabezados, controles, valores/unidades/cobertura y errores.
 - Revisiones cruzadas de PR y muestra/unidades por personas; confirmar permisos
   de instalación de GitHub y novedad de investigación respecto a lo visto en clase.
-- Publicar esta rama y CI del commit definitivo. Coordinar qué PR incorpora las
+- Publicar los siguientes commits y comprobar su CI. Coordinar qué PR incorpora las
   correcciones antes de cualquier merge. No se aprobaron PR ni se hicieron merges.
 - Release/tag y artefacto definitivo tras revisión, ensayo y defensa de ambos.
 
@@ -73,4 +90,8 @@ esa elección como aprobación explícita del profesor o del compañero.
 Intento de publicación de B: git push -u origin codex/verificacion-rol-b terminó
 con código 1. sh/credential-manager falló con NtCreateDirectoryObject, acceso
 denegado (0xC0000022), y no pudo obtener autenticación. No se desactivó el hook
-ni se guardó ninguna credencial; la rama queda local hasta publicar desde CMD.
+ni se guardó ninguna credencial. El usuario la publicó después desde CMD.
+El intento de ajustar base/título/descripción mediante el conector devolvió 403.
+Después se actualizaron mediante la sesión de GitHub del usuario en Chrome.
+get_pr_info confirmó título y descripción, base codex/completar-planificador,
+3 commits y 28 archivos en 66873b8, abierto y sin integrar. No se aprobó ningún PR.

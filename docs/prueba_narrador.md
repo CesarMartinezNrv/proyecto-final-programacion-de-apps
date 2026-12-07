@@ -1,0 +1,60 @@
+# Repetición de Chrome con Narrador
+
+Estado: pendiente de escuchar y registrar por una persona. El usuario reportó
+lectura desordenada y texto omitido en Chrome; no recuerda el texto exacto.
+Las nuevas pruebas automáticas no se anotan como validación humana.
+
+## Preparar
+
+Usar la nueva versión, con el árbol accesible activado por la app y controles
+Material en español. Mantener la ventana del servidor abierta y abrir su URL
+en Chrome. No abrir index.html directamente. Registrar commit, URL/puerto,
+Windows y versión de Chrome (menú ⋮ → Ayuda → Información de Google Chrome).
+
+Para encender y apagar Narrador, usar Ctrl + Windows + Enter si el atajo está
+habilitado. Para recorrer controles, Tab y Mayús+Tab; para activarlos, Enter
+o Espacio según el control. Para lectura continua o navegación por encabezados,
+usar los comandos habituales del lector; Tab por sí solo recorre controles,
+no todo el texto. [Comandos oficiales](https://support.microsoft.com/en-us/accessibility/windows/narrator/appendix-b-narrator-keyboard-commands-and-touch-gestures).
+
+## Recorrido y resultado esperado
+
+1. Inicio: leer título, explicación de históricos y límite de pronóstico. El
+   encabezado y los cuatro botones deben estar disponibles sin descubrir un
+   botón Enable accessibility. Recorrerlos en su orden visual.
+2. Consultar históricos: escuchar Ciudad, Actualizar, variable, procedencia,
+   período y unidades. En Enero, escuchar temperatura, lluvia y viento con su
+   cobertura. Desplazarse hasta Diciembre y repetir. El dibujo no debe duplicar
+   la lectura de esos valores; no se exige interpretar colores.
+3. Cambiar ciudad y variable. Comprobar que el anuncio corresponde a la selección.
+   Repetir con texto de Chrome al 200 % y sin perder controles por desbordamiento.
+4. Volver con Atrás. Comparar meses: elegir actividad, editar preferencias,
+   introducir un rango invertido y escuchar el error. El texto escrito debe
+   conservarse y los resultados anteriores desaparecer. Corregir y comparar.
+5. Abrir un mes: escuchar puntaje 0–3, razones, unidades y cobertura; diferenciar
+   Cumple y No cumple. No presentar la afinidad como probabilidad.
+6. Guardar un plan llamado Prueba de lector, sin información personal. Ir a Mis
+   planes → Ver detalle; escuchar copia de valores, período, fuente y reglas.
+   Editar título/notas, recargar y comprobar que se conserva.
+7. Eliminar ese plan de prueba: primero Cancelar y comprobar que sigue; después
+   confirmar. Comprobar que se anuncia el estado vacío si no había otros planes.
+
+Si algo falla, anotar pantalla, último control usado, frase exacta esperada y
+frase oída, si el contenido estaba visible y si se había desplazado. No marcar
+todo como correcto por haber escuchado únicamente los botones.
+
+## Registro para completar después de ejecutar
+
+- Persona/fecha: pendiente.
+- Commit y URL: pendiente.
+- Windows, Chrome y lector/versiones: pendiente.
+- Inicio, controles y encabezados: pendiente.
+- Enero/Diciembre, unidades/cobertura: pendiente.
+- Errores, comparación, detalle y CRUD: pendiente.
+- Texto al 200 %: pendiente.
+- Problemas reproducidos y corrección verificada: pendiente.
+- Resultado final: pendiente; no se da por corregido el hallazgo anterior.
+
+La documentación actual de Flutter incluye cambios posteriores a 3.47.1.
+Las correcciones de este proyecto se comprobaron contra el SDK fijado y no
+se presentan como soporte probado de todas las combinaciones de navegador/lector.

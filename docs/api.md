@@ -57,10 +57,17 @@ manifest, unidades, créditos y pruebas antes de hacer commit. No ejecutar para
 probar: los tests usan las copias versionadas, sin depender de disponibilidad NASA.
 
 Carga inicial local sin red. Actualizar usa HTTP con timeout de 20 s, valida
-status/JSON/unidades antes de reemplazar el conjunto de sesión. Repetir importa
+status/JSON/unidades antes de reemplazar el conjunto persistente. Repetir importa
 por reemplazo, no acumulación. Un error conserva la copia y muestra aviso y fecha.
-Sin copia válida muestra error recuperable. La actualización de sesión no
-sobrevive reinicio; su adaptador SQLite pertenece a T09 de B.
+Sin copia válida muestra error recuperable. La composición de entrega usa
+SqliteClimateDatasetStore de T09a de B: las actualizaciones válidas sobreviven
+reinicio en el mismo origen/perfil del navegador. MemoryClimateDatasetStore
+se conserva como sustituto de pruebas, sin prometer persistencia.
+
+Los planes tienen una copia de las medias, cobertura y procedencia usadas;
+actualizar esta fuente no sustituye esa copia. Esquema/migraciones v3 en
+docs/arquitectura.md y evidencia de dos procesos Chrome en
+evidencias/rol_b_20261206/sqlite-web-v3-user.json.
 
 ## Créditos y referencias
 

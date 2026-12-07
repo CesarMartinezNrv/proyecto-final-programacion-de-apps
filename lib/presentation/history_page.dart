@@ -173,8 +173,8 @@ class _HistoryPageState extends State<HistoryPage> {
               ],
               const SizedBox(height: 24),
               const Text(
-                'Siguiente parte del equipo: preferencias, comparación de afinidad '
-                'y planes guardados. Esta consulta muestra únicamente históricos.',
+                'Para ajustar preferencias y guardar un plan, vuelve al inicio '
+                'y abre Comparar meses.',
               ),
             ],
           ),

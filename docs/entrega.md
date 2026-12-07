@@ -5,7 +5,20 @@
 RF01–RF06 implementados: ciudades/actividades, históricos con procedencia,
 preferencias, afinidad explicada, planes persistentes y copia NASA para demo
 sin consulta remota. Se integró codex/t09-base-datos de josef3883 sin perder
-historial; la migración v2 conserva el esquema climático de B.
+historial; las migraciones v3 conservan el esquema climático de B y los planes.
+
+## Seguimiento del rol B y PR #5
+
+El usuario publicó 66873b8 y abrió el PR #5. Se ajustaron título, descripción
+y base codex/completar-planificador, manteniendo dependencia del PR #4 y sin
+integrar ninguno. CI de push y PR confirmadas para 66873b8; sonda v3 ejecutada
+en Windows por el usuario y leída por el agente, write/read con 864 observaciones,
+planes y copia archivada PASS. JSON en evidencias/rol_b_20261206/sqlite-web-v3-user.json.
+
+Los cambios posteriores de accesibilidad habilitan Semantics al abrir la raíz
+web, localizan controles Material al español y añaden encabezados. Resultados
+y límites en evidencias/accesibilidad_rol_b.md. Chrome/Narrador sigue pendiente
+de repetición humana; no se confunde el test de layout con lectura satisfactoria.
 
 ## Verificación local original del PR #4 (César)
 
@@ -36,6 +49,7 @@ la rama posterior de B se documentan en [verificación del rol B](../evidencias/
 ## Material para estudiar
 
 [Guía de uso, reglas, código y defensa](como_funciona.md).
+[Guion de defensa de ambos](defensa.md) y [prueba de Narrador](prueba_narrador.md).
 README reúne instalación, fuente, equipo y enlaces. Diagrama y esquema en
 arquitectura.md; decisiones y errores reales en bitacora_ia.md.
 

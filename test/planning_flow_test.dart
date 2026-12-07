@@ -94,7 +94,7 @@ void main() {
       await tester.tap(find.text('Guardar cambios'));
       await tester.pumpAndSettle();
       expect(plans.rows.values.single.title, 'Salida de prueba');
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Mis planes'));
       await tester.pumpAndSettle();

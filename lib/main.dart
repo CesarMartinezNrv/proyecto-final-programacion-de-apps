@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:http/http.dart' as http;
 
 import 'app.dart';
@@ -10,10 +12,11 @@ import 'data/database_factory.dart';
 import 'data/sqlite_climate_dataset_store.dart';
 import 'data/sqlite_plan_repository.dart';
 import 'domain/climate_repository.dart';
+import 'presentation/app_semantics.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const _CompositionRoot());
+  runApp(const AppSemantics(enabled: kIsWeb, child: _CompositionRoot()));
 }
 
 class _CompositionRoot extends StatefulWidget {
@@ -52,6 +55,9 @@ class _CompositionRootState extends State<_CompositionRoot> {
         );
       }
       return MaterialApp(
+        locale: const Locale('es'),
+        supportedLocales: const [Locale('es')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: Scaffold(
           body: Center(
             child: snapshot.hasError

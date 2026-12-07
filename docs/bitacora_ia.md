@@ -1,5 +1,33 @@
 # Bitácora de IA
 
+## Seguimiento del PR #5 y lector · 06/12/2026
+
+El usuario pidió continuar tras crear el PR. Se verificó la CI real de 66873b8
+y se versionó el JSON SQLite que ejecutó desde CMD. El conector permitió lectura
+pero devolvió 403 al editar el PR; se corrigieron sus metadatos por la sesión
+de GitHub en Chrome y se contrastaron con get_pr_info, sin aprobar ni integrar.
+
+Para el hallazgo de Narrador se consultó documentación oficial, contrastándola
+con el SDK 3.47.1 para no usar APIs de 3.50. Se escribió primero el alcance en
+21a0e82. Se implementó Semantics activo al iniciar web y controles Material
+en español. Caso rojo observado: Expected Atrás / Actual Back; verde posterior.
+Dependencia intl comprobada antes de incorporarla; no se inventan datos NASA.
+
+Errores reales del agente en esta fase: supuso que Semantics empezaba siempre
+desactivada en el test; falló y se cambió para respetar el estado de la plataforma.
+La prueba previa de flujo dependía de pageBack con tooltip inglés; se corrigió
+para accionar el BackButton de la app localizada. Un intento de lectura buscó
+traducciones en un archivo Dart inexistente; se localizaron los ARB reales del SDK.
+
+Verificación final por fases: 47 tests seriales con cobertura/código 0, formato
+limpio, worker y build web. Los reanálisis imprimieron No issues found, pero
+terminaron con -1073741816; el gate final queda por confirmar en CMD/CI.
+Los comandos paralelos sufrieron fallos
+del entorno y se conservan; no se los presenta como checks aprobados. El nuevo
+flujo web no pudo completarse contra el servidor local desde este entorno.
+No se atribuye lectura humana satisfactoria: el usuario solo confirmó Chrome.
+Guion de repetición y defensa preparados; resultados en evidencias/accesibilidad_rol_b.md.
+
 ## Cierre funcional solicitado por César (06/12/2026)
 
 Solicitud: completar la parte faltante y explicar el programa. Codex realizó

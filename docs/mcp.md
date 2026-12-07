@@ -75,3 +75,20 @@ permisos efectivos completos de la instalación no están expuestos aquí. No se
 guardan identificadores privados de conexión ni credenciales en la evidencia.
 No se modificaron permisos, aprobaron PR ni escribió en Notion. Sigue pendiente
 contrastar los permisos de la instalación desde la cuenta de GitHub.
+
+## Seguimiento del PR #5
+
+search_prs y get_pr_info identificaron el PR abierto por josef3883 con head
+66873b8. fetch_commit_workflow_runs y fetch_workflow_run_jobs comprobaron CI
+de push 47716108502 y PR 47716498314 con éxito, incluidos navegador y build.
+El intento de actualizar metadatos del PR por el conector devolvió 403
+Resource not accessible by integration; una lectura exitosa no garantiza escritura.
+
+La actualización se realizó después por la sesión existente de GitHub en
+Chrome: título descriptivo, base codex/completar-planificador y descripción con
+los resultados reales. get_pr_info contrastó los tres campos, 3 commits y 28
+archivos en 66873b8, abierto/sin integrar. Esta escritura es del navegador,
+no se atribuye al MCP ni acredita un nuevo permiso de la integración.
+No se enviaron mensajes al compañero, solicitaron aprobaciones ni cambiaron
+credenciales/permisos. No se hizo merge. La CI de commits posteriores debe
+consultarse de nuevo, sin reutilizar el verde de 66873b8 como prueba de ellos.

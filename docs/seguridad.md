@@ -94,3 +94,18 @@ las respuestas en dependencias_cierre.json; no se añadieron paquetes para estas
 correcciones. La comprobación de permisos registrada en docs/mcp.md muestra
 la política del cliente; la herramienta no expone scopes efectivos de GitHub.
 No se declara mínimo privilegio verificado ni se amplían accesos.
+
+## Localización para el lector (seguimiento del PR #5)
+
+flutter_localizations procede del mismo SDK oficial Flutter 3.47.1 fijado por
+la CI, licencia BSD-3-Clause del SDK. Su pubspec requiere intl ^0.20.3; el lock
+resolvió 0.20.3. Se verificaron existencia, fecha de publicación, repositorio
+dart-lang/i18n y advisories en pub.dev antes de incorporarlo: cero avisos
+devueltos en esa consulta. intl usa BSD-3-Clause, comprobado en su LICENSE;
+los avisos de las dependencias se incluyen en NOTICES del build de Flutter.
+No se actualizaron los otros paquetes del lock ni el SDK.
+
+Respuesta y alcance en evidencias/rol_b_20261206/intl-localizacion.json.
+La ausencia de avisos devueltos no certifica ausencia de vulnerabilidades.
+Fuentes: [intl 0.20.3](https://pub.dev/packages/intl/versions/0.20.3),
+[avisos](https://pub.dev/api/packages/intl/advisories).

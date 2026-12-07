@@ -9,6 +9,8 @@ SQLite conserva datos y planes en el navegador; migraciones v1/v2→v3 sin borra
 históricos. Integra la base de josef3883 y completa el flujo con ayuda de Codex.
 
 [Cómo funciona y cómo defenderlo](docs/como_funciona.md) ·
+[Guion para ambos integrantes](docs/defensa.md) ·
+[Repetir Narrador en Chrome](docs/prueba_narrador.md) ·
 [Estado de entrega](docs/entrega.md) ·
 [Consulta de César](evidencias/rol_a.md) ·
 [Base SQLite de josef3883](evidencias/t09a_sqlite.md).
