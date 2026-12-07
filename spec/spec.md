@@ -12,6 +12,8 @@ Los títulos y párrafos de portada y encabezados compartidos deben conservar
 nodos separados, completos y en orden visual. Una descripción no se fusiona
 con un título ni queda como etiqueta de un contenedor con otros hijos. Los
 datos decorativos de la portada también deben tener texto accesible separado.
+El mismo criterio se aplica a procedencia/mediciones de históricos, razones de
+comparación y datos/notas de planes que comparten contenedores con controles.
 No se inventan roles de botón ni se añade Tab a cada párrafo. Se conservan
 acciones y foco de los botones, diseño y reglas. Prueba de regresión primero,
 verificación del texto real de Chrome después del build y escucha humana final.
