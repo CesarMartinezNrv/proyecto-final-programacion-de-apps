@@ -1,5 +1,33 @@
 # Especificación inicial
 
+## Ampliación solicitada: actividades e interfaz (07/12/2026, antes del código)
+
+El usuario solicita mejorar colores, distribución y textos, y ampliar los deportes
+en codex/completar-planificador. Se conserva la versión completa de César junto
+con las correcciones posteriores de B de SQLite v3 y accesibilidad. No se integra
+main ni se modifica el contrato climático.
+
+- Añadir correr, senderismo, fútbol, baloncesto, tenis y voleibol a las tres
+  actividades existentes. Conservar los identificadores walking/cycling/picnic
+  de los planes guardados. Las nuevas usan inicialmente el perfil editable
+  común 15–26 °C, lluvia ≤3 mm/día, viento ≤5 m/s, ya existente en caminar.
+  Este perfil sirve para empezar a editar, sin recomendaciones deportivas o NASA.
+- La actividad elegida se conserva al comparar y guardar/reabrir un plan. Cambiar
+  actividad invalida la comparación anterior y conserva borradores por actividad.
+- Mantener la regla affinity-v1, unidades, cobertura y exclusión de faltantes.
+- Renovar inicio, tema y presentación de comparación/planes con colores de bosque,
+  superficies claras y jerarquía de títulos. Iconos acompañan siempre al texto.
+  Controles con etiquetas y objetivos táctiles adecuados, sin depender del color.
+- En escritorio agrupar campos por columnas; en móvil apilarlos. Con ancho 320 px
+  y texto al 200 % se debe poder desplazar, elegir actividad, editar y comparar
+  sin desbordamientos. Mantener Semantics inicial y controles en español.
+
+BDD: seleccionar Fútbol, ajustar preferencias, comparar con copia NASA y guardar
+conserva activity=football y sus preferencias tras reabrir SQLite. Un plan walking
+anterior continúa legible. Los nueve perfiles producen resultados deterministas;
+un dato faltante permanece sin puntuación. Un cambio de actividad oculta resultados
+anteriores. La pantalla compacta con texto grande conserva todos los controles.
+
 La especificación inicial se conserva con sus contratos y decisiones históricas.
 El cierre de implementación del 06/12/2026 añade RF03–RF05 sin ampliar RF01–RF06.
 
