@@ -1,0 +1,82 @@
+
+Versión del SDK
+
+Integridad de datos NASA
+quito: SHA-256 correcto; 288 meses por variable.
+guayaquil: SHA-256 correcto; 288 meses por variable.
+cuenca: SHA-256 correcto; 288 meses por variable.
+
+Dependencias
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+Formato
+Formatted 34 files (0 changed) in 0.38 seconds.
+
+Análisis
+Analyzing revision-integracion...
+No issues found! (ran in 35.1s)
+
+Pruebas y cobertura
+00:00 +0: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart
+00:00 +0: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_database_test.dart: migration v2 to v3 preserves legacy plans without inventing evidence
+00:00 +1: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_database_test.dart: migration v2 to v3 preserves legacy plans without inventing evidence
+00:01 +2: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_database_test.dart: migration v2 to v3 preserves legacy plans without inventing evidence
+00:01 +3: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +5: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +6: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +7: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +8: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +9: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +10: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +11: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +12: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +13: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +14: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:01 +15: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:03 +16: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:04 +17: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:04 +18: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:05 +19: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:06 +20: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:06 +21: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:06 +22: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:06 +23: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:06 +24: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:07 +25: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:12 +26: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:13 +27: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:13 +28: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:13 +29: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:13 +30: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:14 +31: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:14 +32: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:15 +33: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:15 +34: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:16 +35: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:16 +36: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:16 +37: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:16 +38: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:16 +38: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/sqlite_climate_store_test.dart: base más reciente se rechaza sin borrar datos
+error Bad state: La base requiere una versión más reciente de la app. during open, closing...
+00:17 +39: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:17 +40: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:17 +41: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:19 +42: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:19 +43: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:20 +44: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:20 +45: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_resilience_test.dart: editing preferences removes old results and blocks saving until compared again
+00:20 +46: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_resilience_test.dart: archived detail is readable at 320px and 200 percent text scale
+00:21 +47: All tests passed!
+Exception: C:\Users\USER\Documents\Codex\2026-11-29\vera\work\revision-integracion\scripts\check.ps1:11
+Line |
+  11 |  … $LASTEXITCODE -ne 0) { throw "$Label falló (código $LASTEXITCODE)." }
+     |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Pruebas y cobertura falló (código -1073741816).

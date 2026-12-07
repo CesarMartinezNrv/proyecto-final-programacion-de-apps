@@ -1,4 +1,9 @@
-# Estado de entrega · 06/12/2026
+# Estado de entrega · seguimiento 07/12/2026
+
+Estado vigente, dependencias de PR y borrador del release en
+[cierre de entrega](cierre_entrega.md). La presentación de 11 diapositivas tiene
+su contenido y fuentes en [presentación](presentacion.md). Aún requiere exportar
+el archivo final al repositorio, ensayar y actualizar resultados del commit final.
 
 ## Producto
 

@@ -92,6 +92,9 @@ virtual. Última implementación documentada: **6 de diciembre de 2026**.
 
 ## Licencia y fuente
 
+[Cierre de entrega y pendientes reales](docs/cierre_entrega.md).
+[Presentación: contenido y fuentes](docs/presentacion.md).
+
 MIT para código original. Datos [NASA POWER](https://power.larc.nasa.gov/)/MERRA-2;
 procedencia y créditos en [docs/api.md](docs/api.md) y assets/nasa. Roboto de
 Flutter, Apache 2.0, licencia en assets/fonts/roboto_license.txt.

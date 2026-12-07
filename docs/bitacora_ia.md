@@ -210,3 +210,29 @@ archivos cambiaban de formato con el SDK correcto. Se creó scripts/dart.ps1,
 se usó en check/CI/sonda y se añadió verificación de versión de Flutter/Dart.
 Se reformateó con 3.13.1 y se volvió a ejecutar la verificación antes de subir.
 Ejecución fallida conservada: https://github.com/CesarMartinezNrv/proyecto-final-programacion-de-apps/actions/runs/46191625189.
+# Seguimiento de cierre 07/12/2026
+
+Solicitud del usuario: avanzar en los pendientes después de estimar el avance
+general. Se mantiene su decisión de aplazar el merge.
+
+Codex leyó las guías extraídas y volvió a consultar los cinco PR con MCP GitHub:
+todos abiertos, sin integrar. PR #5 conserva head remoto 66873b8, base
+codex/completar-planificador; los dos commits de accesibilidad siguen locales.
+
+check.ps1 -Build: SDK, hashes NASA, dependencias, formato y análisis superados.
+Las 47 pruebas muestran All tests passed, pero Dart devuelve -1073741816;
+el script se detiene correctamente. No se atribuye éxito al gate ni un nuevo build
+en esa ejecución. La sonda SQLite compila y luego Chrome sale -2147483645,
+sin PASS nuevo. Logs completos en evidencias/rol_b_20261207/. No se elimina
+ni sustituye la evidencia PASS que ejecutó previamente el usuario en Windows.
+
+Se preparó presentación en Spaces con 11 diapositivas editables, notas para
+ambos y fuentes. Se inspeccionaron los renders de todas las diapositivas y se
+corrigió una referencia inexistente a saved_plan.dart, usando planning.dart.
+No se afirma ensayo realizado, grabación final, exportación al repo ni lector
+humano validado. Contenido y fuentes versionados en docs/presentacion.md.
+
+docs/cierre_entrega.md contrasta los entregables, dependencias de PR y borrador
+del release. Se corrigió la ruta obsoleta de PowerShell en el CMD externo de
+comprobación/publicación. Sin modificar código del producto, gates, permisos de
+GitHub ni protección de main. Sin mensajes al compañero, aprobaciones o merge.
