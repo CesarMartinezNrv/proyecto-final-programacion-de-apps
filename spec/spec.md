@@ -1,5 +1,21 @@
 # Especificación inicial
 
+## Lectura de párrafos con Narrador (07/12/2026, antes del código)
+
+El usuario confirma que el texto de la portada sigue sin leerse; el arreglo de
+foco solo resolvió controles. Chrome/UIA muestra la explicación como etiqueta
+de un grupo con un encabezado hijo; el texto del documento omite esa explicación.
+PageIntro presenta el mismo patrón en comparación. No se acredita corrección
+auditiva por la presencia de nombres en el árbol de accesibilidad.
+
+Los títulos y párrafos de portada y encabezados compartidos deben conservar
+nodos separados, completos y en orden visual. Una descripción no se fusiona
+con un título ni queda como etiqueta de un contenedor con otros hijos. Los
+datos decorativos de la portada también deben tener texto accesible separado.
+No se inventan roles de botón ni se añade Tab a cada párrafo. Se conservan
+acciones y foco de los botones, diseño y reglas. Prueba de regresión primero,
+verificación del texto real de Chrome después del build y escucha humana final.
+
 ## Segundo diseño elegido por el usuario (07/12/2026, previo al código)
 
 El usuario confirma que Tab ya anuncia los tres botones y el título. La lectura
