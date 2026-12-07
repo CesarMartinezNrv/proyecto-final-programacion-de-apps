@@ -1,5 +1,20 @@
 # Especificación inicial
 
+## Corrección de foco accesible comunicada por el usuario (07/12/2026)
+
+En Chrome, Tab llega al documento y Narrador anuncia AireLibre Ecuador, pero no
+anuncia las tarjetas de inicio. La inspección UIA muestra sus nombres y roles;
+una comprobación visual con Tab resalta Comparar meses. No se acredita lectura
+humana correcta por esos dos resultados. Se comprobará que el nodo semántico
+del botón conserva también la capacidad de foco y su estado al navegar.
+
+BDD: con la app y Semantics activos, Comparar meses, Consultar históricos y
+Mis planes exponen nombre, rol, acción y capacidad de foco. Tab y Mayús+Tab
+actualizan ese foco semántico en el mismo orden visual; Enter abre la pantalla
+del control enfocado. Los textos e iconos decorativos no duplican el nombre ni
+ocultan la semántica de Focus de InkWell. La escucha real de Narrador se repite
+después del build y continúa pendiente hasta que el usuario confirme el resultado.
+
 ## Ampliación solicitada: actividades e interfaz (07/12/2026, antes del código)
 
 El usuario solicita mejorar colores, distribución y textos, y ampliar los deportes
