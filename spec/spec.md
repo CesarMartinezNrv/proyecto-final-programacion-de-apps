@@ -1,5 +1,25 @@
 # Especificación inicial
 
+## Segundo diseño elegido por el usuario (07/12/2026, previo al código)
+
+El usuario confirma que Tab ya anuncia los tres botones y el título. La lectura
+continua de la portada sigue por comprobar; Tab no acredita lectura de texto.
+Solicita un diseño menos simple y elige naturaleza/aventura, paisaje, verde
+oscuro, crema y acentos cálidos. Se conserva la corrección de foco de InkWell.
+
+Cambios visuales: portada con ilustración paisajística decorativa local,
+jerarquía tipográfica mayor, acciones de navegación con tratamiento diferenciado,
+encabezados coherentes en comparación/históricos/planes y formularios agrupados.
+La imagen se identifica como ilustración, sin representar datos NASA ni una
+fotografía documentada. No añade dependencias ni peticiones externas al usarla.
+No se añaden funciones, actividades, reglas ni umbrales.
+
+Aceptación: mismos nombres y orden de controles; Tab/Mayús+Tab/Enter conservan
+foco semántico; el título de portada sigue siendo encabezado. A 320 px/200 %
+todo se puede recorrer sin desbordamiento. Comparar, guardar y gestionar planes
+conserva datos, cobertura, unidades y tratamiento de errores. Capturas verificadas
+de escritorio y móvil antes de entregar, junto con check.ps1 -Build.
+
 ## Corrección de foco accesible comunicada por el usuario (07/12/2026)
 
 En Chrome, Tab llega al documento y Narrador anuncia AireLibre Ecuador, pero no
