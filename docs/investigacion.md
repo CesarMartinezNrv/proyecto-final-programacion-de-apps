@@ -1,5 +1,21 @@
 # Accesibilidad aplicada a históricos climáticos
 
+## Párrafos omitidos por el lector · seguimiento 07/12
+
+El usuario volvió a confirmar que solo se anuncian controles y título. UIA en
+Chrome 158.0.8127.108 expone los textos de portada como nombre de un grupo con
+hijos, pero el texto de documento omite esa explicación. Se contrastó con el
+motor incluido en Flutter 3.47.1: engine/src/flutter/lib/web_ui/lib/src/engine/
+semantics/semantics.dart (SemanticGeneric) y label_and_value.dart. Los grupos
+usan aria-label; los nodos de texto sin hijos se representan como texto DOM.
+
+Se introdujeron límites semánticos para conservar cada párrafo como nodo hoja y
+se separaron títulos y explicaciones en portada, encabezados, históricos y
+planes. No se asigna a texto estático un rol de control ni se agrega foco Tab.
+Pruebas rojo/verde y observación del documento en
+evidencias/lector_parrafos_20261207.md. Las pruebas no sustituyen la nueva
+escucha humana ni confirman que el tema sea novedoso frente a la clase.
+
 ## 1. Qué se investigó y por qué
 
 Un gráfico de lluvia debe servir también a quien no distingue colores, usa lector

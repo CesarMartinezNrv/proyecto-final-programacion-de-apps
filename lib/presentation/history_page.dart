@@ -203,14 +203,14 @@ class _Provenance extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            ReadingText(
               '${dataset.city.label} · $firstYear–$lastYear',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
-            Text('$origin. Descargada: $date (UTC).'),
+            ReadingText('$origin. Descargada: $date (UTC).'),
             const SizedBox(height: 8),
-            const Text(
+            const ReadingText(
               'Fuente: NASA POWER / MERRA-2. Media mensual de cada variable, '
               'con cobertura sobre 24 años. Lluvia en mm/día, no total mensual.',
             ),
@@ -221,12 +221,12 @@ class _Provenance extends StatelessWidget {
               title: const Text('Ver consulta y procedencia'),
               expandedCrossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                const ReadingText(
                   'Cada año válido tiene el mismo peso. La rejilla meteorológica '
                   'no representa una estación ni una ruta.',
                 ),
                 const SizedBox(height: 8),
-                Text(
+                ReadingText(
                   'Punto consultado: ${dataset.city.latitude}, ${dataset.city.longitude}. '
                   'Coordenadas devueltas: ${dataset.gridLatitude}, ${dataset.gridLongitude}. '
                   'API ${dataset.apiVersion}.',
@@ -257,6 +257,7 @@ class _MonthChart extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Semantics(
+          container: true,
           header: true,
           child: Text(
             '${metric.label} a lo largo del año',
@@ -264,7 +265,7 @@ class _MonthChart extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        Text(
+        ReadingText(
           'Escala común: ${minimum.toStringAsFixed(1)} a ${maximum.toStringAsFixed(1)} '
           '${metric.unit}. Cada barra incluye valores y cobertura en texto.',
         ),
@@ -278,6 +279,7 @@ class _MonthChart extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Semantics(
+                    container: true,
                     header: true,
                     child: Text(
                       monthNames[month.month - 1],
@@ -338,20 +340,22 @@ class _MonthChart extends StatelessWidget {
                       ),
                     ),
                   const SizedBox(height: 8),
-                  Text(
+                  ReadingText(
                     'Temperatura: ${_value(month.temperatureC, '°C')} · '
                     '${month.temperatureYears}/${month.expectedYears} años',
                   ),
-                  Text(
+                  ReadingText(
                     'Lluvia: ${_value(month.rainMmPerDay, 'mm/día')} · '
                     '${month.rainYears}/${month.expectedYears} años',
                   ),
-                  Text(
+                  ReadingText(
                     'Viento: ${_value(month.windMps, 'm/s')} · '
                     '${month.windYears}/${month.expectedYears} años',
                   ),
                   if (!month.hasRequiredData)
-                    const Text('Datos insuficientes para comparar afinidad.'),
+                    const ReadingText(
+                      'Datos insuficientes para comparar afinidad.',
+                    ),
                 ],
               ),
             ),

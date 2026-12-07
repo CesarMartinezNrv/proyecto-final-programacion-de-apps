@@ -1,0 +1,10 @@
+00:00 +0: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart
+00:00 +0: procedencia y mediciones son texto separado en históricos
+00:01 +1: los datos del plan no se pierden como etiqueta junto a botones
+00:01 +2: los párrafos de portada son texto separado del encabezado
+00:01 +3: la introducción de comparación conserva párrafos independientes
+00:02 +4: las tarjetas conservan foco semántico al usar Tab y Enter
+00:03 +5: expone el encabezado inicial sin activar accesibilidad manualmente
+00:03 +6: la raíz conserva semántica al navegar y libera solo su propio cliente
+00:03 +7: la navegación anuncia el botón de volver en español
+00:03 +8: All tests passed!

@@ -1,0 +1,24 @@
+Extracto observado con Computer Use en Chrome 158.0.8127.108.
+Documento: AireLibre Ecuador, http://127.0.0.1:8767/.
+Versión previa: 21d79c1. No es registro de audio.
+
+Árbol UIA:
+34 group (grupo) NATURALEZA A TU RITMO Tu próxima salida, con más contexto. Descubre los meses que coinciden con lo que te gusta hacer al aire libre. 3 ciudades 9 actividades 2001–2024 Paisaje ilustrado · Históricos de NASA POWER
+  35 text (título) Planifica tu próxima actividad
+36 text (título) Una salida empieza con una buena idea Explora los históricos, compara tus preferencias y conserva tu plan.
+37 button (botón) Comparar meses
+38 button (botón) Consultar históricos
+39 button (botón) Mis planes
+
+Extracto de Document text (se omiten marcadores de objeto):
+AireLibre Ecuador
+NASA POWER · 2001–2024
+Planifica tu próxima actividad
+Una salida empieza con una buena idea Explora los históricos, compara tus preferencias y conserva tu plan.
+Comparar meses
+Consultar históricos
+Mis planes
+Los patrones históricos no son un pronóstico diario ni garantizan condiciones seguras para una actividad.
+Conocer el alcance
+
+La explicación y las cifras de portada no aparecen en Document text.

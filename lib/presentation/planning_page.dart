@@ -226,26 +226,27 @@ class _PlanningPageState extends State<PlanningPage> {
                 Semantics(liveRegion: true, child: Text(model.error!)),
               if (model.history case final history?) ...[
                 Semantics(
+                  container: true,
                   header: true,
                   child: Text(
                     'Resultados: ${model.city.label} · ${model.activity.label}',
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
-                Text(
+                ReadingText(
                   'NASA POWER · $firstYear–$lastYear · descarga ${history.dataset.downloadedAt.toUtc().toIso8601String()}',
                 ),
-                if (history.notice != null) Text(history.notice!),
+                if (history.notice != null) ReadingText(history.notice!),
                 SelectableText(history.dataset.sourceUri.toString()),
                 if (history.months.every((m) => !m.hasAnyData))
-                  const Text(
+                  const ReadingText(
                     'Sin datos válidos para este período. No se clasifican los meses.',
                   )
                 else if (model.results.every((m) => m.score == null))
-                  const Text(
+                  const ReadingText(
                     'Datos insuficientes: ningún mes tiene las tres variables requeridas.',
                   ),
-                const Text(
+                const ReadingText(
                   'Afinidad: preferencias cumplidas (0–3), no probabilidad. Empates por orden del mes. Los históricos no son pronóstico ni garantía de seguridad. Expande cada mes para ver las reglas.',
                 ),
                 for (final result in model.results)
@@ -278,9 +279,9 @@ class _PlanningPageState extends State<PlanningPage> {
                         for (final reason in result.reasons)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 8),
-                            child: Text(reason),
+                            child: ReadingText(reason),
                           ),
-                        Text(
+                        ReadingText(
                           'Cobertura temperatura: ${result.summary.temperatureYears}/${result.summary.expectedYears}; lluvia: ${result.summary.rainYears}/${result.summary.expectedYears}; viento: ${result.summary.windYears}/${result.summary.expectedYears} años.',
                         ),
                         if (result.score != null)

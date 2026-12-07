@@ -1,5 +1,42 @@
 # Bitácora de IA
 
+## Corrección de texto omitido por Narrador · 07/12/2026
+
+El usuario aclara que solo oye botones y título; el arreglo previo de foco no
+resolvió el contenido. Se inspeccionó Chrome con Computer Use: la explicación
+de portada era nombre de grupo con un encabezado hijo, pero no figuraba en
+el texto de documento. PageIntro repetía el patrón. Se contrastó el motor
+incluido en Flutter 3.47.1, que representa etiquetas de grupos mediante
+aria-label y los nodos hoja mediante texto DOM. El contrato se registró en
+c4004ac y se amplió a tarjetas de datos en 0ad9e17 antes de modificarlas.
+
+Cuatro regresiones nuevas detectaron fusiones de portada, comparación,
+procedencia y datos de planes. Las aserciones fallaron y los procesos rojos
+acabaron con -1073741816. Se añadió ReadingText para separar párrafos en
+nodos hoja y container a encabezados. Se conserva texto, estilo, datos,
+acciones y foco. La suite de ocho pruebas de accesibilidad terminó con salida 0.
+
+La primera ejecución no accedió al lockfile del SDK; otra quedó bloqueada por
+socket local. Se solicitaron permisos de caché y red para ejecutar las pruebas.
+Un primer gate se interrumpió para ampliar la corrección al mismo patrón en
+históricos/planes. El gate posterior pasó formato y análisis, pero no avanzó
+tras 52 casos durante varios minutos y se detuvo. No se cuenta como aprobado:
+se conserva en evidencias/lector_parrafos_20261207/gate-interrumpido.txt y se
+repiten las pruebas con concurrencia 1, worker y build por separado.
+
+Los resultados finales y el contraste del documento de Chrome se registran en
+evidencias/lector_parrafos_20261207.md. La escucha humana posterior al arreglo
+continúa pendiente. No se marca resuelto por observar UIA o por pasar tests;
+no se aprueba por el usuario, no se hace merge y la CI anterior no valida este
+arreglo todavía local.
+
+La suite completa con concurrencia 1 terminó con 56 pruebas y salida 0; worker
+y build web también terminaron con salida 0 por separado. Se recargó Chrome
+y se observaron nodos text (texto) independientes para portada e introducción
+de comparación. Document text del helper devolvió la barra de direcciones
+enfocada y no se utilizó como evidencia de extracción completa. Se conservan
+ambas observaciones y se dejó la portada cargada para la prueba humana.
+
 ## Diseño naturaleza y aventura · 07/12/2026
 
 El usuario eligió paisaje, verde oscuro, crema y acentos cálidos. Se registró

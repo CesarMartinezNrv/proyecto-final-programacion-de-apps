@@ -3,6 +3,17 @@
 Esta lista contrasta la guía de Pepe y Proyecto_Final.pdf con la evidencia real.
 No acredita actividades humanas que aún no se han realizado.
 
+Estado vigente después de publicar 21d79c1: las dos CI de ese commit terminaron
+correctamente y la sonda SQLite del usuario conserva 864 observaciones,
+esquema 3, planes y comparación archivada. El usuario confirma que Narrador aún
+omite contenido. Se corrigió la fusión de párrafos con encabezados/controles;
+el arreglo posterior es local y requiere nueva escucha, publicación y CI.
+Pasaron 56 pruebas con concurrencia 1 y worker/build por separado; el gate
+completo se interrumpió al no avanzar y no se acredita como aprobado.
+Chrome muestra los párrafos separados como texto accesible. Registro vigente:
+evidencias/lector_parrafos_20261207.md. Se conservan a continuación los
+seguimientos de las versiones anteriores.
+
 Seguimiento de Narrador: el usuario confirma que Tab ya anuncia los tres botones
 y el título después de corregir el foco. La lectura continua del texto de portada
 y el resto de pantallas sigue pendiente. El nuevo diseño de naturaleza conserva
@@ -20,9 +31,9 @@ y comprobar su CI; las confirmaciones humanas pendientes se conservan.
 | --- | --- |
 | RF01–RF06, SQLite y planes | Implementados; contratos, pruebas y límites en spec/spec.md y docs/arquitectura.md |
 | Especificación, arquitectura, seguridad y bitácora | Versionadas. Revisar su explicación durante el ensayo |
-| Pruebas del segundo diseño | scripts/check.ps1 -Build completo con salida 0: 52 pruebas, formato, análisis, worker y build web. Log en evidencias/diseno_naturaleza_20261207/check-final.txt |
-| SQLite en Chrome | PASS del usuario sobre 856b795: 864 observaciones, esquema 3, planes y comparación archivada. JSON conservado en evidencias/diseno_naturaleza_20261207/sqlite-user-856b795.json. No se atribuye a los cambios posteriores de presentación |
-| CI final | Pendiente de publicar los commits locales y comprobar el SHA nuevo. Push intentado con hook activo, bloqueado al acceder al gestor de credenciales. Un run verde anterior no valida estos cambios |
+| Pruebas del arreglo de lectura | 56 pruebas y cobertura con concurrencia 1; formato/análisis y worker/build comprobados por componentes. El gate completo se interrumpió sin avanzar. Logs en evidencias/lector_parrafos_20261207/ |
+| SQLite en Chrome | PASS del usuario sobre 21d79c1: 864 observaciones, esquema 3, planes y comparación archivada. JSON en evidencias/lector_parrafos_20261207/sqlite-user-21d79c1.json. No se atribuye al arreglo posterior de lectura |
+| CI final | Ambas CI de 21d79c1 verdes. Falta publicar el arreglo posterior de lectura y comprobar su SHA; la CI anterior no valida esos cambios |
 | MCP | Operación GitHub real y límites documentados. Falta comprobar permisos efectivos de la instalación desde GitHub |
 | Bloque avanzado | Hooks con evidencia real de bloqueo y corrección, sin desactivarlos |
 | Investigación | Aplicada al código y documentada. Falta escuchar Narrador en Chrome y confirmar novedad en clase |

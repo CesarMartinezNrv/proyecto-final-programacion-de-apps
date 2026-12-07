@@ -101,7 +101,7 @@ class _PlansPageState extends State<PlansPage> {
                     ),
                   ),
                   SizedBox(height: 20),
-                  Text(
+                  ReadingText(
                     'Tu siguiente salida empieza aquí',
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -111,7 +111,7 @@ class _PlansPageState extends State<PlansPage> {
                     ),
                   ),
                   SizedBox(height: 12),
-                  Text(
+                  ReadingText(
                     'Todavía no hay planes. Compara meses y guarda uno.',
                     textAlign: TextAlign.center,
                   ),
@@ -157,19 +157,19 @@ class _PlansPageState extends State<PlansPage> {
                             ),
                           ),
                           const SizedBox(height: 12),
-                          Text(
+                          ReadingText(
                             p.title,
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
-                          Text(
+                          ReadingText(
                             '${p.city.label} · ${p.activity.label} · ${monthNames[p.month - 1]}',
                           ),
-                          Text(
+                          ReadingText(
                             'Temperatura ${p.preferences.minTemperature}–${p.preferences.maxTemperature} °C; lluvia ≤ ${p.preferences.maxRain} mm/día; viento ≤ ${p.preferences.maxWind} m/s.',
                           ),
                           const SizedBox(height: 10),
                           if (p.notes.isNotEmpty)
-                            Text(
+                            ReadingText(
                               p.notes,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
@@ -241,6 +241,7 @@ class PlanDetailsPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Semantics(
+                  container: true,
                   header: true,
                   child: Text(
                     plan.title,
@@ -248,59 +249,59 @@ class PlanDetailsPage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                Text(
+                ReadingText(
                   '${plan.city.label} · ${plan.activity.label} · ${monthNames[plan.month - 1]}',
                 ),
                 const SizedBox(height: 12),
-                Text(
+                ReadingText(
                   'Preferencias: ${plan.preferences.minTemperature}–${plan.preferences.maxTemperature} °C; '
                   'lluvia ≤ ${plan.preferences.maxRain} mm/día; viento ≤ ${plan.preferences.maxWind} m/s.',
                 ),
                 const SizedBox(height: 12),
                 if (e == null)
-                  const Text(
+                  const ReadingText(
                     'Plan anterior sin copia de las mediciones. No se rellenan con datos actuales. '
                     'Crea otro desde una comparación para conservar sus valores.',
                   )
                 else ...[
-                  Text(
+                  ReadingText(
                     'Copia de la comparación · ${e.periodStart}–${e.periodEnd}',
                   ),
-                  Text('${e.score}/3 preferencias cumplidas'),
+                  ReadingText('${e.score}/3 preferencias cumplidas'),
                   const SizedBox(height: 12),
-                  Text(
+                  ReadingText(
                     'Temperatura: ${e.summary.temperatureC} °C · '
                     '${e.summary.temperatureYears}/${e.summary.expectedYears} años',
                   ),
-                  Text(
+                  ReadingText(
                     'Lluvia: ${e.summary.rainMmPerDay} mm/día · '
                     '${e.summary.rainYears}/${e.summary.expectedYears} años',
                   ),
-                  Text(
+                  ReadingText(
                     'Viento: ${e.summary.windMps} m/s · '
                     '${e.summary.windYears}/${e.summary.expectedYears} años',
                   ),
                   const SizedBox(height: 12),
-                  const Text(
+                  const ReadingText(
                     'Estos valores se conservaron al guardar el plan. Actualizar NASA no los recalcula.',
                   ),
                   SelectableText(e.sourceUri.toString()),
-                  Text(
+                  ReadingText(
                     'API ${e.apiVersion} · Coordenadas: ${e.gridLatitude}, ${e.gridLongitude}',
                   ),
                 ],
                 const SizedBox(height: 12),
-                Text('Conjunto: ${plan.datasetId}'),
-                Text(
+                ReadingText('Conjunto: ${plan.datasetId}'),
+                ReadingText(
                   'Descarga: ${plan.downloadedAt.toUtc().toIso8601String()} (UTC)',
                 ),
-                Text('Reglas: ${plan.rules}'),
+                ReadingText('Reglas: ${plan.rules}'),
                 if (plan.notes.isNotEmpty) ...[
                   const SizedBox(height: 16),
-                  Text('Notas: ${plan.notes}'),
+                  ReadingText('Notas: ${plan.notes}'),
                 ],
                 const SizedBox(height: 16),
-                const Text(
+                const ReadingText(
                   'Históricos, no pronóstico diario ni garantía de seguridad.',
                 ),
               ],
@@ -391,7 +392,9 @@ class _PlanEditorPageState extends State<PlanEditorPage> {
           child: ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              Text('${widget.plan.city.label} · ${widget.plan.activity.label}'),
+              ReadingText(
+                '${widget.plan.city.label} · ${widget.plan.activity.label}',
+              ),
               TextFormField(
                 controller: title,
                 enabled: !saving,
@@ -402,7 +405,9 @@ class _PlanEditorPageState extends State<PlanEditorPage> {
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                child: Text('Mes de la comparación: ${monthNames[month - 1]}'),
+                child: ReadingText(
+                  'Mes de la comparación: ${monthNames[month - 1]}',
+                ),
               ),
               TextFormField(
                 controller: notes,
@@ -414,7 +419,7 @@ class _PlanEditorPageState extends State<PlanEditorPage> {
                   labelText: 'Notas opcionales',
                 ),
               ),
-              const Text(
+              const ReadingText(
                 'Se conservan el mes, las preferencias y los datos de la comparación original. Para otro mes, ciudad o actividad, crea un plan desde una nueva comparación.',
               ),
               if (error != null)

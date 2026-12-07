@@ -1,5 +1,14 @@
 # Repetición de Chrome con Narrador
 
+Seguimiento vigente del 07/12: el usuario confirma que en 21d79c1 todavía solo
+se leen botones y título. Se detectó una diferencia concreta entre el árbol UIA
+y su texto de documento: la explicación de portada era etiqueta de un grupo con
+un encabezado hijo y no aparecía como texto del documento. El mismo patrón
+afectaba introducciones y tarjetas con controles. Se separaron títulos y párrafos
+como nodos hoja, sin convertirlos en botones ni añadirlos al recorrido de Tab.
+Ocho pruebas específicas pasan; registro en evidencias/lector_parrafos_20261207.md.
+La nueva escucha humana sigue pendiente y no se acredita con esas pruebas.
+
 Estado: pendiente de escuchar y registrar por una persona. El usuario reportó
 lectura desordenada y texto omitido en Chrome; no recuerda el texto exacto.
 Las nuevas pruebas automáticas no se anotan como validación humana.

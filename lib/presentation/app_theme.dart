@@ -82,6 +82,36 @@ ThemeData aireLibreTheme() {
   );
 }
 
+// En web, una etiqueta con hijos se representa como grupo, no como texto.
+// Cada párrafo conserva así un nodo hoja que el lector puede recorrer.
+class ReadingText extends StatelessWidget {
+  const ReadingText(
+    this.text, {
+    super.key,
+    this.style,
+    this.maxLines,
+    this.overflow,
+    this.textAlign,
+  });
+  final String text;
+  final TextStyle? style;
+  final int? maxLines;
+  final TextOverflow? overflow;
+  final TextAlign? textAlign;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    child: Text(
+      text,
+      style: style,
+      maxLines: maxLines,
+      overflow: overflow,
+      textAlign: textAlign,
+    ),
+  );
+}
+
 class PageIntro extends StatelessWidget {
   const PageIntro(
     this.title, {
@@ -119,7 +149,7 @@ class PageIntro extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                ReadingText(
                   eyebrow,
                   style: const TextStyle(
                     fontSize: 11,
@@ -143,7 +173,7 @@ class PageIntro extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
-                Text(
+                ReadingText(
                   description,
                   style: const TextStyle(
                     color: Color(0xFF586B5E),
@@ -177,7 +207,7 @@ class InfoNote extends StatelessWidget {
         ),
         const SizedBox(width: 10),
         Expanded(
-          child: Text(
+          child: ReadingText(
             text,
             style: const TextStyle(
               fontSize: 13,
@@ -200,6 +230,7 @@ class SectionHeading extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Semantics(
+        container: true,
         header: true,
         child: Text(
           title,
@@ -209,7 +240,7 @@ class SectionHeading extends StatelessWidget {
       ),
       if (description != null) ...[
         const SizedBox(height: 8),
-        Text(description!),
+        ReadingText(description!),
       ],
       const SizedBox(height: 16),
     ],

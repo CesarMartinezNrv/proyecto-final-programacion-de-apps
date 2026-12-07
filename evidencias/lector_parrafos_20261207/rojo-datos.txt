@@ -1,0 +1,67 @@
+00:00 +0: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart
+00:00 +0: procedencia y mediciones son texto separado en históricos
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: 'Enero'
+  Actual: 'Enero\n'
+            'Temperatura: 18.00 °C · 1/24 años\n'
+            'Lluvia: 3.00 mm/día · 1/24 años\n'
+            'Viento: 2.00 m/s · 1/24 años'
+   Which: is different. Both strings start the same, but the actual value also has the following
+trailing characters: \nTemperat ...
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart:38:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart line 38
+The test description was:
+  procedencia y mediciones son texto separado en históricos
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -1: procedencia y mediciones son texto separado en históricos [E]
+  Test failed. See exception logs above.
+  The test description was: procedencia y mediciones son texto separado en históricos
+  
+00:01 +0 -1: los datos del plan no se pierden como etiqueta junto a botones
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <0>
+  Actual: <3>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart:82:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart line 82
+The test description was:
+  los datos del plan no se pierden como etiqueta junto a botones
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -2: los datos del plan no se pierden como etiqueta junto a botones [E]
+  Test failed. See exception logs above.
+  The test description was: los datos del plan no se pierden como etiqueta junto a botones
+  
+00:01 +0 -2: los párrafos de portada son texto separado del encabezado
+00:01 +1 -2: la introducción de comparación conserva párrafos independientes
+00:02 +2 -2: las tarjetas conservan foco semántico al usar Tab y Enter
+00:02 +3 -2: expone el encabezado inicial sin activar accesibilidad manualmente
+00:02 +4 -2: la raíz conserva semántica al navegar y libera solo su propio cliente
+00:03 +5 -2: la navegación anuncia el botón de volver en español
+00:03 +6 -2: Some tests failed.
+
+Failing tests:
+  C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: los datos del plan no se pierden como etiqueta junto a botones
+  C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: procedencia y mediciones son texto separado en históricos

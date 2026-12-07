@@ -204,7 +204,7 @@ class _HomeHero extends StatelessWidget {
                           border: Border.all(color: const Color(0xFF86A68C)),
                           borderRadius: BorderRadius.circular(30),
                         ),
-                        child: const Text(
+                        child: const ReadingText(
                           'NATURALEZA A TU RITMO',
                           style: TextStyle(
                             color: Color(0xFFF2D6A3),
@@ -230,7 +230,7 @@ class _HomeHero extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      const Text(
+                      const ReadingText(
                         'Tu próxima salida, con más contexto. Descubre los meses que '
                         'coinciden con lo que te gusta hacer al aire libre.',
                         style: TextStyle(
@@ -256,7 +256,7 @@ class _HomeHero extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 24),
-                      const Text(
+                      const ReadingText(
                         'Paisaje ilustrado · Históricos de NASA POWER',
                         style: TextStyle(
                           color: Color(0xFFD4E0CE),
@@ -294,7 +294,7 @@ class _HeroFact extends StatelessWidget {
         ),
         const SizedBox(width: 7),
         Flexible(
-          child: Text(
+          child: ReadingText(
             label,
             style: const TextStyle(color: Color(0xFFFFF8EB), fontSize: 12),
           ),
