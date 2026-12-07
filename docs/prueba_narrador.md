@@ -4,6 +4,17 @@ Estado: pendiente de escuchar y registrar por una persona. El usuario reportó
 lectura desordenada y texto omitido en Chrome; no recuerda el texto exacto.
 Las nuevas pruebas automáticas no se anotan como validación humana.
 
+Seguimiento 07/12: el usuario concreta que Tab alterna entre el navegador y un
+recuadro grande del documento que anuncia AireLibre Ecuador. UIA expone los
+nombres de las tarjetas, y una prueba visual de Tab las resalta. Un test nuevo
+detectó que su semántica carecía de foco: el ExcludeSemantics exterior ocultaba
+el Focus interno de InkWell. Se desplaza la etiqueta/exclusión al contenido,
+conservando la semántica de foco y acción del control. Se prueban capacidad de
+foco, Tab, Mayús+Tab y Enter. Es una corrección de código comprobable; falta
+escuchar su resultado real con Narrador. El build terminó con salida 0 y se
+recargó Chrome en el mismo origen; se observó el avance visual de foco entre
+las dos primeras tarjetas y el retorno con Mayús+Tab, sin acreditar audio.
+
 ## Preparar
 
 Usar la nueva versión, con el árbol accesible activado por la app y controles

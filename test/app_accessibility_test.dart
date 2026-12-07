@@ -2,10 +2,71 @@ import 'package:airelibre_ecuador/app.dart';
 import 'package:airelibre_ecuador/presentation/app_semantics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/services.dart';
+
+import 'dart:ui' as ui;
 
 import 'app_test.dart' show UnusedRepository;
+import 'planning_flow_test.dart' show TestPlans;
 
 void main() {
+  testWidgets('las tarjetas conservan foco semántico al usar Tab y Enter', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final handle = tester.ensureSemantics();
+    try {
+      await tester.pumpWidget(
+        AireLibreApp(repository: UnusedRepository(), plans: TestPlans()),
+      );
+      await tester.pumpAndSettle();
+      final names = [
+        'Comparar meses',
+        'Consultar históricos',
+        'Mis planes',
+        'Conocer el alcance',
+      ];
+      for (final name in names) {
+        final data = tester.getSemantics(find.text(name)).getSemanticsData();
+        expect(data.label, name);
+        expect(data.hasAction(ui.SemanticsAction.tap), isTrue);
+        expect(
+          data.flagsCollection.isFocused,
+          isNot(ui.Tristate.none),
+          reason: '$name debe comunicar que puede recibir foco al lector',
+        );
+      }
+      for (final name in names) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pumpAndSettle();
+        expect(
+          tester.getSemantics(find.text(name)).flagsCollection.isFocused,
+          ui.Tristate.isTrue,
+          reason: 'Tab debe enfocar $name también en Semantics',
+        );
+      }
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.pumpAndSettle();
+      expect(
+        tester.getSemantics(find.text('Mis planes')).flagsCollection.isFocused,
+        ui.Tristate.isTrue,
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Todavía no hay planes. Compara meses y guarda uno.'),
+        findsOneWidget,
+      );
+    } finally {
+      await tester.pumpWidget(const SizedBox());
+      handle.dispose();
+    }
+  });
   testWidgets(
     'expone el encabezado inicial sin activar accesibilidad manualmente',
     (tester) async {

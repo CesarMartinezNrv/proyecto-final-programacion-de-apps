@@ -3,6 +3,12 @@
 Esta lista contrasta la guía de Pepe y Proyecto_Final.pdf con la evidencia real.
 No acredita actividades humanas que aún no se han realizado.
 
+Seguimiento de Narrador: el usuario reprodujo que se anuncia solo el documento.
+Se corrigió el foco semántico de las tarjetas y pasan cuatro pruebas de
+accesibilidad y su build web terminó con salida 0. Esa corrección posterior aún
+necesita gate completo, publicación y escucha humana. La CI verde de 856b795 corresponde al código previo.
+Registro del arreglo y límites en docs/prueba_narrador.md y evidencias/foco_20261207/.
+
 | Entregable | Estado y siguiente paso |
 | --- | --- |
 | RF01–RF06, SQLite y planes | Implementados; contratos, pruebas y límites en spec/spec.md y docs/arquitectura.md |

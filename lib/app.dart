@@ -185,17 +185,16 @@ class _RouteTile extends StatelessWidget {
   final String description;
   final VoidCallback onTap;
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    label: title,
-    hint: description,
-    onTap: onTap,
-    excludeSemantics: true,
-    child: Card(
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
+  Widget build(BuildContext context) => Card(
+    margin: EdgeInsets.zero,
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap,
+      child: Semantics(
+        button: true,
+        label: title,
+        hint: description,
+        excludeSemantics: true,
         child: Padding(
           padding: const EdgeInsets.all(22),
           child: Column(

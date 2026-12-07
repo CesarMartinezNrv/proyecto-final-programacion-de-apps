@@ -303,3 +303,36 @@ por lectura con for /f y comparación literal de la variable. También se añadi
 el nombre del paso que falla y la carpeta/rama observadas para diagnosticarlo.
 La lectura con for /f se comprobó en CMD: codex/completar-planificador. No se
 ejecutó una nueva subida ni se atribuye éxito del gate por arreglar el lanzador.
+# Corrección del foco de las tarjetas para el lector (07/12/2026)
+
+El usuario aclaró que Tab llega al documento y Narrador anuncia solo AireLibre
+Ecuador. Se inspeccionó la app servida en Chrome mediante UIA: los nombres y
+roles estaban presentes. Al enfocar la página y pulsar Tab, Comparar meses sí
+se resaltaba visualmente. Ninguna de esas observaciones acredita audio correcto.
+
+Se registró el contrato en 07860b8 y se añadió una prueba que falló: el nodo de
+Comparar meses tenía isFocused=Tristate.none, sin capacidad de foco accesible.
+La exclusión semántica exterior ocultaba el Focus interno de InkWell. La etiqueta
+y exclusión se movieron al contenido del control para conservar su foco y acción.
+
+Un primer ajuste produjo un nodo interior sin etiqueta: se corrigió sin quitar
+la aserción. El test también necesitó liberar el SemanticsHandle en finally,
+antes de la verificación final del framework. La suite de accesibilidad pasó
+los cuatro casos con salida 0: nombre/rol/acción/foco, Tab, Mayús+Tab, Enter y
+las regresiones anteriores. Rojo y verde en evidencias/foco_20261207/.
+
+El gate completo se ejecutó: formato limpio y análisis sin incidencias impresas,
+pero Dart terminó con -1073741816. Una suite completa separada quedó sin avanzar
+al cargar climate_repository_test.dart tras 14 casos y se canceló; no se declara
+éxito de esa suite ni se atribuye una causa no comprobada. Se intenta el build
+por separado para repetir en Chrome. Narrador debe volver a escucharse con el
+usuario; los tests no sustituyen esa validación humana.
+El build separado terminó correctamente con salida 0 antes de que se atendiera
+la petición de detener la espera. Se conserva ese resultado real, no se anota
+como cancelado. La app servida puede cargar el arreglo después de recargar,
+pero aún faltan el gate completo, publicación y escucha humana de este cambio.
+No se reutiliza la CI verde anterior como evidencia del arreglo.
+Se recargó el Chrome del usuario en http://127.0.0.1:8767 con Ctrl+Mayús+R.
+La interfaz volvió a mostrar las tarjetas; Tab resaltó Comparar meses, el
+siguiente Tab resaltó Consultar históricos y Mayús+Tab volvió al primero.
+No se recibió ni se grabó audio de Narrador: su anuncio sigue por confirmar.

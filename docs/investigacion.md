@@ -105,3 +105,21 @@ Fuentes: [activación web](https://docs.flutter.dev/ui/accessibility/web-accessi
 Para repetir la validación humana de B: recorrer consulta con lector, cambiar ciudad y variable,
 escuchar encabezados/unidades/cobertura y repetir con texto grande. Registrar
 dispositivo, lector y resultados reales; no marcar revisado antes de hacerlo.
+# Seguimiento de foco: incidencia reproducida en Chrome (07/12/2026)
+
+El usuario observó que el lector anunciaba solo el documento al recorrer la
+web. Tener botones con nombre en UIA no acreditó que comunicasen foco. La prueba
+nueva falló porque Comparar meses tenía isFocused=Tristate.none: no comunicaba
+si podía enfocarse. Se conservaba el resaltado visual de InkWell, pero la
+exclusión semántica exterior eliminaba la información del Focus interno.
+
+Se mueve la etiqueta y exclusión del texto duplicado dentro de InkWell para
+conservar nombre/rol/acción y estado de foco en el nodo del control. La prueba
+comprueba todas las tarjetas, su orden con Tab, Mayús+Tab y activación con Enter.
+No se marca como validación auditiva de Narrador hasta repetirla con una persona.
+
+Fuentes contrastadas con el SDK fijado 3.47.1:
+[Semantics.excludeSemantics](https://api.flutter.dev/flutter/widgets/Semantics/excludeSemantics.html)
+y [Focus.includeSemantics](https://api.flutter.dev/flutter/widgets/Focus/includeSemantics.html).
+Las páginas explican la exclusión de semántica descendiente y las propiedades
+de foco que expone Focus. No se añadieron dependencias ni cambió el SDK.

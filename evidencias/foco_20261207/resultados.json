@@ -1,0 +1,10 @@
+{
+  "gateFailure": "analysis process -1073741816 after No issues found",
+  "humanNarrator": "pending",
+  "fullSuite": "interrupted after no progress while loading climate_repository_test.dart, 14 cases reported",
+  "targetTestsExitCode": 0,
+  "gateExitCode": 1,
+  "targetTests": 4,
+  "build": "release build succeeded, exit code 0",
+  "buildExitCode": 0
+}
