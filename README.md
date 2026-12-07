@@ -102,6 +102,7 @@ virtual. Última implementación documentada: **6 de diciembre de 2026**.
 
 [Cierre de entrega y pendientes reales](docs/cierre_entrega.md).
 [Presentación: contenido y fuentes](docs/presentacion.md).
+[Presentación editable actualizada](docs/defensa_airelibre.pptx).
 
 MIT para código original. Datos [NASA POWER](https://power.larc.nasa.gov/)/MERRA-2;
 procedencia y créditos en [docs/api.md](docs/api.md) y assets/nasa. Roboto de

@@ -2,8 +2,9 @@
 
 Estado vigente, dependencias de PR y borrador del release en
 [cierre de entrega](cierre_entrega.md). La presentación de 11 diapositivas tiene
-su contenido y fuentes en [presentación](presentacion.md). Aún requiere exportar
-el archivo final al repositorio, ensayar y actualizar resultados del commit final.
+su contenido y fuentes en [presentación](presentacion.md). Aún requiere actualizar
+los resultados después de publicar e integrar, y ensayar. El archivo local
+actualizado ya está en docs/defensa_airelibre.pptx; la versión de Spaces es anterior.
 
 ## Producto
 

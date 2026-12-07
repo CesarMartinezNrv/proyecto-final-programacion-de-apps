@@ -266,3 +266,31 @@ errores, semántica y 320 px/200 %. El gate completo siguió bloqueado por la sa
 anómala -1073741816 del proceso Dart. No se declara CI o suite completa final verde.
 Renders inspeccionados son de widgets Flutter, no de Chrome. Hallazgo humano
 de Narrador sigue abierto. Registro y límites: evidencias/interfaz_20261207.md.
+# Comprobación completa y empaquetado posteriores (07/12/2026)
+
+Solicitud: ejecutar lo pendiente conforme a la guía, sin añadir funciones.
+Se repitió scripts/check.ps1 -Build sobre 64cb2ca: SDK, datos NASA, lockfile,
+formato, análisis, 51 pruebas, worker/hash y build web superados, salida 0.
+Esta ejecución sustituye el bloqueo técnico como estado vigente de ese gate;
+los fallos anteriores permanecen históricos. No hubo cambios de código posteriores.
+
+La sonda SQLite volvió a compilar, pero Chrome salió -2147483645 antes de completar
+la prueba. El push normal con Git del runtime y hook configurado falló al acceder
+a git credential-manager (sh.exe/NtCreateDirectoryObject). No se omitió el hook,
+no se usaron credenciales alternativas ni se atribuyó publicación exitosa.
+GitHub confirmó PR #4 en 37e26e3, PR #5 en 66873b8; release list vacío.
+Lectura de protección de main: 403, no se infiere protección ausente ni presente.
+
+Artifact Session no respondió después de reconectar y repetir, por lo que se usó
+el flujo local de la habilidad Presentations. Se generó PPTX de 11 diapositivas
+con nueve actividades, resultados actuales y pendientes explícitos. Se revisaron
+los renders y las notas del paquete. Los validadores y la importación superaron
+sus comprobaciones; fs.link del paso final dio EPERM. Se copió el candidato
+validado sin modificarlo y se verificó SHA-256. Registro de ese límite conservado.
+Se corrigió una línea que tocaba la segunda columna; no se afirma uso de PowerPoint.
+
+ZIP del build comprobado: 50 entradas, 15 MB aproximados, manifiesto/hash y SHA
+de origen en evidencias/cierre_20261207/. Es un artefacto local para revisión,
+sin tag ni release publicados. La presentación queda dentro del repositorio.
+Narrador, revisión humana de datos/PR, permisos efectivos, ensayo y video final
+siguen pendientes; integración/release se mantienen aplazados por el usuario.

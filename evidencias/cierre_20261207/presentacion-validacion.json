@@ -1,0 +1,8 @@
+{
+  "sha256": "f324766acce0c744a7005a740a45f11dda3befa76754fe58569505e243c5ed19",
+  "slides": 11,
+  "packageAndLayoutChecks": "passed before finalizer link step",
+  "firstPartyImport": "passed before finalizer link step",
+  "publication": "copyFile exclusive, SHA-256 identical; fs.link unsupported (EPERM)",
+  "finalizerReceipt": "not completed because link failed"
+}

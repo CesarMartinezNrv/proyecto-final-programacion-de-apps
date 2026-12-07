@@ -7,27 +7,36 @@ No acredita actividades humanas que aún no se han realizado.
 | --- | --- |
 | RF01–RF06, SQLite y planes | Implementados; contratos, pruebas y límites en spec/spec.md y docs/arquitectura.md |
 | Especificación, arquitectura, seguridad y bitácora | Versionadas. Revisar su explicación durante el ensayo |
-| Pruebas del código 3e223a5 | 47 resultados satisfactorios el 07/12, pero Dart termina con -1073741816 y el gate completo falla. Formato y análisis sí superados dentro de esa ejecución |
+| Pruebas del código 64cb2ca | scripts/check.ps1 -Build completo con salida 0: 51 pruebas, formato, análisis, worker y build web. Log en evidencias/cierre_20261207/check.txt |
 | SQLite en Chrome | PASS de la ejecución del usuario sobre 66873b8 conservado. Repetición del agente el 07/12 bloqueada: Chrome termina con -2147483645 |
-| CI final | Pendiente de publicar los commits locales y comprobar el SHA nuevo. Un run verde de 66873b8 no valida 3e223a5 |
+| CI final | Pendiente de publicar los commits locales y comprobar el SHA nuevo. Push intentado con hook activo, bloqueado al acceder al gestor de credenciales. Un run verde anterior no valida estos cambios |
 | MCP | Operación GitHub real y límites documentados. Falta comprobar permisos efectivos de la instalación desde GitHub |
 | Bloque avanzado | Hooks con evidencia real de bloqueo y corrección, sin desactivarlos |
 | Investigación | Aplicada al código y documentada. Falta escuchar Narrador en Chrome y confirmar novedad en clase |
-| Presentación | Preparada en Spaces, con 11 diapositivas y notas para ambos. Contenido y fuentes en presentacion.md. Exportar desde Spaces para añadir el archivo final al repositorio |
+| Presentación | Copia local actualizada en docs/defensa_airelibre.pptx, 11 diapositivas con notas para ambos. Incluye nueve actividades y gate de 51 pruebas. La copia anterior de Spaces sigue desactualizada: el servicio no respondió al intentar editar |
+| Artefacto web | ZIP de revisión de 64cb2ca preparado, 50 entradas y hash en evidencias/cierre_20261207/artefacto.json. No es release publicado ni sustituye la prueba de instalación limpia en Chrome |
 | Video de respaldo | Existe el de César de una versión anterior. Grabar y reproducir el recorrido del commit final antes de usarlo como evidencia final |
 | Revisión cruzada | Sigue pendiente la revisión real de cada integrante. El agente no la sustituye |
 | Integración y release v1.0 | Pendientes por indicación del usuario de aplazar merge |
 
 ## Comprobaciones y publicación pendientes
 
-En este equipo, el archivo externo outputs/actualizar-y-probar-lector.cmd prepara
-PATH, ejecuta check.ps1 -Build, sonda SQLite y git push con el hook activo. Si un
-paso falla, se detiene. Publica sobre el mismo PR #5, sin crear otro ni integrar.
-Después sirve build/web en http://127.0.0.1:8767 para la prueba de Narrador.
+En este equipo, outputs/verificar-y-subir-interfaz.cmd prepara PATH y ejecuta
+check.ps1 -Build, sonda SQLite y push normal a codex/completar-planificador con
+el hook activo, según la rama solicitada por el usuario. Si un paso falla, se
+detiene. No hace merge. outputs/ver-interfaz.cmd recompila y sirve la app en
+http://127.0.0.1:8767 para comprobarla en Chrome.
+
+El agente superó el gate completo sobre 64cb2ca, pero Chrome volvió a terminar
+con -2147483645 en la sonda. El push con el Git incluido en el runtime falló
+en git credential-manager, con error de acceso de sh.exe a BaseNamedObjects.
+Los fallos están registrados; no se cambian credenciales ni se omite el hook.
+Tampoco se acredita una grabación nueva: el navegador no llegó a arrancar.
 
 No interpretar «All tests passed» como éxito del comando si su proceso devuelve
 un código distinto de cero. Guardar la salida completa y contrastar la CI del SHA.
-Logs del 07/12 en evidencias/rol_b_20261207/.
+Logs históricos en evidencias/rol_b_20261207/ e interfaz_20261207/; resultados
+de este cierre en evidencias/cierre_20261207/.
 
 ## Dependencias de revisión, sin ejecutar merge
 
@@ -44,6 +53,11 @@ Revisar primero #1 y después #2, como se acordó. Antes de integrar, actualizar
 las bases dependientes con la rama ya revisada y volver a comprobar el diff y
 la CI. El historial compartido no implica que cada PR se deba fusionar a ciegas.
 Cada autor necesita la revisión del compañero, sin autoaprobación.
+
+La consulta de protección de main devolvió 403 de la integración; no acredita
+protección ausente ni protección comprobada en esta sesión. La colección de
+releases devolvió []: no hay release publicado al consultar. Falta contrastar
+los permisos efectivos y la protección desde una cuenta con acceso administrativo.
 
 ## Borrador del release v1.0 para después de la integración
 

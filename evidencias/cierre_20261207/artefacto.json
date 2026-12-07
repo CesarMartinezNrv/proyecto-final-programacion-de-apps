@@ -1,0 +1,11 @@
+{
+  "sourceCommit": "64cb2caddd3df266dd175b1b47272a872df75237",
+  "artifact": "airelibre-web-64cb2ca-revision.zip",
+  "sha256": "7598BAC83BAFB2744ECE069F07D73D747365B382CE84912D122A09E21E07E0C0",
+  "validation": "scripts/check.ps1 -Build",
+  "validationExitCode": 0,
+  "tests": 51,
+  "sqliteChrome": "blocked: Chrome exited -2147483645",
+  "published": false,
+  "release": false
+}
