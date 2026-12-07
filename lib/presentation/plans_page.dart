@@ -86,8 +86,31 @@ class _PlansPageState extends State<PlansPage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.bookmarks_outlined, size: 64),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Color(0xFFF0E2C8),
+                      borderRadius: BorderRadius.all(Radius.circular(28)),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.all(28),
+                      child: Icon(
+                        Icons.bookmarks_outlined,
+                        size: 54,
+                        color: Color(0xFF355943),
+                      ),
+                    ),
+                  ),
                   SizedBox(height: 20),
+                  Text(
+                    'Tu siguiente salida empieza aquí',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF193F30),
+                    ),
+                  ),
+                  SizedBox(height: 12),
                   Text(
                     'Todavía no hay planes. Compara meses y guarda uno.',
                     textAlign: TextAlign.center,
@@ -103,12 +126,14 @@ class _PlansPageState extends State<PlansPage> {
             child: ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                SectionHeading(
+                PageIntro(
                   'Tu próxima aventura',
+                  eyebrow: 'TUS IDEAS, A MANO',
+                  icon: Icons.bookmarks_outlined,
                   description:
                       '${plans.length} planes guardados. Cada uno conserva su comparación original.',
                 ),
-                const Text(
+                const InfoNote(
                   'Los planes se guardan en este dispositivo. En web usa siempre la misma dirección y puerto. Borrar los datos del navegador también borra los planes.',
                 ),
                 for (final p in plans)
@@ -119,9 +144,16 @@ class _PlansPageState extends State<PlansPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           ExcludeSemantics(
-                            child: Icon(
-                              p.activity.icon,
-                              color: Theme.of(context).colorScheme.primary,
+                            child: Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF1E6CF),
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Icon(
+                                p.activity.icon,
+                                color: Theme.of(context).colorScheme.primary,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 12),
@@ -135,10 +167,14 @@ class _PlansPageState extends State<PlansPage> {
                           Text(
                             'Temperatura ${p.preferences.minTemperature}–${p.preferences.maxTemperature} °C; lluvia ≤ ${p.preferences.maxRain} mm/día; viento ≤ ${p.preferences.maxWind} m/s.',
                           ),
-                          Text(
-                            'Datos: ${p.datasetId}\nDescarga: ${p.downloadedAt.toUtc().toIso8601String()}\nReglas: ${p.rules}',
-                          ),
-                          if (p.notes.isNotEmpty) Text(p.notes),
+                          const SizedBox(height: 10),
+                          if (p.notes.isNotEmpty)
+                            Text(
+                              p.notes,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          const Divider(height: 28),
                           Wrap(
                             spacing: 12,
                             children: [

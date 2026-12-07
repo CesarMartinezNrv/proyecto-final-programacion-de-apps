@@ -30,6 +30,12 @@ void main() {
         'Conocer el alcance',
       ];
       for (final name in names) {
+        await tester.scrollUntilVisible(
+          find.text(name).hitTestable(),
+          250,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
         final data = tester.getSemantics(find.text(name)).getSemanticsData();
         expect(data.label, name);
         expect(data.hasAction(ui.SemanticsAction.tap), isTrue);
@@ -39,6 +45,12 @@ void main() {
           reason: '$name debe comunicar que puede recibir foco al lector',
         );
       }
+      await tester.scrollUntilVisible(
+        find.text('Planifica tu próxima actividad').hitTestable(),
+        -250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
       for (final name in names) {
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await tester.pumpAndSettle();

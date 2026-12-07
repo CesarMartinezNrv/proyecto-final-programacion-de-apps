@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../domain/climate.dart';
 import '../domain/climate_repository.dart';
 import 'history_view_model.dart';
+import 'app_theme.dart';
 
 enum ClimateMetric {
   rain('Lluvia', 'mm/día'),
@@ -57,19 +58,14 @@ class _HistoryPageState extends State<HistoryPage> {
             key: const PageStorageKey('history-scroll'),
             padding: const EdgeInsets.all(20),
             children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  'Explora el clima de cada mes',
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
+              const PageIntro(
+                'Explora el clima de cada mes',
+                eyebrow: 'EL CLIMA EN PERSPECTIVA',
+                icon: Icons.bar_chart_rounded,
+                description:
+                    'Compara patrones de 2001–2024. Son medias históricas; '
+                    'no son un pronóstico diario ni garantizan condiciones seguras.',
               ),
-              const SizedBox(height: 12),
-              const Text(
-                'Compara patrones de 2001–2024. Son medias históricas; '
-                'no son un pronóstico diario ni garantizan condiciones seguras.',
-              ),
-              const SizedBox(height: 24),
               DropdownButtonFormField<City>(
                 key: ValueKey(model.city),
                 initialValue: model.city,

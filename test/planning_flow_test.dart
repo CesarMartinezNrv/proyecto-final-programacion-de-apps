@@ -54,6 +54,11 @@ void main() {
       );
       final plans = TestPlans();
       await tester.pumpWidget(AireLibreApp(repository: climate, plans: plans));
+      await tester.scrollUntilVisible(
+        find.text('Comparar meses').hitTestable(),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.text('Comparar meses'));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
@@ -98,11 +103,24 @@ void main() {
       await tester.tap(find.text('Guardar cambios'));
       await tester.pumpAndSettle();
       expect(plans.rows.values.single.title, 'Salida de prueba');
+      // Let the visible save confirmation finish before interacting below it.
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Mis planes').hitTestable(),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.text('Mis planes'));
       await tester.pumpAndSettle();
       expect(find.text('Salida de prueba'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Editar').hitTestable(),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.text('Editar'));
       await tester.pumpAndSettle();
       await tester.enterText(
@@ -113,6 +131,13 @@ void main() {
       await tester.tap(find.text('Guardar cambios'));
       await tester.pumpAndSettle();
       expect(find.text('Salida editada'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Eliminar').hitTestable(),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.text('Eliminar'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Cancelar'));

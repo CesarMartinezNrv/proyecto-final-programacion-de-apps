@@ -74,136 +74,150 @@ class _PlanningPageState extends State<PlanningPage> {
             key: const PageStorageKey('comparison-scroll'),
             padding: const EdgeInsets.all(20),
             children: [
-              const SectionHeading(
+              const PageIntro(
                 'Encuentra tu mes',
+                eyebrow: 'PLANIFICA A TU RITMO',
+                icon: Icons.explore_outlined,
                 description: 'Elige dónde y qué quieres hacer. Después ajusta tus preferencias.',
               ),
-              Form(
-                key: form,
-                child: Column(
-                  children: [
-                    DropdownButtonFormField<City>(
-                      initialValue: city,
-                      isExpanded: true,
-                      decoration: const InputDecoration(labelText: 'Ciudad'),
-                      items: [
-                        for (final c in City.values)
-                          DropdownMenuItem(
-                            value: c,
-                            child: Text(
-                              c.label,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
+              Card(
+                margin: EdgeInsets.zero,
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Form(
+                    key: form,
+                    child: Column(
+                      children: [
+                        DropdownButtonFormField<City>(
+                          initialValue: city,
+                          isExpanded: true,
+                          decoration: const InputDecoration(
+                            labelText: 'Ciudad',
                           ),
-                      ],
-                      onChanged: model.loading
-                          ? null
-                          : (v) => setState(() {
-                              city = v!;
-                              model.invalidateComparison();
-                            }),
-                    ),
-                    const SizedBox(height: 24),
-                    const Align(
-                      alignment: Alignment.centerLeft,
-                      child: SectionHeading('Tu actividad'),
-                    ),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Wrap(
-                        spacing: 10,
-                        runSpacing: 10,
-                        children: [
-                          for (final a in Activity.values)
-                            ChoiceChip(
-                              key: ValueKey('activity-${a.name}'),
-                              avatar: ExcludeSemantics(
-                                child: Icon(a.icon, size: 20),
-                              ),
-                              label: Text(a.label),
-                              selected: activity == a,
-                              onSelected: model.loading
-                                  ? null
-                                  : (_) => setState(() {
-                                      drafts[activity] = fields
-                                          .map((f) => f.text)
-                                          .toList();
-                                      activity = a;
-                                      defaults();
-                                      model.invalidateComparison();
-                                    }),
-                            ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 28),
-                    const Align(
-                      alignment: Alignment.centerLeft,
-                      child: SectionHeading(
-                        'Tus preferencias',
-                        description:
-                            'Los valores iniciales son ejemplos editables del programa, no recomendaciones de NASA. '
-                            'Las nuevas actividades comparten un perfil inicial; ajústalo a tus preferencias.',
-                      ),
-                    ),
-                    LayoutBuilder(
-                      builder: (context, constraints) {
-                        final twoColumns =
-                            constraints.maxWidth >= 600 &&
-                            MediaQuery.textScalerOf(context).scale(16) <= 24;
-                        final width = twoColumns
-                            ? (constraints.maxWidth - 16) / 2
-                            : constraints.maxWidth;
-                        return Wrap(
-                          spacing: 16,
-                          runSpacing: 16,
-                          children: [
-                            for (var i = 0; i < fields.length; i++)
-                              SizedBox(
-                                width: width,
-                                child: TextFormField(
-                                  controller: fields[i],
-                                  onChanged: (_) =>
-                                      model.invalidateComparison(),
-                                  enabled: !model.loading,
-                                  keyboardType:
-                                      const TextInputType.numberWithOptions(
-                                        decimal: true,
-                                        signed: true,
-                                      ),
-                                  decoration: InputDecoration(
-                                    labelText: [
-                                      'Temperatura mínima (°C)',
-                                      'Temperatura máxima (°C)',
-                                      'Lluvia máxima (mm/día)',
-                                      'Viento máximo (m/s)',
-                                    ][i],
-                                    errorMaxLines: 4,
-                                  ),
-                                  validator: (text) {
-                                    final n = double.tryParse(
-                                      (text ?? '').trim().replaceAll(',', '.'),
-                                    );
-                                    return n == null || !n.isFinite
-                                        ? 'Introduce un número finito.'
-                                        : null;
-                                  },
+                          items: [
+                            for (final c in City.values)
+                              DropdownMenuItem(
+                                value: c,
+                                child: Text(
+                                  c.label,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                           ],
-                        );
-                      },
+                          onChanged: model.loading
+                              ? null
+                              : (v) => setState(() {
+                                  city = v!;
+                                  model.invalidateComparison();
+                                }),
+                        ),
+                        const SizedBox(height: 24),
+                        const Align(
+                          alignment: Alignment.centerLeft,
+                          child: SectionHeading('Tu actividad'),
+                        ),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: Wrap(
+                            spacing: 10,
+                            runSpacing: 10,
+                            children: [
+                              for (final a in Activity.values)
+                                ChoiceChip(
+                                  key: ValueKey('activity-${a.name}'),
+                                  avatar: ExcludeSemantics(
+                                    child: Icon(a.icon, size: 20),
+                                  ),
+                                  label: Text(a.label),
+                                  selected: activity == a,
+                                  onSelected: model.loading
+                                      ? null
+                                      : (_) => setState(() {
+                                          drafts[activity] = fields
+                                              .map((f) => f.text)
+                                              .toList();
+                                          activity = a;
+                                          defaults();
+                                          model.invalidateComparison();
+                                        }),
+                                ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 28),
+                        const Align(
+                          alignment: Alignment.centerLeft,
+                          child: SectionHeading(
+                            'Tus preferencias',
+                            description:
+                                'Los valores iniciales son ejemplos editables del programa, no recomendaciones de NASA. '
+                                'Las nuevas actividades comparten un perfil inicial; ajústalo a tus preferencias.',
+                          ),
+                        ),
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final twoColumns =
+                                constraints.maxWidth >= 600 &&
+                                MediaQuery.textScalerOf(context).scale(16) <=
+                                    24;
+                            final width = twoColumns
+                                ? (constraints.maxWidth - 16) / 2
+                                : constraints.maxWidth;
+                            return Wrap(
+                              spacing: 16,
+                              runSpacing: 16,
+                              children: [
+                                for (var i = 0; i < fields.length; i++)
+                                  SizedBox(
+                                    width: width,
+                                    child: TextFormField(
+                                      controller: fields[i],
+                                      onChanged: (_) =>
+                                          model.invalidateComparison(),
+                                      enabled: !model.loading,
+                                      keyboardType:
+                                          const TextInputType.numberWithOptions(
+                                            decimal: true,
+                                            signed: true,
+                                          ),
+                                      decoration: InputDecoration(
+                                        labelText: [
+                                          'Temperatura mínima (°C)',
+                                          'Temperatura máxima (°C)',
+                                          'Lluvia máxima (mm/día)',
+                                          'Viento máximo (m/s)',
+                                        ][i],
+                                        errorMaxLines: 4,
+                                      ),
+                                      validator: (text) {
+                                        final n = double.tryParse(
+                                          (text ?? '').trim().replaceAll(
+                                            ',',
+                                            '.',
+                                          ),
+                                        );
+                                        return n == null || !n.isFinite
+                                            ? 'Introduce un número finito.'
+                                            : null;
+                                      },
+                                    ),
+                                  ),
+                              ],
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 20),
+                        FilledButton(
+                          onPressed: model.loading ? null : compare,
+                          child: const Text('Comparar con mis preferencias'),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 20),
-                    FilledButton(
-                      onPressed: model.loading ? null : compare,
-                      child: const Text('Comparar con mis preferencias'),
-                    ),
-                  ],
+                  ),
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 28),
               if (model.loading)
                 const LinearProgressIndicator(
                   semanticsLabel: 'Comparando meses',

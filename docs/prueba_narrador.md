@@ -4,6 +4,12 @@ Estado: pendiente de escuchar y registrar por una persona. El usuario reportó
 lectura desordenada y texto omitido en Chrome; no recuerda el texto exacto.
 Las nuevas pruebas automáticas no se anotan como validación humana.
 
+Resultado parcial comunicado por el usuario el 07/12, antes del segundo diseño:
+con la corrección de foco, Tab sí lee los tres botones y el título. No leyó el
+texto de la portada al usar Tab. Se registra como comprobación de controles,
+sin atribuir una lectura continua satisfactoria del contenido. Siguen pendientes
+la navegación por encabezados/texto y el resto del recorrido del documento.
+
 Seguimiento 07/12: el usuario concreta que Tab alterna entre el navegador y un
 recuadro grande del documento que anuncia AireLibre Ecuador. UIA expone los
 nombres de las tarjetas, y una prueba visual de Tab las resalta. Un test nuevo

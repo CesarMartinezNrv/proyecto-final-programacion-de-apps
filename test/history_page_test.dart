@@ -44,6 +44,11 @@ void main() {
       store: MemoryClimateDatasetStore(),
     );
     await tester.pumpWidget(AireLibreApp(repository: repo));
+    await tester.scrollUntilVisible(
+      find.text('Consultar históricos').hitTestable(),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('Consultar históricos'));
     await tester.pumpAndSettle();
     expect(find.text('Quito · 2001–2024'), findsOneWidget);

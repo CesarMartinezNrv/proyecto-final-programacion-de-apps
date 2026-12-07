@@ -26,6 +26,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/nasa/
+    - assets/images/
   fonts:
     - family: Roboto
       fonts:

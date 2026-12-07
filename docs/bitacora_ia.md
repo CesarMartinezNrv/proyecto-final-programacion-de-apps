@@ -1,5 +1,39 @@
 # Bitácora de IA
 
+## Diseño naturaleza y aventura · 07/12/2026
+
+El usuario eligió paisaje, verde oscuro, crema y acentos cálidos. Se registró
+el alcance antes de implementar en 04df17e. Codex modificó portada, tema,
+encabezados, agrupación del formulario y presentación de planes. Se conserva
+el foco accesible corregido en 13fdcf6. No cambia datos, perfiles, reglas,
+repositorios ni esquema SQLite.
+
+La ilustración se generó con image_gen integrado, sin CLI ni clave API.
+El prompt exacto, su carácter imaginario y el asset local están registrados en
+docs/recursos_visuales.md. La imagen es decorativa y no representa una muestra
+NASA. Se revisó antes de incorporarla y no requiere red para mostrarse.
+
+Errores reales: se corrigió un paréntesis durante formato. La portada más alta
+dejó controles de las pruebas fuera de la pantalla; se desplazan hasta ser
+pulsables conservando las aserciones de foco y navegación. El flujo completo
+detectó que la confirmación temporal de guardado tapaba Editar; el test espera
+su desaparición antes de continuar. Una captura aislada salió sin el paisaje
+por no haber esperado su decodificación: se añadió precacheImage al capturador.
+También se ajustó la tipografía a 320 px con texto al 200 % para evitar partir
+palabras del título. Las capturas finales se inspeccionan después de regenerar.
+
+El gate completo pasó 52 pruebas, análisis, formato, worker y build web con
+salida 0, también al repetir tras el ajuste final de tipografía. La suite específica
+de actividades y accesibilidad pasó ocho casos con salida 0 después de esos
+ajustes. Logs y resultados vigentes: evidencias/diseno_naturaleza_20261207/.
+
+El usuario confirmó que Tab anuncia tres botones y título antes del rediseño.
+Se observó el diseño cargado en Chrome, sin atribuirle una prueba auditiva:
+la lectura continua de portada y el recorrido restante siguen pendientes.
+La sonda SQLite y la CI del usuario en 856b795 se conservan como evidencia de
+esa versión anterior. No se ha publicado este diseño ni realizado merge,
+aprobación humana, video nuevo o release.
+
 ## Seguimiento del PR #5 y lector · 06/12/2026
 
 El usuario pidió continuar tras crear el PR. Se verificó la CI real de 66873b8

@@ -17,6 +17,14 @@ import 'planning_flow_test.dart' show TestPlans;
 
 Future<void> capture(WidgetTester tester, String name) async {
   if (!const bool.fromEnvironment('AIRELIBRE_CAPTURE')) return;
+  final context = tester.element(find.byType(MaterialApp));
+  await tester.runAsync(
+    () => precacheImage(
+      const AssetImage('assets/images/andino-hero.png'),
+      context,
+    ),
+  );
+  await tester.pumpAndSettle();
   final boundary = tester.renderObject<RenderRepaintBoundary>(
     find.byKey(const ValueKey('preview')),
   );
@@ -140,6 +148,7 @@ void main() {
       RepaintBoundary(
         key: const ValueKey('preview'),
         child: MaterialApp(
+          debugShowCheckedModeBanner: app.debugShowCheckedModeBanner,
           theme: Theme.of(appContext),
           locale: app.locale,
           supportedLocales: app.supportedLocales,
