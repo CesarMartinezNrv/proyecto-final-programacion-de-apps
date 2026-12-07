@@ -294,3 +294,12 @@ de origen en evidencias/cierre_20261207/. Es un artefacto local para revisión,
 sin tag ni release publicados. La presentación queda dentro del repositorio.
 Narrador, revisión humana de datos/PR, permisos efectivos, ensayo y video final
 siguen pendientes; integración/release se mantienen aplazados por el usuario.
+# Corrección del lanzador CMD tras ejecución del usuario (07/12/2026)
+
+El archivo verificar-y-subir-interfaz.cmd se detenía antes de las pruebas con
+un aviso genérico. Se reprodujo: git branch --show-current mostraba la rama
+correcta, pero la tubería a findstr /x devolvía 1 en CMD. Se sustituyó ese filtro
+por lectura con for /f y comparación literal de la variable. También se añadió
+el nombre del paso que falla y la carpeta/rama observadas para diagnosticarlo.
+La lectura con for /f se comprobó en CMD: codex/completar-planificador. No se
+ejecutó una nueva subida ni se atribuye éxito del gate por arreglar el lanzador.
