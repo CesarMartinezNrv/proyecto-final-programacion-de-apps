@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../domain/climate.dart';
 import '../domain/planning.dart';
+import 'activity_visuals.dart';
+import 'app_theme.dart';
 
 class PlansPage extends StatefulWidget {
   const PlansPage({super.key, required this.repository});
@@ -81,7 +83,17 @@ class _PlansPageState extends State<PlansPage> {
           return const Center(
             child: Padding(
               padding: EdgeInsets.all(24),
-              child: Text('Todavía no hay planes. Compara meses y guarda uno.'),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.bookmarks_outlined, size: 64),
+                  SizedBox(height: 20),
+                  Text(
+                    'Todavía no hay planes. Compara meses y guarda uno.',
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
             ),
           );
         }
@@ -91,6 +103,11 @@ class _PlansPageState extends State<PlansPage> {
             child: ListView(
               padding: const EdgeInsets.all(20),
               children: [
+                SectionHeading(
+                  'Tu próxima aventura',
+                  description:
+                      '${plans.length} planes guardados. Cada uno conserva su comparación original.',
+                ),
                 const Text(
                   'Los planes se guardan en este dispositivo. En web usa siempre la misma dirección y puerto. Borrar los datos del navegador también borra los planes.',
                 ),
@@ -101,6 +118,13 @@ class _PlansPageState extends State<PlansPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          ExcludeSemantics(
+                            child: Icon(
+                              p.activity.icon,
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
                           Text(
                             p.title,
                             style: Theme.of(context).textTheme.titleLarge,

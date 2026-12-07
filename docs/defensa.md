@@ -13,6 +13,8 @@ documento como evidencia de un ensayo ya realizado.
    y procedencia. Explicar que PRECTOTCORR es tasa mm/día y WS2M es m/s.
 3. Comparar: elegir actividad, confirmar límites, abrir un mes y explicar cada
    punto del 0–3. Mostrar un rango invertido, corregirlo y comparar de nuevo.
+   El catálogo incluye nueve actividades; las seis nuevas comparten un perfil
+   inicial editable, sin umbrales deportivos atribuidos a NASA.
 4. Guardar un plan de ejemplo, abrir su detalle, recargar, editar título/notas,
    cancelar borrado y después eliminar solo ese plan de prueba.
 5. Explicar que el plan conserva las medias y preferencias usadas, aunque la

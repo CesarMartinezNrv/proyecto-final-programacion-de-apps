@@ -3,7 +3,7 @@
 **AireLibre Ecuador**: planificador de actividades al aire libre con históricos de NASA POWER.
 
 Flujo implementado: consultar históricos NASA POWER 2001–2024 de Quito,
-Guayaquil y Cuenca, elegir caminar/ciclismo/picnic, ajustar preferencias,
+Guayaquil y Cuenca, elegir entre nueve actividades, ajustar preferencias,
 comparar los 12 meses con razones y guardar, listar, editar y eliminar planes.
 SQLite conserva datos y planes en el navegador; migraciones v1/v2→v3 sin borrar
 históricos. Integra la base de josef3883 y completa el flujo con ayuda de Codex.
@@ -14,6 +14,14 @@ históricos. Integra la base de josef3883 y completa el flujo con ayuda de Codex
 [Estado de entrega](docs/entrega.md) ·
 [Consulta de César](evidencias/rol_a.md) ·
 [Base SQLite de josef3883](evidencias/t09a_sqlite.md).
+
+Actividades: caminar, ciclismo recreativo, picnic, correr, senderismo, fútbol,
+baloncesto, tenis y voleibol. Los perfiles iniciales son ejemplos editables.
+
+![Inicio renovado, render del widget Flutter](evidencias/interfaz_20261207/inicio-escritorio.png)
+![Selector de nueve actividades, render del widget Flutter](evidencias/interfaz_20261207/actividades-escritorio.png)
+
+Capturas anteriores del flujo completo:
 
 ![Comparación de meses y explicación](evidencias/comparacion-resultados.png)
 ![Planes guardados](evidencias/planes.png)

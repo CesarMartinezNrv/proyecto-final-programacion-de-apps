@@ -3,7 +3,8 @@
 ## Qué problema resuelve
 
 Ayuda a comparar qué meses han tenido condiciones históricas más cercanas a
-tus preferencias para caminar, ciclismo recreativo o picnic en Quito, Guayaquil
+tus preferencias para caminar, ciclismo recreativo, picnic, correr, senderismo,
+fútbol, baloncesto, tenis o voleibol en Quito, Guayaquil
 y Cuenca. No predice el tiempo del día de una salida.
 
 ## Ejecutar
@@ -125,7 +126,7 @@ texto grande. Estas comprobaciones no acreditan que Narrador lea correctamente.
 
 ## Guion para explicar en la defensa
 
-1. Mostrar el problema, las tres ciudades y las tres actividades.
+1. Mostrar el problema, las tres ciudades y las nueve actividades.
 2. Recorrer consulta → comparación → explicación → guardar → Mis planes.
 3. Recargar, abrir el plan, editarlo y cancelar una eliminación.
 4. Abrir `compareMonths`: explicar las tres condiciones y el desempate.

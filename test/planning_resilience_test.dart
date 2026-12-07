@@ -207,7 +207,11 @@ void main() {
           home: PlanningPage(climate: PageRepository(), plans: TestPlans()),
         ),
       );
-      await tester.ensureVisible(find.text('Comparar con mis preferencias'));
+      await tester.scrollUntilVisible(
+        find.text('Comparar con mis preferencias').hitTestable(),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.text('Comparar con mis preferencias'));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(

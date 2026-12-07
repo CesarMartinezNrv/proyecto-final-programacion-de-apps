@@ -236,3 +236,33 @@ docs/cierre_entrega.md contrasta los entregables, dependencias de PR y borrador
 del release. Se corrigió la ruta obsoleta de PowerShell en el CMD externo de
 comprobación/publicación. Sin modificar código del producto, gates, permisos de
 GitHub ni protección de main. Sin mensajes al compañero, aprobaciones o merge.
+# Actividades e interfaz solicitadas por Pepe (07/12/2026)
+
+El usuario pidió añadir deportes y mejorar la interfaz sobre la versión completa
+de César. Se creó la rama local codex/completar-planificador desde el historial
+de revisión de B, que ya contiene 37e26e3 y las correcciones de SQLite v3 y lector.
+No se hizo merge a main ni se perdió la rama codex/verificacion-rol-b.
+
+Especificación previa 6bc0190: seis actividades nuevas con un perfil común de
+inicio editable ya existente en caminar. No se inventaron recomendaciones
+meteorológicas para cada deporte. Se conservaron los nombres persistidos de
+las tres actividades anteriores y las reglas. No se añadieron dependencias.
+
+Se implementaron tema, inicio adaptable con paisaje vectorial propio, selector
+de nueve actividades, campos en columnas y presentación de planes. Se conservaron
+unidades, cobertura y acciones de guardado. Pruebas sobre archivo SQLite real
+comprueban las nueve identidades después de reabrir.
+
+Errores reales: el primer borrador del test usó summarize en vez del contrato
+summarizeMonths; se corrigió antes de registrar el rojo de catálogo (3 frente a
+9). El hero fusionó la etiqueta de encabezado con otros textos: la prueba de
+Semantics lo detectó y se aisló el encabezado. Al crecer la pantalla, las pruebas
+intentaban pulsar controles fuera de vista; ahora se desplazan a elementos
+hitTestable, conservando las comprobaciones. Primera captura usaba la fuente
+de pruebas Ahem; se cargaron las fuentes reales para revisar el diseño.
+
+Suite de cambios: 15 casos aprobados, proceso 0, con persistencia, flujo CRUD,
+errores, semántica y 320 px/200 %. El gate completo siguió bloqueado por la salida
+anómala -1073741816 del proceso Dart. No se declara CI o suite completa final verde.
+Renders inspeccionados son de widgets Flutter, no de Chrome. Hallazgo humano
+de Narrador sigue abierto. Registro y límites: evidencias/interfaz_20261207.md.

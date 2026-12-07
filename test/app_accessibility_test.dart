@@ -53,6 +53,11 @@ void main() {
               .label,
           contains('Planifica tu próxima actividad'),
         );
+        await tester.scrollUntilVisible(
+          find.text('Conocer el alcance').hitTestable(),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
         await tester.tap(find.text('Conocer el alcance'));
         await tester.pumpAndSettle();
         expect(tester.binding.semanticsEnabled, isTrue);
@@ -70,12 +75,22 @@ void main() {
   ) async {
     await tester.pumpWidget(AireLibreApp(repository: UnusedRepository()));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Conocer el alcance').hitTestable(),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('Conocer el alcance'));
     await tester.pumpAndSettle();
     final context = tester.element(find.byType(BackButton));
     expect(MaterialLocalizations.of(context).backButtonTooltip, 'Atrás');
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Planifica tu próxima actividad').hitTestable(),
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Planifica tu próxima actividad'), findsOneWidget);
   });
 }

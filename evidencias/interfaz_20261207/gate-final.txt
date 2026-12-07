@@ -1,0 +1,22 @@
+
+Versión del SDK
+
+Integridad de datos NASA
+quito: SHA-256 correcto; 288 meses por variable.
+guayaquil: SHA-256 correcto; 288 meses por variable.
+cuenca: SHA-256 correcto; 288 meses por variable.
+
+Dependencias
+Resolving dependencies...
+Downloading packages...
+Exception: C:\Users\USER\Documents\Codex\2026-11-29\vera\work\revision-integracion\scripts\check.ps1:11
+Line |
+  11 |  … $LASTEXITCODE -ne 0) { throw "$Label falló (código $LASTEXITCODE)." }
+     |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Dependencias falló (código -1073741816).
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.

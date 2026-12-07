@@ -5,7 +5,14 @@ const rulesVersion = 'affinity-v1';
 enum Activity {
   walking('Caminar', Preferences(15, 26, 3, 5)),
   cycling('Ciclismo recreativo', Preferences(16, 28, 2, 4)),
-  picnic('Picnic', Preferences(18, 28, 1, 3));
+  picnic('Picnic', Preferences(18, 28, 1, 3)),
+  // Shared editable starting point, not sport-specific climate guidance.
+  running('Correr', Preferences(15, 26, 3, 5)),
+  hiking('Senderismo', Preferences(15, 26, 3, 5)),
+  football('Fútbol', Preferences(15, 26, 3, 5)),
+  basketball('Baloncesto', Preferences(15, 26, 3, 5)),
+  tennis('Tenis', Preferences(15, 26, 3, 5)),
+  volleyball('Voleibol', Preferences(15, 26, 3, 5));
 
   const Activity(this.label, this.defaults);
   final String label;

@@ -16,13 +16,28 @@ void main() {
   ) async {
     await tester.pumpWidget(AireLibreApp(repository: UnusedRepository()));
     expect(find.text('AireLibre Ecuador'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.textContaining('no son un pronóstico diario').hitTestable(),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.textContaining('no son un pronóstico diario'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Conocer el alcance').hitTestable(),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('Conocer el alcance'));
     await tester.pumpAndSettle();
     expect(find.text('Alcance del proyecto'), findsOneWidget);
     expect(find.textContaining('Quito, Guayaquil y Cuenca'), findsOneWidget);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Planifica tu próxima actividad').hitTestable(),
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Planifica tu próxima actividad'), findsOneWidget);
   });
 }

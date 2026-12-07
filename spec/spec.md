@@ -6,6 +6,7 @@ El usuario solicita mejorar colores, distribución y textos, y ampliar los depor
 en codex/completar-planificador. Se conserva la versión completa de César junto
 con las correcciones posteriores de B de SQLite v3 y accesibilidad. No se integra
 main ni se modifica el contrato climático.
+RF01 conserva las tres ciudades y amplía la selección de tres a nueve actividades.
 
 - Añadir correr, senderismo, fútbol, baloncesto, tenis y voleibol a las tres
   actividades existentes. Conservar los identificadores walking/cycling/picnic
