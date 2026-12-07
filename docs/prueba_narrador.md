@@ -1,15 +1,22 @@
 # Repetición de Chrome con Narrador
 
-Seguimiento vigente del 07/12: el usuario confirma que en 21d79c1 todavía solo
+Confirmación humana posterior al arreglo 5f9103e, 07/12/2026: después de
+recargar Chrome y solicitar lectura de la portada, el usuario responde
+«ok ahora si lee». Se registra lectura de portada confirmada por el usuario;
+no se extiende esa confirmación a históricos, comparación, errores ni planes.
+Ese recorrido y texto al 200 % siguen pendientes de escucha humana.
+
+Seguimiento previo del 07/12: el usuario confirma que en 21d79c1 todavía solo
 se leen botones y título. Se detectó una diferencia concreta entre el árbol UIA
 y su texto de documento: la explicación de portada era etiqueta de un grupo con
 un encabezado hijo y no aparecía como texto del documento. El mismo patrón
 afectaba introducciones y tarjetas con controles. Se separaron títulos y párrafos
 como nodos hoja, sin convertirlos en botones ni añadirlos al recorrido de Tab.
 Ocho pruebas específicas pasan; registro en evidencias/lector_parrafos_20261207.md.
-La nueva escucha humana sigue pendiente y no se acredita con esas pruebas.
+En ese momento la nueva escucha humana seguía pendiente; la confirmación
+posterior de portada está registrada al inicio de este documento.
 
-Estado: pendiente de escuchar y registrar por una persona. El usuario reportó
+Estado parcial: portada confirmada; resto del recorrido pendiente. El usuario reportó
 lectura desordenada y texto omitido en Chrome; no recuerda el texto exacto.
 Las nuevas pruebas automáticas no se anotan como validación humana.
 

@@ -5,9 +5,10 @@ No acredita actividades humanas que aún no se han realizado.
 
 Estado vigente después de publicar 21d79c1: las dos CI de ese commit terminaron
 correctamente y la sonda SQLite del usuario conserva 864 observaciones,
-esquema 3, planes y comparación archivada. El usuario confirma que Narrador aún
-omite contenido. Se corrigió la fusión de párrafos con encabezados/controles;
-el arreglo posterior es local y requiere nueva escucha, publicación y CI.
+esquema 3, planes y comparación archivada. Tras corregir la fusión de párrafos
+con encabezados/controles en 5f9103e, el usuario confirma que la portada ya se
+lee. El arreglo sigue local: falta publicarlo y comprobar su CI. La escucha
+de históricos, comparación, errores y planes sigue pendiente.
 Pasaron 56 pruebas con concurrencia 1 y worker/build por separado; el gate
 completo se interrumpió al no avanzar y no se acredita como aprobado.
 Chrome muestra los párrafos separados como texto accesible. Registro vigente:
@@ -36,7 +37,7 @@ y comprobar su CI; las confirmaciones humanas pendientes se conservan.
 | CI final | Ambas CI de 21d79c1 verdes. Falta publicar el arreglo posterior de lectura y comprobar su SHA; la CI anterior no valida esos cambios |
 | MCP | Operación GitHub real y límites documentados. Falta comprobar permisos efectivos de la instalación desde GitHub |
 | Bloque avanzado | Hooks con evidencia real de bloqueo y corrección, sin desactivarlos |
-| Investigación | Aplicada al código y documentada. Falta escuchar Narrador en Chrome y confirmar novedad en clase |
+| Investigación | Aplicada al código y documentada. Portada confirmada por el usuario con Narrador; falta el resto del recorrido y confirmar novedad en clase |
 | Presentación | Copia local actualizada en docs/defensa_airelibre.pptx, 11 diapositivas con notas para ambos. Incluye nueve actividades y gate de 51 pruebas. La copia anterior de Spaces sigue desactualizada: el servicio no respondió al intentar editar |
 | Artefacto web | ZIP de revisión de 64cb2ca preparado, 50 entradas y hash en evidencias/cierre_20261207/artefacto.json. No es release publicado ni sustituye la prueba de instalación limpia en Chrome |
 | Video de respaldo | Existe el de César de una versión anterior. Grabar y reproducir el recorrido del commit final antes de usarlo como evidencia final |

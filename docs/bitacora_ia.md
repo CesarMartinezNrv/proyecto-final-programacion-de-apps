@@ -1,5 +1,14 @@
 # Bitácora de IA
 
+## Confirmación humana de la portada · 07/12/2026
+
+Después de cargar el arreglo 5f9103e en Chrome y pedir la repetición de lectura,
+el usuario responde «ok ahora si lee». Se registra la confirmación humana de
+portada, manteniendo pendientes históricos, comparación, errores, planes y
+texto al 200 %. Se actualizan evidencia, resultados y cierre sin cambiar código
+de aplicación ni atribuir una ejecución adicional de tests. El PR #4 sigue
+abierto en 21d79c1: la corrección aún necesita publicación y CI propia.
+
 ## Corrección de texto omitido por Narrador · 07/12/2026
 
 El usuario aclara que solo oye botones y título; el arreglo previo de foco no

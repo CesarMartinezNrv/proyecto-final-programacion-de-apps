@@ -1,5 +1,9 @@
 # Lectura de párrafos con Narrador · 07/12/2026
 
+Confirmación posterior al arreglo 5f9103e: el usuario respondió «ok ahora si lee»
+al repetir la lectura de portada en Chrome. Se acredita esa confirmación de
+portada; no una escucha completa de históricos, comparación o gestión de planes.
+
 Versión publicada donde se comunica el fallo: 21d79c1. El usuario confirma que
 solo oye los botones y el título. Se conserva como hallazgo abierto; no se
 atribuye al usuario una prueba satisfactoria de lectura continua.
@@ -48,7 +52,8 @@ se usa ese campo como prueba de extracción completa ni se acredita audio.
 
 ## Límites
 
-La escucha real con Narrador de esta corrección continúa pendiente. Que el texto
+La escucha de portada fue confirmada por el usuario; el resto del recorrido
+continúa pendiente. Que el texto
 aparezca en UIA o en el documento no acredita que se haya escuchado bien. No se
 realiza merge, aprobación humana ni publicación del arreglo como parte de esta
 comprobación. La CI verde de 21d79c1 corresponde al código anterior al arreglo.
