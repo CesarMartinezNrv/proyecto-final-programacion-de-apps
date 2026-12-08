@@ -1,6 +1,9 @@
 # Reparto de trabajo y cumplimiento de la rúbrica
 
-Plan de ejecución de AireLibre Ecuador. Roles A y B pendientes de asignar a personas; no son cuentas ficticias ni una atribución de trabajo ya realizado.
+Plan de ejecución de AireLibre Ecuador. El 28/11/2026 César confirmó el rol A.
+El rol B se comunicó a Pepepancho por WhatsApp; su aceptación y aportes se
+registran cuando ocurran. No se fabrican commits ni revisiones del compañero.
+Estado de la implementación de A y límites: [evidencias/rol_a.md](../evidencias/rol_a.md).
 
 ## Cómo se mantiene equilibrado
 

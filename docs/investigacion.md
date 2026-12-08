@@ -1,5 +1,74 @@
-# Investigación propuesta
+# Accesibilidad aplicada a históricos climáticos
 
-Accesibilidad de gráficos: alternativa textual, semántica y lector de pantalla.
+## 1. Qué se investigó y por qué
 
-Pendiente de investigar y aplicar. Completar con fuentes oficiales, cambios concretos, commits/PRs, método de comprobación, resultados, límites y errores del agente corregidos. No se considera realizada por existir este documento.
+Un gráfico de lluvia debe servir también a quien no distingue colores, usa lector
+de pantalla o necesita texto grande. Se investigó la API de accesibilidad de
+Flutter, Semantics, escalado y representación textual equivalente. La consulta
+permite conocer los mismos valores y cobertura sin interpretar el dibujo.
+La novedad frente al curso debe confirmarla el equipo con el profesor; no se
+presenta como una confirmación ya obtenida.
+
+Se contrastaron semanas 4, 5, 6, 8 y 9, participación 5 y el resumen del curso en
+07_Participacion/Prompts/CONTEXTO_DEL_CURSO.md. Se conservaron capas,
+ChangeNotifier, escenarios concretos y pruebas antes de código.
+
+## 2. Fuentes consultadas
+
+- [Flutter: accesibilidad](https://docs.flutter.dev/ui/accessibility): texto
+  escalable, tecnologías de apoyo y límites de automatización.
+- [Flutter: pruebas de accesibilidad](https://docs.flutter.dev/ui/accessibility/accessibility-testing):
+  Guideline API para contraste, etiquetas y tamaño de objetivos.
+- [Flutter: diseño accesible](https://docs.flutter.dev/ui/accessibility/ui-design-and-styling):
+  objetivos legibles y ajuste del texto.
+- [Flutter: accesibilidad web](https://docs.flutter.dev/ui/accessibility/web-accessibility):
+  traducción de Semantics a estructura accesible del navegador.
+
+Se usaron APIs presentes en Flutter 3.47.1; no funciones de versiones posteriores.
+No se afirma certificación WCAG ni cumplimiento legal.
+
+## 3. Aplicación en el código
+
+- `lib/presentation/history_page.dart`: encabezados Semantics, avisos liveRegion,
+  controles etiquetados, Wrap y scroll. Cada mes muestra tres valores con unidades
+  y cobertura; barras decorativas excluidas de lectura para evitar duplicación.
+  Escala común con cero explícito y soporte de temperaturas negativas.
+- Selector de lluvia/temperatura/viento; la interpretación no exige distinguir
+  colores. Los faltantes se muestran como «sin datos».
+- `lib/app.dart`: Material y Roboto incluida localmente. No se bloquea el escalado
+  del usuario. `web/index.html` declara español.
+- `test/history_page_test.dart`: Guideline API, scroll y texto al 200%.
+- Build con motor y fuentes locales para reducir dependencias de red en la demo.
+
+Historial: rama `codex/datos-y-consulta`; [contrato previo al código](https://github.com/CesarMartinezNrv/proyecto-final-programacion-de-apps/commit/7ff2b13),
+[datos](https://github.com/CesarMartinezNrv/proyecto-final-programacion-de-apps/commit/9924273)
+y [interfaz accesible](https://github.com/CesarMartinezNrv/proyecto-final-programacion-de-apps/commit/1e61386).
+No se atribuyen revisiones humanas a esos commits.
+
+## 4. Resultados y límites
+
+Pruebas a 320 px y texto al 200%: se llega a diciembre sin excepciones de layout.
+Guideline API acepta etiquetas, objetivos Android y contraste de controles
+visibles; se comprueba contraste otra vez tras desplazar a los meses. Los valores
+textuales se observaron también en el árbol accesible del build web con datos reales.
+
+No se realizó una sesión humana con TalkBack/VoiceOver/Narrador ni una auditoría
+completa de teclado. Inspeccionar el árbol no sustituye escuchar la lectura;
+los checks no cubren cualquier navegador/tema/dispositivo. El alcance es la
+consulta climática, no las pantallas futuras de B.
+
+## 5. Verificación y errores corregidos
+
+Ejecutar `pwsh -File scripts/check.ps1 -Build`. Casos: etiquetas/contraste/objetivos,
+320px al 200%, cambio de variable y lectura, carga/error/vacío/recuperación, flujo
+con respuestas originales. Evidencia detallada en evidencias/rol_a.md.
+
+La prueba de texto grande descubrió una colisión real de PageStorage: scroll
+(double) y ExpansionTile (bool) heredaban una misma clave. Al reciclar la tarjeta
+aparecía `type double is not a subtype of bool?`. Se dio clave propia a procedencia
+por ciudad; el mismo caso pasó. También se corrigió un const inválido de Semantics
+detectado por analyze.
+
+Validación humana de B: recorrer consulta con lector, cambiar ciudad y variable,
+escuchar encabezados/unidades/cobertura y repetir con texto grande. Registrar
+dispositivo, lector y resultados reales; no marcar revisado antes de hacerlo.
