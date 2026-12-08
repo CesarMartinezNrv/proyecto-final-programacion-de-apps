@@ -25,6 +25,7 @@ jobs:
           fetch-depth: 0
       - name: Verificar historial y archivos sensibles
         run: |
+          python3 scripts/test_pre_push.py
           python3 scripts/test_audit_secrets.py
           python3 scripts/audit_secrets.py --output build/security-audit.json
       - name: Instalar Flutter 3.47.1 desde el repositorio oficial

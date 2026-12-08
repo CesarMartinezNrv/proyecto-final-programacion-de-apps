@@ -112,7 +112,7 @@ void main() {
         );
         await expectLater(
           repo.save(plan(id: id, title: 'Intento')),
-          throwsA(isA<Object>()),
+          throwsA(isA<DatabaseException>()),
         );
         expect((await repo.list()).single.title, 'Mi caminata');
         expect((await repo.list()).single.evidence!.score, 3);
@@ -195,7 +195,7 @@ void main() {
         );
         await expectLater(
           SqliteClimateDatasetStore(db).replace(invalid),
-          throwsA(isA<Object>()),
+          throwsA(isA<FormatException>()),
         );
         expect(
           (await SqliteClimateDatasetStore(db).read(City.quito))!.gridLatitude,

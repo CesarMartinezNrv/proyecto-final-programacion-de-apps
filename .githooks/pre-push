@@ -6,9 +6,16 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     exit 1
   fi
 done
-if command -v pwsh >/dev/null 2>&1; then
-  exec pwsh -NoProfile -File scripts/check.ps1
+pwsh_path=$(git config --path --get airelibre.pwsh || true)
+if [ -n "$pwsh_path" ]; then
+  if [ ! -x "$pwsh_path" ]; then
+    echo "La ruta airelibre.pwsh no es ejecutable. Configura PowerShell 7 antes del push." >&2
+    exit 1
+  fi
+elif command -v pwsh >/dev/null 2>&1; then
+  pwsh_path=pwsh
 else
-  echo "Instala PowerShell 7 (pwsh) para comprobar el proyecto antes del push." >&2
+  echo "Instala PowerShell 7 (pwsh) o configura git config --local airelibre.pwsh con su ruta." >&2
   exit 1
 fi
+exec "$pwsh_path" -NoProfile -File scripts/check.ps1
