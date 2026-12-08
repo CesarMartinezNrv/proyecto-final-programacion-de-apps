@@ -1,5 +1,57 @@
 # Bitácora de IA
 
+## Cierre de requisitos solicitado por César · 07/12/2026
+
+El usuario pidió completar los requisitos y aprender a revisar el PR de su
+compañero. Autorizó correcciones necesarias de lógica sin añadir funciones y
+pidió aprobar primero propuestas de estética. No se cambió el diseño ni la
+lógica meteorológica en este cierre. Los cambios locales previos de catálogos
+y redondeo se conservaron y verificaron.
+
+Confirmó que en clase se vio SQLite básico y autorizó investigar SQLite web
+con WASM/IndexedDB y persistencia entre procesos. Se reescribió investigación
+con ese alcance y evidencia existente, conservando accesibilidad en documento
+aparte. No se presenta SQLite básico como novedad ni se inventa una aprobación
+del profesor.
+
+GitHub leído de nuevo: #3 de josef3883 abierto, #5 integrado en la rama de #4,
+#4 abierto, cero revisiones formales en #1–#5 y sin releases. Main figura
+protegida; reglas detalladas inaccesibles al conector. La política visible del
+MCP no expone scopes efectivos. Se preparó guía de revisión humana del PR #3,
+sin aprobarlo ni escribir como si César ya lo hubiese revisado.
+
+Verificación inicial: check.ps1 -Build completo con 59 pruebas, análisis,
+formato, hashes NASA, worker y build correctos; cobertura 1224/1262 líneas.
+Nueva sonda Chrome: write/read PASS, 864 observaciones, esquema 3, planes y
+copia archivada. Nuevo recorrido de producción con recarga y CRUD sin errores
+de página; se grabó video. Resultados en evidencias/cumplimiento_20261207/.
+
+Se añadió un escáner de secretos para historial y archivos, con tres pruebas
+de comportamiento y control en CI. Nunca muestra los valores encontrados.
+El primer servidor en otro contexto provocó timeout de loopback; se corrigió
+el lanzador para iniciar y detener su propio servidor junto al navegador.
+Los selectores antiguos de grupos accesibles se cambiaron a títulos de texto
+separados, conservando las verificaciones CRUD y de recarga.
+
+La revisión de archivos por el agente y sus ejecuciones no acreditan revisión
+humana, escucha de Narrador, ensayo ni defensa. Se preparan artefacto y notas
+de release, conservando estos requisitos humanos abiertos.
+
+El ZIP candidato 1.0.0 se extrajo en otra carpeta y se repitió el recorrido con
+perfil limpio. Un primer intento coincidió con las animaciones al cancelar y
+reabrir el diálogo de borrado: el selector se desprendió del DOM. Se esperan
+el cierre semántico y las transiciones antes del siguiente clic. El recorrido
+posterior pasó conservando todas las aserciones. El resultado ahora elimina un
+PASS anterior al iniciar y registra `ok: false` si falla, evitando evidencia vieja.
+La versión del build se registra en el JSON. No se cambió lógica de la app.
+
+El primer guardado de la presentación pasó validaciones y falló al crear un
+enlace de archivo por EPERM. La repetición con permisos completó finalización,
+importación y guardado; se inspeccionaron las diapositivas. La actualización
+conserva diseño y cambia contenido de investigación/resultados. El FFmpeg
+incluido no soporta el muxer null usado para comprobar el video; se preparó
+comprobación de decodificación y cuadro intermedio en Chrome, por separado.
+
 ## Confirmación humana de la portada · 07/12/2026
 
 Después de cargar el arreglo 5f9103e en Chrome y pedir la repetición de lectura,
@@ -416,3 +468,19 @@ Se recargó el Chrome del usuario en http://127.0.0.1:8767 con Ctrl+Mayús+R.
 La interfaz volvió a mostrar las tarjetas; Tab resaltó Comparar meses, el
 siguiente Tab resaltó Consultar históricos y Mayús+Tab volvió al primero.
 No se recibió ni se grabó audio de Narrador: su anuncio sigue por confirmar.
+# Ajustes visuales solicitados por César (07/12/2026)
+
+Codex aplica cinco observaciones de capturas aportadas por César: retirada del
+bloque técnico de resultados, separación de título del plan, formato numérico
+de máximo dos decimales, nuevo eslogan y catálogos de ciudades/actividades desde
+portada sin indicador de calendario. La especificación registra el cambio antes
+de implementarlo. El redondeo afecta al texto; puntuaciones y evidencia guardada
+mantienen sus valores originales. Se conserva una aclaración en límites cuyo
+resultado no se puede distinguir con dos decimales. Validación: scripts/check.ps1
+-Build terminó con salida 0: integridad NASA, formato, análisis, 59 pruebas,
+worker SQLite y compilación web. Los catálogos se verificaron a 320 px y texto
+200 %. Dos pruebas fallaron inicialmente por posiciones de pantalla; se corrigió
+el desplazamiento y se esperó el nuevo frame de la lista antes de buscar meses.
+El navegador cargó el nuevo texto y los botones en su árbol accesible, pero
+fallaron las capturas y el clic automatizado no permitió verificar los diálogos
+en vivo. No se acredita escucha humana de Narrador ni publicación en GitHub.

@@ -27,6 +27,13 @@ grabación actualizada antes de producirla.
 
 ## Recorrido del proceso y del código
 
+Investigación principal vigente: explicar motor SQLite compilado a WASM,
+worker, IndexedDB y la diferencia entre recargar una página y reabrir un
+proceso con el mismo origen/perfil. Mostrar write/read de 864 observaciones,
+migraciones 1/2→3 y rollback. Consultar docs/investigacion.md.
+Accesibilidad continúa como mejora complementaria con lectura parcial real.
+El video nuevo está en evidencias/cumplimiento_20261207/demo.webm.
+
 | Mostrar | Qué explicar | Evidencia real |
 | --- | --- | --- |
 | spec/spec.md y commits | Criterios/BDD antes del código; qué se modificó y por qué | e6ba77a, 21a0e82 y sus implementaciones posteriores |

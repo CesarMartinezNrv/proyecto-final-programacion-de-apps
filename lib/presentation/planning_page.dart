@@ -233,11 +233,7 @@ class _PlanningPageState extends State<PlanningPage> {
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
-                ReadingText(
-                  'NASA POWER · $firstYear–$lastYear · descarga ${history.dataset.downloadedAt.toUtc().toIso8601String()}',
-                ),
                 if (history.notice != null) ReadingText(history.notice!),
-                SelectableText(history.dataset.sourceUri.toString()),
                 if (history.months.every((m) => !m.hasAnyData))
                   const ReadingText(
                     'Sin datos válidos para este período. No se clasifican los meses.',
@@ -246,9 +242,7 @@ class _PlanningPageState extends State<PlanningPage> {
                   const ReadingText(
                     'Datos insuficientes: ningún mes tiene las tres variables requeridas.',
                   ),
-                const ReadingText(
-                  'Afinidad: preferencias cumplidas (0–3), no probabilidad. Empates por orden del mes. Los históricos no son pronóstico ni garantía de seguridad. Expande cada mes para ver las reglas.',
-                ),
+                const SizedBox(height: 16),
                 for (final result in model.results)
                   Card(
                     child: ExpansionTile(

@@ -8,6 +8,7 @@ const assert = require('node:assert/strict');
   const base = process.env.AIRELIBRE_URL || 'http://127.0.0.1:8766';
   const output = path.resolve(process.env.AIRELIBRE_EVIDENCE_DIR || 'evidencias');
   await fs.mkdir(output, { recursive: true });
+  await fs.rm(path.join(output, 'web_ui_result.json'), { force: true });
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 },
     recordVideo: { dir: path.resolve('build/demo'), size: { width: 1280, height: 900 } } });
@@ -28,6 +29,9 @@ const assert = require('node:assert/strict');
   };
   try {
     await enable();
+    const versionResponse = await context.request.get(base + '/version.json');
+    assert.equal(versionResponse.ok(), true);
+    const buildVersion = await versionResponse.json();
     await shot('inicio');
     await button('Comparar meses').click();
     await button('Comparar con mis preferencias').click();
@@ -45,7 +49,7 @@ const assert = require('node:assert/strict');
     await page.getByRole('heading', { name: 'Comparar meses', exact: true }).waitFor();
     await button('Atrás').click();
     await button('Mis planes').click();
-    await page.getByRole('group', { name: /^Demo: caminar en Quito / }).waitFor();
+    await page.getByText('Demo: caminar en Quito', { exact: true }).waitFor();
     await shot('planes');
     await button('Ver detalle').click();
     await page.getByText('Copia de la comparación · 2001–2024', { exact: true }).waitFor();
@@ -54,23 +58,31 @@ const assert = require('node:assert/strict');
     // New document, same browser profile and origin: production app reads SQLite.
     await enable();
     await button('Mis planes').click();
-    await page.getByRole('group', { name: /^Demo: caminar en Quito / }).waitFor();
+    await page.getByText('Demo: caminar en Quito', { exact: true }).waitFor();
     await button('Editar').click();
     await page.getByRole('textbox', { name: 'Título del plan' }).fill('Demo editada y persistida');
     await button('Guardar cambios').click();
-    await page.getByRole('group', { name: /^Demo editada y persistida / }).waitFor();
+    await page.getByText('Demo editada y persistida', { exact: true }).waitFor();
     await button('Eliminar').click();
     await button('Cancelar').click();
-    await page.getByRole('group', { name: /^Demo editada y persistida / }).waitFor();
+    await page.getByRole('alertdialog').waitFor({ state: 'hidden' });
+    await page.waitForTimeout(400); // Flutter closes the route after removing its semantics.
+    await page.getByText('Demo editada y persistida', { exact: true }).waitFor();
     await button('Eliminar').click();
-    await page.getByRole('alertdialog').getByRole('button', { name: 'Eliminar', exact: true }).click();
+    const confirmation = page.getByRole('alertdialog');
+    await confirmation.waitFor();
+    await page.waitForTimeout(400); // Complete the dialog's opening transition before clicking.
+    await confirmation.getByRole('button', { name: 'Eliminar', exact: true }).click();
     await page.getByText('Todavía no hay planes. Compara meses y guarda uno.', { exact: true }).waitFor();
     assert.deepEqual(errors, []);
     await fs.writeFile(path.join(output, 'web_ui_result.json'), JSON.stringify({
-      checkedAt: new Date().toISOString(), ok: true, automaticSemantics: true, locale: 'es', flow: ['compare real bundled NASA', 'create', 'list', 'archived detail', 'reload', 'edit', 'cancel deletion', 'delete'], pageErrors: errors,
+      checkedAt: new Date().toISOString(), ok: true, buildVersion, automaticSemantics: true, locale: 'es', flow: ['compare real bundled NASA', 'create', 'list', 'archived detail', 'reload', 'edit', 'cancel deletion', 'delete'], pageErrors: errors,
     }, null, 2) + '\n');
     console.log('PASS: production build compare/create/read/reload/edit/cancel/delete; no page errors.');
   } catch (e) {
+    await fs.writeFile(path.join(output, 'web_ui_result.json'), JSON.stringify({
+      checkedAt: new Date().toISOString(), ok: false, error: e.message, pageErrors: errors,
+    }, null, 2) + '\n');
     console.error(await page.locator('body').ariaSnapshot());
     await shot('web-ui-failure');
     throw e;

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../domain/climate.dart';
+import '../domain/display_number.dart';
 import '../domain/planning.dart';
 import 'activity_visuals.dart';
 import 'app_theme.dart';
@@ -165,7 +166,7 @@ class _PlansPageState extends State<PlansPage> {
                             '${p.city.label} · ${p.activity.label} · ${monthNames[p.month - 1]}',
                           ),
                           ReadingText(
-                            'Temperatura ${p.preferences.minTemperature}–${p.preferences.maxTemperature} °C; lluvia ≤ ${p.preferences.maxRain} mm/día; viento ≤ ${p.preferences.maxWind} m/s.',
+                            'Temperatura ${displayNumber(p.preferences.minTemperature)}–${displayNumber(p.preferences.maxTemperature)} °C; lluvia ≤ ${displayNumber(p.preferences.maxRain)} mm/día; viento ≤ ${displayNumber(p.preferences.maxWind)} m/s.',
                           ),
                           const SizedBox(height: 10),
                           if (p.notes.isNotEmpty)
@@ -254,8 +255,8 @@ class PlanDetailsPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 ReadingText(
-                  'Preferencias: ${plan.preferences.minTemperature}–${plan.preferences.maxTemperature} °C; '
-                  'lluvia ≤ ${plan.preferences.maxRain} mm/día; viento ≤ ${plan.preferences.maxWind} m/s.',
+                  'Preferencias: ${displayNumber(plan.preferences.minTemperature)}–${displayNumber(plan.preferences.maxTemperature)} °C; '
+                  'lluvia ≤ ${displayNumber(plan.preferences.maxRain)} mm/día; viento ≤ ${displayNumber(plan.preferences.maxWind)} m/s.',
                 ),
                 const SizedBox(height: 12),
                 if (e == null)
@@ -270,15 +271,15 @@ class PlanDetailsPage extends StatelessWidget {
                   ReadingText('${e.score}/3 preferencias cumplidas'),
                   const SizedBox(height: 12),
                   ReadingText(
-                    'Temperatura: ${e.summary.temperatureC} °C · '
+                    'Temperatura: ${displayNumber(e.summary.temperatureC)} °C · '
                     '${e.summary.temperatureYears}/${e.summary.expectedYears} años',
                   ),
                   ReadingText(
-                    'Lluvia: ${e.summary.rainMmPerDay} mm/día · '
+                    'Lluvia: ${displayNumber(e.summary.rainMmPerDay)} mm/día · '
                     '${e.summary.rainYears}/${e.summary.expectedYears} años',
                   ),
                   ReadingText(
-                    'Viento: ${e.summary.windMps} m/s · '
+                    'Viento: ${displayNumber(e.summary.windMps)} m/s · '
                     '${e.summary.windYears}/${e.summary.expectedYears} años',
                   ),
                   const SizedBox(height: 12),
@@ -395,6 +396,7 @@ class _PlanEditorPageState extends State<PlanEditorPage> {
               ReadingText(
                 '${widget.plan.city.label} · ${widget.plan.activity.label}',
               ),
+              const SizedBox(height: 24),
               TextFormField(
                 controller: title,
                 enabled: !saving,

@@ -18,8 +18,8 @@ históricos. Integra la base de josef3883 y completa el flujo con ayuda de Codex
 Actividades: caminar, ciclismo recreativo, picnic, correr, senderismo, fútbol,
 baloncesto, tenis y voleibol. Los perfiles iniciales son ejemplos editables.
 
-![Inicio naturaleza y aventura, render del widget Flutter](evidencias/diseno_naturaleza_20261207/inicio.png)
-![Selector de nueve actividades, render del widget Flutter](evidencias/diseno_naturaleza_20261207/comparacion.png)
+![Inicio actual, build web en Chrome](evidencias/cumplimiento_20261207/inicio.png)
+![Comparación actual, build web en Chrome](evidencias/cumplimiento_20261207/comparacion-resultados.png)
 
 [Verificación del diseño](evidencias/diseno_naturaleza_20261207.md) ·
 [Origen de la ilustración y prompt](docs/recursos_visuales.md).
@@ -104,6 +104,9 @@ virtual. Última implementación documentada: **7 de diciembre de 2026**.
 ## Licencia y fuente
 
 [Cierre de entrega y pendientes reales](docs/cierre_entrega.md).
+[Cómo revisar el PR de tu compañero](docs/revision_pr_companero.md).
+[Investigación: SQLite web con WASM/IndexedDB](docs/investigacion.md).
+[Preparar el artefacto y publicar v1.0](docs/release_v1.0.md).
 [Presentación: contenido y fuentes](docs/presentacion.md).
 [Presentación editable actualizada](docs/defensa_airelibre.pptx).
 

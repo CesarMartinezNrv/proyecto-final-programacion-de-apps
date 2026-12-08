@@ -2,16 +2,17 @@
 
 Versión vigente: [defensa_airelibre.pptx](defensa_airelibre.pptx), actualizada el
 07/12/2026, 11 diapositivas editables, 1280 × 720, con notas y fuentes. Incluye
-nueve actividades y la comprobación completa de 51 pruebas sobre 64cb2ca.
-Se generó localmente porque Artifact Session no respondió tras reconectar y
-reintentar. La copia anterior de Spaces sigue desactualizada.
+nueve actividades, 59 pruebas, cobertura 96,99 % y la investigación principal
+SQLite web WASM/IndexedDB. La actualización conserva el diseño original.
+El archivo local es la copia vigente; la copia anterior de Spaces no se actualizó.
 
 Se inspeccionaron los renders de todas las diapositivas. Los validadores de
 paquete/layout y la importación de Artifact Tool superaron la comprobación.
-El paso final de enlace duro del finalizador falló por EPERM del sistema; se
-copiaron los mismos bytes validados y se contrastó SHA-256. Alcance registrado
-en evidencias/cierre_20261207/presentacion-validacion.json. No se afirma inspección
-en PowerPoint ni ensayo realizado. Video y exposición de ambos siguen pendientes.
+El primer guardado falló por EPERM al crear el enlace del archivo. La repetición
+con permisos de ejecución completó el finalizador y guardó la copia validada.
+Alcance en evidencias/cumplimiento_20261207/presentacion-validacion.json.
+No se afirma inspección en PowerPoint ni ensayo realizado. Existe video nuevo
+automatizado sin narración; la exposición de ambos sigue pendiente.
 
 ## Contenido y apoyo de exposición
 
@@ -36,20 +37,20 @@ en PowerPoint ni ensayo realizado. Video y exposición de ambos siguen pendiente
 7. **La especificación precede al código.** 6bc0190 registra interfaz y actividades
    antes de 64cb2ca. PR #4 y #5 con autoría y dependencias claras.
    Abrir un diff real y explicar qué exige la revisión cruzada.
-8. **51 pruebas y build web comprobados.** Límites, datos faltantes,
+8. **59 pruebas y build web comprobados.** Límites, datos faltantes,
    migraciones, rollback y CRUD. Gate completo con salida 0, incluido build.
-   SQLite en Chrome sigue bloqueado al arrancar el proceso. No atribuir la CI de
-   66873b8 a los commits nuevos.
+   Cobertura 1224/1262 líneas. Nueva sonda Chrome write/read PASS: 864 meses,
+   esquema 3 y planes. Comprobar la CI del commit nuevo al publicarlo.
 9. **MCP y hooks aportan controles verificables.** Lectura GitHub útil y
    contraste del SHA. Bloqueos de main y test fallido, corrección permitida.
    Falta revisión humana de los permisos efectivos de la instalación.
 10. **Validamos entradas y protegemos las escrituras.** SQL como texto,
     transacciones y errores recuperables. Lockfile, credenciales y documentos
     externos. Explicar la pérdida posible al borrar los datos del sitio.
-11. **Accesibilidad aplicada y errores corregidos.** Semantics inicial, controles
-    en español, encabezados y texto al 200 %. Relatar errores reales: plan sin
-    mediciones archivadas, redondeo 4.0001 y test que esperaba Back frente a Atrás.
-    Narrador, revisiones, integración y release permanecen pendientes.
+11. **SQLite web conserva datos entre sesiones.** Motor WASM, worker, IndexedDB,
+    migraciones y prueba entre procesos. Mostrar rollback y copia del plan.
+    Relatar los errores de integración/esquema y planes sin mediciones archivadas.
+    Revisión cruzada, integración, release y escucha completa siguen pendientes.
 
 ## Fuentes verificables
 

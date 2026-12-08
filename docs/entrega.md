@@ -1,5 +1,15 @@
 # Estado de entrega · seguimiento 07/12/2026
 
+## Estado vigente después de completar comprobaciones
+
+Consultar [cierre vigente](cierre_entrega.md): 59 pruebas y build web aprobados,
+sonda Chrome write/read PASS con 864 observaciones y esquema 3, nuevo video y
+paquete candidato. La investigación principal es SQLite web WASM/IndexedDB,
+autorizada por César; accesibilidad queda como mejora complementaria.
+El PR #5 ya se integró en la rama del planificador, #4 sigue abierto y las
+revisiones formales continúan pendientes. Sin release publicado acreditado.
+Las secciones posteriores son registros históricos con sus SHA originales.
+
 Estado vigente, dependencias de PR y borrador del release en
 [cierre de entrega](cierre_entrega.md). La presentación de 11 diapositivas tiene
 su contenido y fuentes en [presentación](presentacion.md). Aún requiere actualizar

@@ -79,7 +79,7 @@ void main() {
         for (final finder in [
           find.text('Plan para lector'),
           find.text('Quito · Caminar · Enero'),
-          find.textContaining('Temperatura 15.0'),
+          find.textContaining('Temperatura 15'),
           find.text('Nota accesible de prueba'),
         ]) {
           await tester.scrollUntilVisible(finder, 200);
@@ -116,11 +116,9 @@ void main() {
       await tester.pumpAndSettle();
       final paragraphs = [
         'NATURALEZA A TU RITMO',
-        'Tu próxima salida, con más contexto. Descubre los meses que '
-            'coinciden con lo que te gusta hacer al aire libre.',
-        '3 ciudades',
-        '9 actividades',
-        '2001–2024',
+        'Tu próxima salida, con menos imprevistos. Descubre cuándo '
+            'disfrutar de tus actividades favoritas y prepara tu próxima '
+            'aventura al aire libre.',
         'Paisaje ilustrado · Históricos de NASA POWER',
         'Explora los históricos, compara tus preferencias y conserva tu plan.',
         'Los patrones históricos no son un pronóstico diario ni '
@@ -128,6 +126,8 @@ void main() {
       ];
       final ids = <int>{};
       for (final text in paragraphs) {
+        await tester.ensureVisible(find.text(text));
+        await tester.pumpAndSettle();
         final node = tester.getSemantics(find.text(text));
         final data = node.getSemanticsData();
         expect(data.label, text, reason: 'El párrafo debe conservar su texto');
@@ -145,6 +145,10 @@ void main() {
           reason: 'Cada bloque tiene un nodo propio',
         );
       }
+      await tester.ensureVisible(
+        find.text('Una salida empieza con una buena idea'),
+      );
+      await tester.pumpAndSettle();
       expect(
         tester.getSemantics(find.text('Una salida empieza con una buena idea')),
         matchesSemantics(
@@ -208,6 +212,8 @@ void main() {
       );
       await tester.pumpAndSettle();
       final names = [
+        '3 ciudades',
+        '9 actividades',
         'Comparar meses',
         'Consultar históricos',
         'Mis planes',

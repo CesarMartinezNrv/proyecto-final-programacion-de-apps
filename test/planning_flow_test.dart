@@ -69,7 +69,7 @@ void main() {
       await tester.tap(find.text('Comparar con mis preferencias'));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
-        find.textContaining('NASA POWER · 2001–2024'),
+        find.text('Resultados: Quito · Caminar'),
         200,
         scrollable: find
             .descendant(
@@ -78,12 +78,21 @@ void main() {
             )
             .first,
       );
-      expect(find.textContaining('NASA POWER · 2001–2024'), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(find.text('Resultados: Quito · Caminar'), findsOneWidget);
+      expect(find.textContaining(' · descarga '), findsNothing);
+      expect(find.byType(SelectableText), findsNothing);
+      expect(find.textContaining('Afinidad: preferencias'), findsNothing);
       final tile = find.widgetWithText(ExpansionTile, 'Junio');
       await tester.scrollUntilVisible(
         tile,
         200,
-        scrollable: find.byType(Scrollable).first,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
       );
       await tester.tap(tile);
       await tester.pumpAndSettle();
@@ -91,10 +100,20 @@ void main() {
       await tester.scrollUntilVisible(
         save,
         200,
-        scrollable: find.byType(Scrollable).first,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
       );
       await tester.tap(save);
       await tester.pumpAndSettle();
+      expect(
+        tester.getTopLeft(find.byType(TextFormField).first).dy -
+            tester.getBottomLeft(find.text('Quito · Caminar')).dy,
+        greaterThanOrEqualTo(24),
+      );
       await tester.enterText(
         find.byType(TextFormField).first,
         'Salida de prueba',

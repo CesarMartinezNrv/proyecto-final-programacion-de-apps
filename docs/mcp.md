@@ -1,5 +1,19 @@
 # MCP utilizado durante el desarrollo
 
+## Comprobación actual de permisos · 07/12/2026
+
+Plugin Management devolvió política global y política específica de GitHub
+«Allow low-risk actions». La conexión registra una lista vacía de scopes:
+significa que no fueron registrados, no que el permiso sea de solo lectura.
+La consulta de rama sí acredita `protected: true` para main. La lectura de
+reglas detalladas devuelve 403 por límites de la integración.
+
+Para cerrar la verificación humana: en GitHub, Settings de la cuenta →
+Applications → Installed GitHub Apps → aplicación conectada → Configure,
+comprobar permisos y limitar repositorios al proyecto cuando sea viable.
+Registrar lo observado sin tokens ni identificadores de conexión privados.
+No se cambiaron permisos ni se da por auditado el mínimo privilegio efectivo.
+
 ## Uso real en la sesión del rol A (28/11/2026)
 
 Conector Notion del entorno Codex: fetch de planificación y documentación Markdown,

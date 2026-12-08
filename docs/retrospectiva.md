@@ -25,6 +25,16 @@ Se mantuvo el alcance original; sin login, mapas, pagos o chatbot.
 
 ## Límites y próximos pasos
 
+En el cierre del 07/12 se repitió la persistencia con dos procesos Chrome:
+864 observaciones, esquema 3, planes y copia archivada PASS. También pasó el
+recorrido de producción con recarga/CRUD y se grabó un respaldo nuevo. El tema
+de investigación se enfocó en WASM/IndexedDB y prueba entre procesos, después
+de que César confirmara que solo se vio SQLite básico en clase.
+
+La revisión del estado remoto corrigió documentos desactualizados: #5 ya está
+integrado en la rama del planificador, pero no constan revisiones formales.
+Preparar una guía y una auditoría automática no sustituye ese trabajo humano.
+
 El navegador puede borrar almacenamiento; no hay sincronización ni backups.
 El plan nuevo conserva la copia de medias, cobertura y procedencia utilizadas;
 no se archivan todos los conjuntos NASA. La migración v3 conserva planes

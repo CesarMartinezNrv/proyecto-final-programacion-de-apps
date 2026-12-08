@@ -1,4 +1,5 @@
 import 'climate.dart';
+import 'display_number.dart';
 
 const rulesVersion = 'affinity-v1';
 
@@ -77,13 +78,21 @@ List<MonthAffinity> compareMonths(List<MonthlySummary> months, Preferences p) {
       m.windMps! <= p.maxWind,
     ];
     final descriptions = [
-      'Temperatura ${m.temperatureC} °C; rango ${p.minTemperature}–${p.maxTemperature} °C',
-      'Lluvia ${m.rainMmPerDay} mm/día; máximo ${p.maxRain} mm/día',
-      'Viento ${m.windMps} m/s; máximo ${p.maxWind} m/s',
+      'Temperatura ${displayNumber(m.temperatureC)} °C; rango ${displayNumber(p.minTemperature)}–${displayNumber(p.maxTemperature)} °C',
+      'Lluvia ${displayNumber(m.rainMmPerDay)} mm/día; máximo ${displayNumber(p.maxRain)} mm/día',
+      'Viento ${displayNumber(m.windMps)} m/s; máximo ${displayNumber(p.maxWind)} m/s',
+    ];
+    double rounded(double value) => double.parse(displayNumber(value));
+    final roundedChecks = [
+      rounded(m.temperatureC!) >= rounded(p.minTemperature) &&
+          rounded(m.temperatureC!) <= rounded(p.maxTemperature),
+      rounded(m.rainMmPerDay!) <= rounded(p.maxRain),
+      rounded(m.windMps!) <= rounded(p.maxWind),
     ];
     return MonthAffinity(m, checks.where((v) => v).length, [
       for (var i = 0; i < 3; i++)
-        '${checks[i] ? 'Cumple' : 'No cumple'}: ${descriptions[i]}',
+        '${checks[i] ? 'Cumple' : 'No cumple'}: ${descriptions[i]}'
+            '${checks[i] != roundedChecks[i] ? ' (comparación con valores sin redondear)' : ''}',
     ]);
   }).toList();
   results.sort((a, b) {

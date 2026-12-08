@@ -1,141 +1,98 @@
-# Accesibilidad aplicada a históricos climáticos
+# Investigación: SQLite persistente en navegador con WebAssembly e IndexedDB
 
-## Párrafos omitidos por el lector · seguimiento 07/12
+## 1. Qué investigamos y por qué
 
-El usuario volvió a confirmar que solo se anuncian controles y título. UIA en
-Chrome 158.0.8127.108 expone los textos de portada como nombre de un grupo con
-hijos, pero el texto de documento omite esa explicación. Se contrastó con el
-motor incluido en Flutter 3.47.1: engine/src/flutter/lib/web_ui/lib/src/engine/
-semantics/semantics.dart (SemanticGeneric) y label_and_value.dart. Los grupos
-usan aria-label; los nodos de texto sin hijos se representan como texto DOM.
+La investigación va más allá de crear tablas SQLite: ejecuta el motor en el
+navegador con WebAssembly, un worker y almacenamiento IndexedDB. Permite que
+una web app Flutter conserve históricos y planes sin servidor propio ni costo.
+Una base en memoria o una prueba SQLite nativa no demuestra esa persistencia.
 
-Se introdujeron límites semánticos para conservar cada párrafo como nodo hoja y
-se separaron títulos y explicaciones en portada, encabezados, históricos y
-planes. No se asigna a texto estático un rol de control ni se agrega foco Tab.
-Pruebas rojo/verde y observación del documento en
-evidencias/lector_parrafos_20261207.md. Las pruebas no sustituyen la nueva
-escucha humana ni confirman que el tema sea novedoso frente a la clase.
+El 07/12/2026 César confirmó que en clase se vio SQLite básico y autorizó este
+enfoque avanzado como investigación. Se registra su confirmación; la valoración
+académica final corresponde al profesor. Accesibilidad permanece como mejora
+complementaria en `docs/investigacion_accesibilidad.md`, con sus límites reales.
 
-## 1. Qué se investigó y por qué
-
-Un gráfico de lluvia debe servir también a quien no distingue colores, usa lector
-de pantalla o necesita texto grande. Se investigó la API de accesibilidad de
-Flutter, Semantics, escalado y representación textual equivalente. La consulta
-permite conocer los mismos valores y cobertura sin interpretar el dibujo.
-La novedad frente al curso debe confirmarla el equipo con el profesor; no se
-presenta como una confirmación ya obtenida.
-
-Se contrastaron semanas 4, 5, 6, 8 y 9, participación 5 y el resumen del curso en
-07_Participacion/Prompts/CONTEXTO_DEL_CURSO.md. Se conservaron capas,
-ChangeNotifier, escenarios concretos y pruebas antes de código.
+Pregunta verificable: ¿podemos cerrar Chrome y, al abrir otro proceso con el
+mismo perfil y origen, recuperar los 864 meses y la comparación archivada de
+un plan, conservando datos al migrar el esquema o fallar una transacción?
 
 ## 2. Fuentes consultadas
 
-- [Flutter: accesibilidad](https://docs.flutter.dev/ui/accessibility): texto
-  escalable, tecnologías de apoyo y límites de automatización.
-- [Flutter: pruebas de accesibilidad](https://docs.flutter.dev/ui/accessibility/accessibility-testing):
-  Guideline API para contraste, etiquetas y tamaño de objetivos.
-- [Flutter: diseño accesible](https://docs.flutter.dev/ui/accessibility/ui-design-and-styling):
-  objetivos legibles y ajuste del texto.
-- [Flutter: accesibilidad web](https://docs.flutter.dev/ui/accessibility/web-accessibility):
-  traducción de Semantics a estructura accesible del navegador.
+Fuentes oficiales consultadas nuevamente el 07/12/2026:
 
-Se usaron APIs presentes en Flutter 3.47.1; no funciones de versiones posteriores.
-No se afirma certificación WCAG ni cumplimiento legal.
+- [sqflite_common_ffi_web 1.3.2](https://pub.dev/packages/sqflite_common_ffi_web/versions/1.3.2):
+  implementación web con SQLite WASM, IndexedDB y worker; archivos necesarios
+  `sqlite3.wasm` y `sqflite_sw.js`. Se usa el backend de este paquete.
+- [Código del paquete y documentación](https://github.com/tekartik/sqflite/tree/master/packages_web/sqflite_common_ffi_web):
+  configuración, worker y límites. Las garantías de múltiples pestañas dependen
+  del worker y navegador; no se acredita una prueba concurrente en este proyecto.
+- [Persistencia de SQLite WASM](https://www.sqlite.org/wasm/doc/trunk/persistence.md):
+  alternativas y restricciones en modos privados. OPFS y kvvfs se estudiaron
+  como alternativas; **no se implementaron** ni sustituyen IndexedDB aquí.
+- [Transacciones SQLite](https://www.sqlite.org/lang_transaction.html):
+  consistencia, commit/rollback y concurrencia de escrituras. El adaptador usa
+  las transacciones de sqflite; no se supone que un fallo individual siempre
+  haga rollback sin intervención del adaptador.
+- [API sqflite](https://pub.dev/packages/sqflite): versiones de esquema,
+  callbacks de migración y consultas parametrizadas.
 
-## 3. Aplicación en el código
+## 3. Aplicación al código e historial
 
-- `lib/presentation/history_page.dart`: encabezados Semantics, avisos liveRegion,
-  controles etiquetados, Wrap y scroll. Cada mes muestra tres valores con unidades
-  y cobertura; barras decorativas excluidas de lectura para evitar duplicación.
-  Escala común con cero explícito y soporte de temperaturas negativas.
-- Selector de lluvia/temperatura/viento; la interpretación no exige distinguir
-  colores. Los faltantes se muestran como «sin datos».
-- `lib/app.dart`: Material y Roboto incluida localmente. No se bloquea el escalado
-  del usuario. `web/index.html` declara español.
-- `test/history_page_test.dart`: Guideline API, scroll y texto al 200%.
-- Build con motor y fuentes locales para reducir dependencias de red en la demo.
+| Decisión aplicada | Código | Evidencia histórica |
+| --- | --- | --- |
+| Inyectar implementación web sin acoplar dominio a navegador | `lib/data/database_factory_web.dart`, `database_factory.dart`, `main.dart` | [PR #3, SQLite de josef3883](https://github.com/CesarMartinezNrv/proyecto-final-programacion-de-apps/pull/3), head 68eaeac |
+| Ejecutar SQLite en WASM y distribuir el worker | `scripts/setup-sqlite.ps1`, `web/sqlite3.wasm`, `web/sqflite_sw.js` | PR #3; hash del WASM verificado antes de compilar |
+| Conservar datos y procedencia al reemplazar una ciudad | `lib/data/sqlite_climate_dataset_store.dart` | Transacción y pruebas de rollback de T09a |
+| Migrar 1/2→3 sin borrar históricos o planes | `lib/data/app_database.dart` | [PR #5](https://github.com/CesarMartinezNrv/proyecto-final-programacion-de-apps/pull/5), head 66873b8 |
+| Congelar las mediciones que explican un plan | `lib/data/sqlite_plan_repository.dart`, `lib/domain/planning.dart` | PR #5; columna `evidence_json`, planes antiguos identificados sin inventar datos |
+| Probar persistencia con procesos independientes | `tool/sqlite_web_probe.dart`, `tool/verify_sqlite_web.dart`, `scripts/check-sqlite-web.ps1` | CI por PR y JSON write/read |
 
-Historial: rama `codex/datos-y-consulta`; [contrato previo al código](https://github.com/CesarMartinezNrv/proyecto-final-programacion-de-apps/commit/7ff2b13),
-[datos](https://github.com/CesarMartinezNrv/proyecto-final-programacion-de-apps/commit/9924273)
-y [interfaz accesible](https://github.com/CesarMartinezNrv/proyecto-final-programacion-de-apps/commit/1e61386).
-No se atribuyen revisiones humanas a esos commits.
+La base inicial de josef3883 y la consulta de César se conservaron en el historial.
+Las ampliaciones y correcciones asistidas están declaradas en la bitácora.
+No se atribuye una revisión humana a una prueba ejecutada por el agente.
 
 ## 4. Resultados y límites
 
-Pruebas a 320 px y texto al 200%: se llega a diciembre sin excepciones de layout.
-Guideline API acepta etiquetas, objetivos Android y contraste de controles
-visibles; se comprueba contraste otra vez tras desplazar a los meses. Los valores
-textuales se observaron también en el árbol accesible del build web con datos reales.
+En la repetición del 07/12/2026 sobre HEAD `9a18af7` más los cambios locales de
+presentación numérica/catálogos, el comando de navegador terminó con código 0.
+Write y read recuperaron **864 observaciones, esquema 3, planes PASS y copia
+archivada PASS**, en procesos Chrome distintos con un perfil descartable.
+Resultado conservado en `evidencias/cumplimiento_20261207/sqlite-web.json`.
 
-No se realizó una sesión humana con TalkBack/VoiceOver/Narrador ni una auditoría
-completa de teclado. Inspeccionar el árbol no sustituye escuchar la lectura;
-los checks no cubren cualquier navegador/tema/dispositivo. El alcance es la
-consulta climática, no las pantallas futuras de B.
+El recorrido de producción también completó comparación, creación, lectura,
+recarga, edición, cancelación y borrado sin errores JavaScript de página.
+Resultado y video en `evidencias/cumplimiento_20261207/`.
 
-## 5. Verificación y errores corregidos
+La persistencia depende de origen, puerto y perfil. Borrar datos del sitio o
+usar modo privado puede perderlos. No hay sincronización, cifrado, backup ni
+garantía ante expulsión del almacenamiento. No se validó APK ni escritura
+concurrente entre pestañas. Una copia congelada de un plan no archiva todos los
+conjuntos históricos ni predice el tiempo. Probaríamos exportación/backup y
+concurrencia en un trabajo futuro, sin presentarlos como implementados.
 
-Ejecutar `pwsh -File scripts/check.ps1 -Build`. Casos: etiquetas/contraste/objetivos,
-320px al 200%, cambio de variable y lectura, carga/error/vacío/recuperación, flujo
-con respuestas originales. Evidencia detallada en evidencias/rol_a.md.
+## 5. Verificación y errores del agente corregidos
 
-La prueba de texto grande descubrió una colisión real de PageStorage: scroll
-(double) y ExpansionTile (bool) heredaban una misma clave. Al reciclar la tarjeta
-aparecía `type double is not a subtype of bool?`. Se dio clave propia a procedencia
-por ciudad; el mismo caso pasó. También se corrigió un const inválido de Semantics
-detectado por analyze.
+Reproducir desde la raíz, conservando el SDK fijado:
 
-Actualización de B (06/12/2026): el usuario informó que probó Narrador en Windows
-y que leía textos desordenados y omitía contenido. Es un hallazgo abierto,
-no una validación satisfactoria. No se dispone de navegador/versión y recorrido
-exactos para reproducirlo. Las nuevas pruebas de comparación y detalle a 320 px
-y 200% comprueban disposición, no que ese problema de lectura esté corregido.
-El apartado anterior describe las comprobaciones originales de A.
+```powershell
+pwsh -File scripts/check.ps1 -Build
+pwsh -File scripts/check-sqlite-web.ps1
+```
 
-### Correcciones posteriores al PR #5
+`test/sqlite_climate_store_test.dart` verifica reimportación sin duplicados,
+nulos, procedencia, lectura consistente, SQL como texto y rollback forzado.
+`test/app_database_test.dart` verifica migraciones 1→3/2→3, IDs y evidencia
+archivada. La sonda añade el comportamiento del almacenamiento web real.
 
-Se verificó en la documentación oficial que Flutter web expone Semantics al DOM
-después de activar un botón invisible, o si el programa solicita ensureSemantics.
-La API está presente en el SDK 3.47.1 instalado; no se usan las mejoras que la
-documentación actual reserva a Flutter 3.50. AppSemantics mantiene ese recurso
-desde la raíz web, incluso mientras abre SQLite, y libera únicamente su handle
-al desmontarse. Las pruebas verifican disponibilidad inicial y convivencia con
-otro cliente. Inicio y resultados de comparación tienen encabezado semántico.
+Errores reales documentados: el agente empezó un esquema paralelo sin integrar
+el de B; la consulta MCP permitió recuperar e integrar su trabajo. La primera
+versión de planes conservaba procedencia pero no las mediciones originales;
+el PR #5 añadió la copia y migraciones. Tras cambiar de esquema, una prueba
+seguía esperando versión 1: se corrigió y se añadieron casos de migración,
+sin modificar registros antiguos para fabricar evidencia que nunca tuvieron.
 
-Se añadió flutter_localizations del mismo SDK para que controles Material se
-anuncien en español. Una prueba real dio Expected Atrás / Actual Back antes
-del cambio; después verifica Atrás y la navegación. intl 0.20.3 es la única
-dependencia hosted añadida: revisión y licencia en docs/seguridad.md.
-El flujo de producción actualizado ya no pulsa Enable accessibility para iniciar
-la prueba. Que ese flujo esté preparado no significa que haya pasado; los
-resultados reales de la nueva versión se registran por separado.
-
-Estas correcciones atienden dos problemas comprobables. No se afirma que sean
-la causa completa de la lectura desordenada reportada, ni que Narrador ya lea
-todo correctamente. El usuario confirmó Chrome y no recuerda el texto exacto.
-Repetición preparada en [prueba de Narrador](prueba_narrador.md).
-
-Fuentes: [activación web](https://docs.flutter.dev/ui/accessibility/web-accessibility),
-[lifetime del handle](https://api.flutter.dev/flutter/semantics/SemanticsBinding/ensureSemantics.html).
-
-Para repetir la validación humana de B: recorrer consulta con lector, cambiar ciudad y variable,
-escuchar encabezados/unidades/cobertura y repetir con texto grande. Registrar
-dispositivo, lector y resultados reales; no marcar revisado antes de hacerlo.
-# Seguimiento de foco: incidencia reproducida en Chrome (07/12/2026)
-
-El usuario observó que el lector anunciaba solo el documento al recorrer la
-web. Tener botones con nombre en UIA no acreditó que comunicasen foco. La prueba
-nueva falló porque Comparar meses tenía isFocused=Tristate.none: no comunicaba
-si podía enfocarse. Se conservaba el resaltado visual de InkWell, pero la
-exclusión semántica exterior eliminaba la información del Focus interno.
-
-Se mueve la etiqueta y exclusión del texto duplicado dentro de InkWell para
-conservar nombre/rol/acción y estado de foco en el nodo del control. La prueba
-comprueba todas las tarjetas, su orden con Tab, Mayús+Tab y activación con Enter.
-No se marca como validación auditiva de Narrador hasta repetirla con una persona.
-
-Fuentes contrastadas con el SDK fijado 3.47.1:
-[Semantics.excludeSemantics](https://api.flutter.dev/flutter/widgets/Semantics/excludeSemantics.html)
-y [Focus.includeSemantics](https://api.flutter.dev/flutter/widgets/Focus/includeSemantics.html).
-Las páginas explican la exclusión de semántica descendiente y las propiedades
-de foco que expone Focus. No se añadieron dependencias ni cambió el SDK.
+En esta repetición, lanzar navegador y servidor en contextos distintos provocó
+un timeout de loopback. `scripts/record-demo.ps1` inicia ambos en un contexto y
+detiene su propio servidor al finalizar; el recorrido posterior pasó. El selector
+antiguo esperaba títulos fusionados en un grupo; se adaptó al texto separado
+accesible, conservando todas las aserciones CRUD y la recarga.

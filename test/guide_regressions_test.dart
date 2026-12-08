@@ -93,7 +93,7 @@ void main() {
     },
   );
 
-  test('las razones conservan la precisión que decide el incumplimiento', () {
+  test('el redondeo explica el límite sin alterar la puntuación', () {
     const m = MonthlySummary(
       month: 1,
       temperatureC: 20,
@@ -105,7 +105,8 @@ void main() {
     );
     final result = compareMonths([m], const Preferences(20, 20, 2, 4)).single;
     expect(result.score, 2);
-    expect(result.reasons.last, contains('4.0001'));
+    expect(result.reasons.last, contains('Viento 4 m/s; máximo 4 m/s'));
+    expect(result.reasons.last, contains('valores sin redondear'));
     final negative = MonthlySummary(
       month: 1,
       temperatureC: 20,

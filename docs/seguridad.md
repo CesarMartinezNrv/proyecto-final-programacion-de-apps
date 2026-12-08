@@ -1,5 +1,22 @@
 # Seguridad inicial
 
+## Revisión reproducible de historial · 07/12/2026
+
+`scripts/audit_secrets.py` inspecciona blobs alcanzables por las referencias
+locales de Git y archivos de trabajo, incluyendo nombres sensibles ignorados.
+Busca formatos reconocibles de tokens y claves privadas, además de `.env`
+reales/keystores. Nunca imprime valores coincidentes. `.env.example` se permite.
+La primera ejecución examinó 394 blobs y 209 archivos, con cero hallazgos;
+el reporte vigente se regenera en `evidencias/cumplimiento_20261207/secretos.json`.
+
+Tres pruebas del escáner verifican detección sin exponer el valor, excepción
+del ejemplo y detección de un marcador sintético eliminado del último commit
+pero presente en el historial, más un `.env` ignorado. La CI descarga historial
+completo, ejecuta estas pruebas y bloquea el cambio si el escáner encuentra algo.
+Este control no cubre objetos inalcanzables, referencias remotas no descargadas,
+contenido binario/cifrado ni todos los formatos posibles de credenciales.
+No equivale a demostrar ausencia absoluta de secretos.
+
 Sin secretos ni autenticación necesarios para esta base. .env.example no contiene valores reales.
 
 Amenazas a tratar al implementar: respuestas externas malformadas (validación), SQL no parametrizado (repositorios parametrizados), importación parcial (transacciones), filtración de notas (usar ejemplos sin datos personales) y herramientas con permisos amplios (mínimo privilegio).

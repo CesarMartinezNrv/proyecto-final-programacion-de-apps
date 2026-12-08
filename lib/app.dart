@@ -5,6 +5,7 @@ import 'domain/climate.dart';
 import 'domain/climate_repository.dart';
 import 'domain/planning.dart';
 import 'presentation/app_theme.dart';
+import 'presentation/activity_visuals.dart';
 import 'presentation/history_page.dart';
 import 'presentation/planning_page.dart';
 import 'presentation/plans_page.dart';
@@ -231,8 +232,9 @@ class _HomeHero extends StatelessWidget {
                       ),
                       const SizedBox(height: 16),
                       const ReadingText(
-                        'Tu próxima salida, con más contexto. Descubre los meses que '
-                        'coinciden con lo que te gusta hacer al aire libre.',
+                        'Tu próxima salida, con menos imprevistos. Descubre cuándo '
+                        'disfrutar de tus actividades favoritas y prepara tu próxima '
+                        'aventura al aire libre.',
                         style: TextStyle(
                           color: Color(0xFFE2ECDD),
                           height: 1.55,
@@ -244,14 +246,17 @@ class _HomeHero extends StatelessWidget {
                         spacing: 10,
                         runSpacing: 10,
                         children: [
-                          const _HeroFact(Icons.place_outlined, '3 ciudades'),
+                          _HeroFact(
+                            Icons.place_outlined,
+                            '${City.values.length} ciudades',
+                            onPressed: () =>
+                                _showCatalog(context, cities: true),
+                          ),
                           _HeroFact(
                             Icons.directions_run,
                             '${Activity.values.length} actividades',
-                          ),
-                          const _HeroFact(
-                            Icons.calendar_month_outlined,
-                            '$firstYear–$lastYear',
+                            onPressed: () =>
+                                _showCatalog(context, cities: false),
                           ),
                         ],
                       ),
@@ -276,33 +281,60 @@ class _HomeHero extends StatelessWidget {
 }
 
 class _HeroFact extends StatelessWidget {
-  const _HeroFact(this.icon, this.label);
+  const _HeroFact(this.icon, this.label, {required this.onPressed});
   final IconData icon;
   final String label;
+  final VoidCallback onPressed;
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
-    decoration: BoxDecoration(
-      color: const Color(0xB30B3025),
-      borderRadius: BorderRadius.circular(10),
+  Widget build(BuildContext context) => TextButton.icon(
+    onPressed: onPressed,
+    style: TextButton.styleFrom(
+      foregroundColor: const Color(0xFFFFF8EB),
+      backgroundColor: const Color(0xB30B3025),
+      minimumSize: const Size(48, 48),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
     ),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        ExcludeSemantics(
-          child: Icon(icon, size: 17, color: const Color(0xFFECC992)),
-        ),
-        const SizedBox(width: 7),
-        Flexible(
-          child: ReadingText(
-            label,
-            style: const TextStyle(color: Color(0xFFFFF8EB), fontSize: 12),
-          ),
-        ),
-      ],
-    ),
+    icon: Icon(icon, size: 18, color: const Color(0xFFECC992)),
+    label: Text(label, style: const TextStyle(fontSize: 14)),
   );
 }
+
+Future<void> _showCatalog(BuildContext context, {required bool cities}) =>
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(
+          cities ? 'Ciudades disponibles' : 'Actividades disponibles',
+        ),
+        scrollable: true,
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (cities)
+              for (final city in City.values)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.place_outlined),
+                  title: Text(city.label),
+                )
+            else
+              for (final activity in Activity.values)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(activity.icon),
+                  title: Text(activity.label),
+                ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Cerrar'),
+          ),
+        ],
+      ),
+    );
 
 class _RouteTile extends StatelessWidget {
   const _RouteTile({

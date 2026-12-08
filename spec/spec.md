@@ -1,5 +1,24 @@
 # Especificación inicial
 
+## Ajustes de interfaz solicitados por César (07/12/2026)
+
+- Quitar el bloque de procedencia, URL y explicación general bajo Resultados;
+  conservar avisos de error/sin datos, razones por mes y procedencia en históricos.
+- Separar ciudad/actividad del campo Título del plan con 24 px de espacio.
+- Mostrar mediciones y preferencias con máximo dos decimales, sin ceros finales.
+  La puntuación y la copia guardada conservan precisión original. Si el redondeo
+  oculta un incumplimiento, explicar que se compara antes de redondear.
+  Este criterio sustituye la presentación de precisión completa del rol B.
+- Eslogan: «Tu próxima salida, con menos imprevistos. Descubre cuándo disfrutar
+  de tus actividades favoritas y prepara tu próxima aventura al aire libre.»
+- Convertir los indicadores de ciudades y actividades en botones que abren
+  diálogos con sus catálogos completos, desplazables y accesibles por teclado.
+  Quitar el indicador de calendario de la portada.
+
+Aceptación: abrir/cerrar ambos catálogos, recorrerlos a 320 px y texto 200 %,
+comparar sin el bloque retirado y guardar con campos separados. El redondeo
+no altera puntuaciones, persistencia ni unidades.
+
 ## Lectura de párrafos con Narrador (07/12/2026, antes del código)
 
 El usuario confirma que el texto de la portada sigue sin leerse; el arreglo de

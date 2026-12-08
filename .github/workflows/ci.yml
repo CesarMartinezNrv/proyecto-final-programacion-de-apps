@@ -21,6 +21,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Verificar historial y archivos sensibles
+        run: |
+          python3 scripts/test_audit_secrets.py
+          python3 scripts/audit_secrets.py --output build/security-audit.json
       - name: Instalar Flutter 3.47.1 desde el repositorio oficial
         run: |
           git clone --depth 1 --branch 3.47.1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
@@ -57,6 +63,14 @@ jobs:
         with:
           name: cobertura
           path: coverage/lcov.info
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Guardar revisión de secretos
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: security-audit
+          path: build/security-audit.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Guardar prueba SQLite web

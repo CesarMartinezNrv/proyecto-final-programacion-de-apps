@@ -60,7 +60,7 @@ void main() {
     expect(results[2].reasons.last, startsWith('No cumple: Viento'));
     expect(
       compareMonths([month(1)], p).single.reasons.first,
-      contains('20.0 °C'),
+      contains('20 °C'),
     );
   });
   test('reject invalid ranges, non finite and negative limits', () {
