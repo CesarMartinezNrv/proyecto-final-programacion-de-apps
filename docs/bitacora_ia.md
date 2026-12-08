@@ -510,3 +510,18 @@ el desplazamiento y se esperó el nuevo frame de la lista antes de buscar meses.
 El navegador cargó el nuevo texto y los botones en su árbol accesible, pero
 fallaron las capturas y el clic automatizado no permitió verificar los diálogos
 en vivo. No se acredita escucha humana de Narrador ni publicación en GitHub.
+
+## Publicación desde VS Code y PowerShell portable · 08/12/2026
+
+El push desde la shell del agente falló en Git Credential Manager por el acceso
+al espacio de nombres de MSYS. Desde la interfaz Git de VS Code llegó al hook,
+pero este bloqueó el envío porque no encontraba pwsh en PATH. No se desactiva
+el hook ni se cambia la autenticación. Se añade resolución de PowerShell 7 por
+la opción local airelibre.pwsh, con fallo cerrado si la ruta no es ejecutable.
+El contrato se escribió antes del cambio. No se guardan rutas personales en Git.
+
+Se añade scripts/test_pre_push.py a CI: ejercita el hook real, bloqueo de main,
+ejecutable configurado con espacios, propagación de éxito/fallo y ruta inválida.
+Requiere shell POSIX; en Windows se omite explícitamente y debe pasar en Linux.
+La sintaxis Python se revisó localmente. La comprobación de publicación y la CI
+del nuevo SHA siguen por observar; no se atribuyen como realizadas de antemano.

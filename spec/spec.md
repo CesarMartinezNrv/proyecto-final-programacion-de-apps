@@ -9,6 +9,13 @@ intacto y del reintento. La importación de procedencia inválida debe exigir
 `FormatException`: una avería de la base no demuestra validación de entrada.
 Se mantienen contratos, datos, reglas y comportamiento de la aplicación.
 
+Durante la publicación desde VS Code se observa que `pwsh` no está en PATH.
+El hook podrá recibir la ruta del ejecutable PowerShell 7 mediante la
+configuración local `airelibre.pwsh`, sin rutas personales en Git. Si no hay
+configuración usará PATH; si la ruta configurada es inválida bloqueará la
+subida. Debe seguir bloqueando main antes de invocar herramientas y propagar
+el código de salida de scripts/check.ps1, sin omitir comprobaciones.
+
 ## Ajustes de interfaz solicitados por César (07/12/2026)
 
 - Quitar el bloque de procedencia, URL y explicación general bajo Resultados;

@@ -64,3 +64,11 @@ Actions → ejecución correcta → Artifacts: airelibre-web y cobertura. El ZIP
 
 - https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
 - https://docs.flutter.dev/testing/overview
+
+## PowerShell 7 portable para el hook
+
+Si VS Code no encuentra `pwsh` en PATH, se puede indicar el ejecutable ya
+instalado mediante `git config --local airelibre.pwsh "C:/Herramientas/PowerShell/7/pwsh.exe"`
+(sustituir la ruta por la real). La opción solo queda en la configuración local
+del repositorio. El hook sigue ejecutando scripts/check.ps1 completo, conserva
+su código de salida y bloquea main. Una ruta inválida bloquea el envío.
