@@ -1,0 +1,81 @@
+
+Versión del SDK
+
+Integridad de datos NASA
+quito: SHA-256 correcto; 288 meses por variable.
+guayaquil: SHA-256 correcto; 288 meses por variable.
+cuenca: SHA-256 correcto; 288 meses por variable.
+
+Dependencias
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+4 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+Formato
+Formatted 15 files (0 changed) in 0.05 seconds.
+
+Análisis
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+4 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing hook-proof-5c3f00759ac04c4e8a95771bcb2c31c8...        
+No issues found! (ran in 1.3s)
+
+Pruebas y cobertura
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+4 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading <copia-descartable>/test/app_test.dart
+00:00 +0: <copia-descartable>/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +1: <copia-descartable>/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +2: <copia-descartable>/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +3: <copia-descartable>/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +4: <copia-descartable>/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +5: <copia-descartable>/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +6: <copia-descartable>/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +7: <copia-descartable>/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +8: <copia-descartable>/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:00 +9: <copia-descartable>/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:00 +10: <copia-descartable>/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:00 +11: <copia-descartable>/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:00 +12: <copia-descartable>/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:00 +12 -1: <copia-descartable>/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:00 +12 -1: <copia-descartable>/test/quality_gate_probe_test.dart: una prueba fallida bloquea el envío [E]
+  Expected: <2>
+    Actual: <1>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test\quality_gate_probe_test.dart 5:5               main.<fn>
+  
+00:01 +13 -1: <copia-descartable>/test/history_page_test.dart: muestra carga, error y reintento; sin datos conserva procedencia
+00:01 +14 -1: <copia-descartable>/test/history_page_test.dart: etiquetas, contraste y objetivos accesibles en controles
+00:01 +15 -1: <copia-descartable>/test/history_page_test.dart: cambiar variable mantiene valores, unidades y meses en texto
+00:01 +16 -1: <copia-descartable>/test/history_page_test.dart: 320px y texto al 200% permiten llegar al último mes
+00:02 +17 -1: Some tests failed.
+
+Failing tests:
+  <copia-descartable>/test/quality_gate_probe_test.dart: una prueba fallida bloquea el envío
+Exception: <copia-descartable>\scripts\check.ps1:11
+Line |
+  11 |  … $LASTEXITCODE -ne 0) { throw "$Label falló (código $LASTEXITCODE)." }
+     |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Pruebas y cobertura falló (código 1).

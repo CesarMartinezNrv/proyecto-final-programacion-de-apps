@@ -1,0 +1,21 @@
+00:00 +0: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart
+00:00 +0: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: (setUpAll)
+00:00 +0: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: amplía actividades sin renombrar identificadores persistidos
+00:00 +1: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: todos los deportes y planes anteriores conservan identidad al reabrir
+00:00 +2: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: seleccionar fútbol y comparar a 320 px con texto al 200 %
+00:03 +3: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: inicio y selector de actividades en escritorio sin desbordamientos
+00:03 +4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: (tearDownAll)
+00:05 +4: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart
+00:07 +4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: las tarjetas conservan foco semántico al usar Tab y Enter
+00:09 +5: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:09 +6: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: la raíz conserva semántica al navegar y libera solo su propio cliente
+00:10 +7: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: la navegación anuncia el botón de volver en español
+00:10 +8: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_database_test.dart
+00:12 +8: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_database_test.dart: migration v2 to v3 preserves legacy plans without inventing evidence
+00:13 +9: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_database_test.dart: failed SQL edit leaves the archived plan intact and can be retried
+00:13 +10: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_database_test.dart: SQLite file survives close/reopen; CRUD targets correct ID; SQL stays data
+00:13 +11: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_database_test.dart: NASA import is idempotent, persisted and atomic on invalid JSON values
+00:13 +12: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_database_test.dart: migration v1 to v3 preserves existing NASA data and adds plans
+00:14 +13: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart
+00:16 +13: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:18 +14: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/climate_repository_test.dart

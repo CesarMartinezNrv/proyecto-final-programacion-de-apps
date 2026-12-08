@@ -2,7 +2,7 @@ name: CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'codex/**']
   push:
     branches: ['codex/**']
   workflow_dispatch:
@@ -21,6 +21,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Verificar historial y archivos sensibles
+        run: |
+          python3 scripts/test_audit_secrets.py
+          python3 scripts/audit_secrets.py --output build/security-audit.json
       - name: Instalar Flutter 3.47.1 desde el repositorio oficial
         run: |
           git clone --depth 1 --branch 3.47.1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
@@ -29,14 +35,21 @@ jobs:
         run: flutter --version
       - name: Dependencias bloqueadas
         run: flutter pub get --enforce-lockfile
+      - name: Verificar respuestas originales NASA
+        shell: pwsh
+        run: ./scripts/verify-data.ps1
       - name: Formato
-        run: dart format --output=none --set-exit-if-changed lib test
+        shell: pwsh
+        run: ./scripts/dart.ps1 format --output=none --set-exit-if-changed lib test tool
       - name: Análisis
         run: flutter analyze --fatal-infos
       - name: Pruebas y cobertura
         run: flutter test --coverage
+      - name: 'SQLite web: transacción y reapertura de navegador'
+        shell: pwsh
+        run: ./scripts/check-sqlite-web.ps1
       - name: Compilación web
-        run: flutter build web --release
+        run: flutter build web --release --no-web-resources-cdn
       - name: Guardar build web
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -50,5 +63,23 @@ jobs:
         with:
           name: cobertura
           path: coverage/lcov.info
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Guardar revisión de secretos
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: security-audit
+          path: build/security-audit.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Guardar prueba SQLite web
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sqlite-web-probe
+          path: |
+            build/sqlite-web-probe/result.json
+            build/sqlite-web-probe/*-stderr.txt
           if-no-files-found: ignore
           retention-days: 14

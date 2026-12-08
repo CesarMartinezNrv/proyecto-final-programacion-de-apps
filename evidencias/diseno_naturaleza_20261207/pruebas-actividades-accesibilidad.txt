@@ -1,0 +1,21 @@
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart
+00:00 +0: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: (setUpAll)
+00:00 +0: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: amplía actividades sin renombrar identificadores persistidos
+00:00 +1: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: todos los deportes y planes anteriores conservan identidad al reabrir
+00:00 +2: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: seleccionar fútbol y comparar a 320 px con texto al 200 %
+00:03 +3: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: inicio y selector de actividades en escritorio sin desbordamientos
+00:03 +4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: (tearDownAll)
+00:03 +4: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart
+00:04 +4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: las tarjetas conservan foco semántico al usar Tab y Enter
+00:06 +5: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:06 +6: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: la raíz conserva semántica al navegar y libera solo su propio cliente
+00:06 +7: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: la navegación anuncia el botón de volver en español
+00:07 +8: All tests passed!

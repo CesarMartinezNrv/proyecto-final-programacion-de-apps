@@ -1,0 +1,95 @@
+
+Versión del SDK
+
+Integridad de datos NASA
+quito: SHA-256 correcto; 288 meses por variable.
+guayaquil: SHA-256 correcto; 288 meses por variable.
+cuenca: SHA-256 correcto; 288 meses por variable.
+
+Dependencias
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+Formato
+Formatted 37 files (0 changed) in 0.18 seconds.
+
+Análisis
+Analyzing revision-integracion...
+No issues found! (ran in 11.5s)
+
+Pruebas y cobertura
+00:00 +0: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart
+00:00 +0: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:00 +1: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:00 +2: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:00 +3: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:00 +4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:01 +5: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:01 +6: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:01 +7: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:01 +8: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:01 +9: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:01 +10: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:01 +11: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:01 +12: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:01 +13: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:01 +14: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:02 +15: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:02 +16: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:02 +17: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:02 +18: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:03 +19: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:04 +20: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: seleccionar fútbol y comparar a 320 px con texto al 200 %
+00:04 +21: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: seleccionar fútbol y comparar a 320 px con texto al 200 %
+00:05 +22: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: seleccionar fútbol y comparar a 320 px con texto al 200 %
+00:05 +23: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: seleccionar fútbol y comparar a 320 px con texto al 200 %
+00:05 +24: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: seleccionar fútbol y comparar a 320 px con texto al 200 %
+00:06 +25: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: seleccionar fútbol y comparar a 320 px con texto al 200 %
+00:06 +26: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: seleccionar fútbol y comparar a 320 px con texto al 200 %
+00:06 +27: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: seleccionar fútbol y comparar a 320 px con texto al 200 %
+00:07 +28: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:08 +29: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:10 +30: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:10 +31: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:10 +32: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:10 +33: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:11 +34: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:11 +35: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:11 +36: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:11 +37: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:11 +38: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:11 +38: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/sqlite_climate_store_test.dart: base más reciente se rechaza sin borrar datos
+error Bad state: La base requiere una versión más reciente de la app. during open, closing...
+00:11 +39: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:12 +40: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:12 +41: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:12 +42: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:13 +43: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:13 +44: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:13 +45: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:13 +46: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:14 +47: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:14 +48: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:14 +49: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:14 +50: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_resilience_test.dart: archived detail is readable at 320px and 200 percent text scale
+00:15 +51: All tests passed!
+
+Worker SQLite y binario revisado
+Compiled 14,461,022 input bytes (9,029,555 characters source) to 289,254 characters JavaScript in 2.87 seconds
+
+Compilación web
+Compiling lib\main.dart for the Web...
+Wasm dry run succeeded. Consider building and testing your application with the `--wasm` flag. See docs for more info: https://docs.flutter.dev/platform-integration/web/wasm
+Use --no-wasm-dry-run to disable these warnings.
+Expected to find fonts for (MaterialIcons, packages/cupertino_icons/CupertinoIcons), but found (MaterialIcons). This usually means you are referring to font families in an IconData class but not including them in the assets section of your pubspec.yaml, are missing the package that would include them, or are missing "uses-material-design: true".
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 10676 bytes (99.4% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Compiling lib\main.dart for the Web...                             75,2s
+√ Built build\web
+
+Verificación completa.

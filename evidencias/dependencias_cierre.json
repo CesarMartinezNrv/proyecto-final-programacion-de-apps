@@ -1,0 +1,861 @@
+{
+  "checked_at": "2026-12-06T22:59:52.278782+00:00",
+  "scope": "Versions in lockfile; raw advisories, not an exhaustive security audit.",
+  "packages": [
+    {
+      "name": "args",
+      "version": "2.7.0",
+      "exists": true,
+      "published": "2025-03-12T17:56:09.371210Z",
+      "package_url": "https://pub.dev/packages/args",
+      "advisories_url": "https://pub.dev/api/packages/args/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "async",
+      "version": "2.13.1",
+      "exists": true,
+      "published": "2026-03-26T00:53:13.853173Z",
+      "package_url": "https://pub.dev/packages/async",
+      "advisories_url": "https://pub.dev/api/packages/async/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "boolean_selector",
+      "version": "2.1.2",
+      "exists": true,
+      "published": "2024-10-22T08:24:19.635674Z",
+      "package_url": "https://pub.dev/packages/boolean_selector",
+      "advisories_url": "https://pub.dev/api/packages/boolean_selector/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "characters",
+      "version": "1.4.1",
+      "exists": true,
+      "published": "2025-06-25T15:56:32.563783Z",
+      "package_url": "https://pub.dev/packages/characters",
+      "advisories_url": "https://pub.dev/api/packages/characters/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "clock",
+      "version": "1.1.3",
+      "exists": true,
+      "published": "2026-08-28T20:42:07.361034Z",
+      "package_url": "https://pub.dev/packages/clock",
+      "advisories_url": "https://pub.dev/api/packages/clock/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "code_assets",
+      "version": "2.2.0",
+      "exists": true,
+      "published": "2026-11-06T13:21:01.960841Z",
+      "package_url": "https://pub.dev/packages/code_assets",
+      "advisories_url": "https://pub.dev/api/packages/code_assets/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "collection",
+      "version": "1.19.1",
+      "exists": true,
+      "published": "2024-10-21T07:34:00.994803Z",
+      "package_url": "https://pub.dev/packages/collection",
+      "advisories_url": "https://pub.dev/api/packages/collection/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "crypto",
+      "version": "3.0.8",
+      "exists": true,
+      "published": "2026-10-26T07:36:22.513425Z",
+      "package_url": "https://pub.dev/packages/crypto",
+      "advisories_url": "https://pub.dev/api/packages/crypto/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "dev_build",
+      "version": "1.2.2+3",
+      "exists": true,
+      "published": "2026-12-06T15:24:04.282119Z",
+      "package_url": "https://pub.dev/packages/dev_build",
+      "advisories_url": "https://pub.dev/api/packages/dev_build/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "fake_async",
+      "version": "1.3.3",
+      "exists": true,
+      "published": "2025-01-28T15:18:30.551930Z",
+      "package_url": "https://pub.dev/packages/fake_async",
+      "advisories_url": "https://pub.dev/api/packages/fake_async/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "ffi",
+      "version": "2.2.0",
+      "exists": true,
+      "published": "2026-02-11T14:08:51.217392Z",
+      "package_url": "https://pub.dev/packages/ffi",
+      "advisories_url": "https://pub.dev/api/packages/ffi/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "file",
+      "version": "7.0.1",
+      "exists": true,
+      "published": "2024-10-08T15:54:11.380188Z",
+      "package_url": "https://pub.dev/packages/file",
+      "advisories_url": "https://pub.dev/api/packages/file/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "flutter_lints",
+      "version": "6.0.0",
+      "exists": true,
+      "published": "2025-05-27T13:59:16.618213Z",
+      "package_url": "https://pub.dev/packages/flutter_lints",
+      "advisories_url": "https://pub.dev/api/packages/flutter_lints/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "glob",
+      "version": "2.2.0",
+      "exists": true,
+      "published": "2026-08-28T20:42:21.504780Z",
+      "package_url": "https://pub.dev/packages/glob",
+      "advisories_url": "https://pub.dev/api/packages/glob/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "hooks",
+      "version": "2.2.0",
+      "exists": true,
+      "published": "2026-08-18T07:24:55.187178Z",
+      "package_url": "https://pub.dev/packages/hooks",
+      "advisories_url": "https://pub.dev/api/packages/hooks/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "http",
+      "version": "1.6.0",
+      "exists": true,
+      "published": "2025-11-10T18:27:56.434747Z",
+      "package_url": "https://pub.dev/packages/http",
+      "advisories_url": "https://pub.dev/api/packages/http/advisories",
+      "advisories": {
+        "advisories": [
+          {
+            "schema_version": "1.7.3",
+            "id": "GHSA-4rgh-jx4f-qfcq",
+            "modified": "2023-11-08T04:03:35.243834Z",
+            "published": "2022-05-24T17:37:16Z",
+            "aliases": [
+              "CVE-2020-35669"
+            ],
+            "summary": "http before 0.13.3 vulnerable to header injection",
+            "details": "An issue was discovered in the http package before 0.13.3 for Dart. If the attacker controls the HTTP method and the app is using Request directly, it's possible to achieve CRLF injection in an HTTP request via HTTP header injection. This issue has been addressed in commit abb2bb182 by validating request methods.",
+            "severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+              }
+            ],
+            "affected": [
+              {
+                "package": {
+                  "ecosystem": "Pub",
+                  "name": "http",
+                  "purl": "pkg:pub/http"
+                },
+                "ranges": [
+                  {
+                    "type": "ECOSYSTEM",
+                    "repo": null,
+                    "events": [
+                      {
+                        "introduced": "0",
+                        "fixed": null,
+                        "last_affected": null,
+                        "limit": null
+                      },
+                      {
+                        "introduced": null,
+                        "fixed": "0.13.3",
+                        "last_affected": null,
+                        "limit": null
+                      }
+                    ],
+                    "database_specific": null
+                  }
+                ],
+                "versions": [
+                  "0.10.0",
+                  "0.11.0",
+                  "0.11.0+1",
+                  "0.11.1",
+                  "0.11.1+1",
+                  "0.11.1+3",
+                  "0.11.2",
+                  "0.11.3",
+                  "0.11.3+1",
+                  "0.11.3+11",
+                  "0.11.3+12",
+                  "0.11.3+13",
+                  "0.11.3+14",
+                  "0.11.3+15",
+                  "0.11.3+16",
+                  "0.11.3+17",
+                  "0.11.3+2",
+                  "0.11.3+3",
+                  "0.11.3+4",
+                  "0.11.3+5",
+                  "0.11.3+6",
+                  "0.11.3+7",
+                  "0.11.3+8",
+                  "0.11.3+9",
+                  "0.12.0",
+                  "0.12.0+1",
+                  "0.12.0+2",
+                  "0.12.0+3",
+                  "0.12.0+4",
+                  "0.12.1",
+                  "0.12.2",
+                  "0.13.0",
+                  "0.13.0-nullsafety.0",
+                  "0.13.1",
+                  "0.13.2",
+                  "0.2.10+1",
+                  "0.2.7+0",
+                  "0.2.8+2",
+                  "0.2.9+7",
+                  "0.3.1+1",
+                  "0.3.2",
+                  "0.3.4",
+                  "0.3.5+1",
+                  "0.3.7+6",
+                  "0.4.0",
+                  "0.4.1",
+                  "0.4.2",
+                  "0.4.3+1",
+                  "0.4.4+4",
+                  "0.4.5+1",
+                  "0.4.7+1",
+                  "0.5.0+1",
+                  "0.5.1",
+                  "0.5.11+1",
+                  "0.5.12",
+                  "0.5.13",
+                  "0.5.14+1",
+                  "0.5.14+3",
+                  "0.5.15",
+                  "0.5.16",
+                  "0.5.17",
+                  "0.5.20",
+                  "0.5.4",
+                  "0.5.5",
+                  "0.5.6",
+                  "0.5.7",
+                  "0.5.9",
+                  "0.6.1",
+                  "0.6.11",
+                  "0.6.12",
+                  "0.6.13",
+                  "0.6.14",
+                  "0.6.15+2",
+                  "0.6.15+3",
+                  "0.6.17",
+                  "0.6.17+2",
+                  "0.6.19",
+                  "0.6.2",
+                  "0.6.20+1",
+                  "0.6.21+3",
+                  "0.6.3+1",
+                  "0.6.5",
+                  "0.6.6",
+                  "0.6.8",
+                  "0.6.9",
+                  "0.6.9+2",
+                  "0.7.0",
+                  "0.7.1",
+                  "0.7.2",
+                  "0.7.2+1",
+                  "0.7.3+1",
+                  "0.7.4",
+                  "0.7.5",
+                  "0.7.6",
+                  "0.7.6+4",
+                  "0.8.0",
+                  "0.8.1",
+                  "0.8.10",
+                  "0.8.10+3",
+                  "0.8.10+4",
+                  "0.8.2",
+                  "0.8.3",
+                  "0.8.4",
+                  "0.8.5",
+                  "0.8.6",
+                  "0.8.7",
+                  "0.8.8",
+                  "0.8.9",
+                  "0.9.0",
+                  "0.9.1",
+                  "0.9.2",
+                  "0.9.2+1",
+                  "0.9.2+3"
+                ],
+                "database_specific": {
+                  "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/05/GHSA-4rgh-jx4f-qfcq/GHSA-4rgh-jx4f-qfcq.json"
+                },
+                "ecosystem_specific": null
+              }
+            ],
+            "references": [
+              {
+                "type": "ADVISORY",
+                "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-35669"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/dart-lang/http/issues/511"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/dart-lang/http/pull/512"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/dart-lang/http/commit/abb2bb182fbd7f03aafd1f889b902d7b3bdb8769"
+              },
+              {
+                "type": "PACKAGE",
+                "url": "https://github.com/dart-lang/http"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/dart-lang/http/blob/master/CHANGELOG.md#0133"
+              },
+              {
+                "type": "WEB",
+                "url": "https://pub.dev/packages/http/changelog#0133"
+              }
+            ],
+            "database_specific": {
+              "cwe_ids": [
+                "CWE-74"
+              ],
+              "severity": "MODERATE",
+              "github_reviewed": true,
+              "pub_display_url": "https://github.com/advisories/GHSA-4rgh-jx4f-qfcq",
+              "nvd_published_at": "2020-12-24T03:15:00Z",
+              "github_reviewed_at": "2022-08-04T21:05:04Z"
+            }
+          }
+        ],
+        "advisoriesUpdated": "2026-05-04T16:03:47.124153Z"
+      }
+    },
+    {
+      "name": "http_parser",
+      "version": "4.1.2",
+      "exists": true,
+      "published": "2025-01-02T18:37:12.729308Z",
+      "package_url": "https://pub.dev/packages/http_parser",
+      "advisories_url": "https://pub.dev/api/packages/http_parser/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "leak_tracker",
+      "version": "11.0.2",
+      "exists": true,
+      "published": "2025-09-10T22:43:39.810799Z",
+      "package_url": "https://pub.dev/packages/leak_tracker",
+      "advisories_url": "https://pub.dev/api/packages/leak_tracker/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "leak_tracker_flutter_testing",
+      "version": "3.0.10",
+      "exists": true,
+      "published": "2025-04-21T20:28:24.122862Z",
+      "package_url": "https://pub.dev/packages/leak_tracker_flutter_testing",
+      "advisories_url": "https://pub.dev/api/packages/leak_tracker_flutter_testing/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "leak_tracker_testing",
+      "version": "3.0.2",
+      "exists": true,
+      "published": "2025-04-21T20:28:12.802586Z",
+      "package_url": "https://pub.dev/packages/leak_tracker_testing",
+      "advisories_url": "https://pub.dev/api/packages/leak_tracker_testing/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "lints",
+      "version": "6.1.0",
+      "exists": true,
+      "published": "2026-01-30T21:32:30.985377Z",
+      "package_url": "https://pub.dev/packages/lints",
+      "advisories_url": "https://pub.dev/api/packages/lints/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "logging",
+      "version": "1.3.0",
+      "exists": true,
+      "published": "2024-10-17T08:24:13.742058Z",
+      "package_url": "https://pub.dev/packages/logging",
+      "advisories_url": "https://pub.dev/api/packages/logging/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "matcher",
+      "version": "0.12.20",
+      "exists": true,
+      "published": "2026-04-27T20:39:05.888392Z",
+      "package_url": "https://pub.dev/packages/matcher",
+      "advisories_url": "https://pub.dev/api/packages/matcher/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "material_color_utilities",
+      "version": "0.13.0",
+      "exists": true,
+      "published": "2025-06-04T16:40:01.638488Z",
+      "package_url": "https://pub.dev/packages/material_color_utilities",
+      "advisories_url": "https://pub.dev/api/packages/material_color_utilities/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "meta",
+      "version": "1.19.0",
+      "exists": true,
+      "published": "2026-07-09T12:54:28.000531Z",
+      "package_url": "https://pub.dev/packages/meta",
+      "advisories_url": "https://pub.dev/api/packages/meta/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "native_toolchain_c",
+      "version": "0.19.6",
+      "exists": true,
+      "published": "2026-11-06T13:21:06.136615Z",
+      "package_url": "https://pub.dev/packages/native_toolchain_c",
+      "advisories_url": "https://pub.dev/api/packages/native_toolchain_c/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "path",
+      "version": "1.9.1",
+      "exists": true,
+      "published": "2024-10-17T08:37:58.135322Z",
+      "package_url": "https://pub.dev/packages/path",
+      "advisories_url": "https://pub.dev/api/packages/path/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "platform",
+      "version": "3.2.0",
+      "exists": true,
+      "published": "2026-09-07T11:16:26.455977Z",
+      "package_url": "https://pub.dev/packages/platform",
+      "advisories_url": "https://pub.dev/api/packages/platform/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "plugin_platform_interface",
+      "version": "2.1.8",
+      "exists": true,
+      "published": "2024-01-04T03:51:50.934076Z",
+      "package_url": "https://pub.dev/packages/plugin_platform_interface",
+      "advisories_url": "https://pub.dev/api/packages/plugin_platform_interface/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "pool",
+      "version": "1.5.3",
+      "exists": true,
+      "published": "2026-08-28T20:42:37.375742Z",
+      "package_url": "https://pub.dev/packages/pool",
+      "advisories_url": "https://pub.dev/api/packages/pool/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "process",
+      "version": "5.0.6",
+      "exists": true,
+      "published": "2026-08-28T20:42:35.826436Z",
+      "package_url": "https://pub.dev/packages/process",
+      "advisories_url": "https://pub.dev/api/packages/process/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "process_run",
+      "version": "1.4.4+2",
+      "exists": true,
+      "published": "2026-12-01T23:33:05.648655Z",
+      "package_url": "https://pub.dev/packages/process_run",
+      "advisories_url": "https://pub.dev/api/packages/process_run/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "pub_semver",
+      "version": "2.2.1",
+      "exists": true,
+      "published": "2026-08-28T20:42:44.331700Z",
+      "package_url": "https://pub.dev/packages/pub_semver",
+      "advisories_url": "https://pub.dev/api/packages/pub_semver/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "record_use",
+      "version": "1.1.1",
+      "exists": true,
+      "published": "2026-08-18T07:25:17.066900Z",
+      "package_url": "https://pub.dev/packages/record_use",
+      "advisories_url": "https://pub.dev/api/packages/record_use/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "source_span",
+      "version": "1.10.2",
+      "exists": true,
+      "published": "2026-02-05T09:07:00.222021Z",
+      "package_url": "https://pub.dev/packages/source_span",
+      "advisories_url": "https://pub.dev/api/packages/source_span/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "sqflite",
+      "version": "2.4.6",
+      "exists": true,
+      "published": "2026-11-10T01:14:26.752021Z",
+      "package_url": "https://pub.dev/packages/sqflite",
+      "advisories_url": "https://pub.dev/api/packages/sqflite/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "sqflite_android",
+      "version": "2.4.6",
+      "exists": true,
+      "published": "2026-11-09T17:49:18.708283Z",
+      "package_url": "https://pub.dev/packages/sqflite_android",
+      "advisories_url": "https://pub.dev/api/packages/sqflite_android/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "sqflite_common",
+      "version": "2.5.17",
+      "exists": true,
+      "published": "2026-11-10T01:12:22.101404Z",
+      "package_url": "https://pub.dev/packages/sqflite_common",
+      "advisories_url": "https://pub.dev/api/packages/sqflite_common/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "sqflite_common_ffi",
+      "version": "2.4.7",
+      "exists": true,
+      "published": "2026-11-11T10:38:28.186265Z",
+      "package_url": "https://pub.dev/packages/sqflite_common_ffi",
+      "advisories_url": "https://pub.dev/api/packages/sqflite_common_ffi/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "sqflite_common_ffi_web",
+      "version": "1.3.2",
+      "exists": true,
+      "published": "2026-12-06T20:56:16.267715Z",
+      "package_url": "https://pub.dev/packages/sqflite_common_ffi_web",
+      "advisories_url": "https://pub.dev/api/packages/sqflite_common_ffi_web/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "sqflite_darwin",
+      "version": "2.4.6",
+      "exists": true,
+      "published": "2026-11-09T17:49:08.310858Z",
+      "package_url": "https://pub.dev/packages/sqflite_darwin",
+      "advisories_url": "https://pub.dev/api/packages/sqflite_darwin/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "sqflite_platform_interface",
+      "version": "2.4.4",
+      "exists": true,
+      "published": "2026-11-09T16:30:49.702862Z",
+      "package_url": "https://pub.dev/packages/sqflite_platform_interface",
+      "advisories_url": "https://pub.dev/api/packages/sqflite_platform_interface/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "sqlite3",
+      "version": "3.9.3",
+      "exists": true,
+      "published": "2026-12-06T14:13:02.593095Z",
+      "package_url": "https://pub.dev/packages/sqlite3",
+      "advisories_url": "https://pub.dev/api/packages/sqlite3/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "stack_trace",
+      "version": "1.12.2",
+      "exists": true,
+      "published": "2026-08-28T20:42:47.771496Z",
+      "package_url": "https://pub.dev/packages/stack_trace",
+      "advisories_url": "https://pub.dev/api/packages/stack_trace/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "stream_channel",
+      "version": "2.1.4",
+      "exists": true,
+      "published": "2025-01-07T16:38:32.361753Z",
+      "package_url": "https://pub.dev/packages/stream_channel",
+      "advisories_url": "https://pub.dev/api/packages/stream_channel/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "string_scanner",
+      "version": "1.4.1",
+      "exists": true,
+      "published": "2024-12-17T10:00:43.322120Z",
+      "package_url": "https://pub.dev/packages/string_scanner",
+      "advisories_url": "https://pub.dev/api/packages/string_scanner/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "synchronized",
+      "version": "3.6.1+1",
+      "exists": true,
+      "published": "2026-11-09T14:40:26.044277Z",
+      "package_url": "https://pub.dev/packages/synchronized",
+      "advisories_url": "https://pub.dev/api/packages/synchronized/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "term_glyph",
+      "version": "1.2.2",
+      "exists": true,
+      "published": "2024-12-17T09:33:15.487660Z",
+      "package_url": "https://pub.dev/packages/term_glyph",
+      "advisories_url": "https://pub.dev/api/packages/term_glyph/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "test_api",
+      "version": "0.7.12",
+      "exists": true,
+      "published": "2026-04-27T20:39:09.666469Z",
+      "package_url": "https://pub.dev/packages/test_api",
+      "advisories_url": "https://pub.dev/api/packages/test_api/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "typed_data",
+      "version": "1.4.0",
+      "exists": true,
+      "published": "2024-10-17T11:51:21.429117Z",
+      "package_url": "https://pub.dev/packages/typed_data",
+      "advisories_url": "https://pub.dev/api/packages/typed_data/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "vector_math",
+      "version": "2.4.0",
+      "exists": true,
+      "published": "2026-06-03T20:29:49.519513Z",
+      "package_url": "https://pub.dev/packages/vector_math",
+      "advisories_url": "https://pub.dev/api/packages/vector_math/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "vm_service",
+      "version": "15.4.0",
+      "exists": true,
+      "published": "2026-10-15T17:00:24.557960Z",
+      "package_url": "https://pub.dev/packages/vm_service",
+      "advisories_url": "https://pub.dev/api/packages/vm_service/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "web",
+      "version": "1.1.2",
+      "exists": true,
+      "published": "2026-10-23T00:25:24.742112Z",
+      "package_url": "https://pub.dev/packages/web",
+      "advisories_url": "https://pub.dev/api/packages/web/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    },
+    {
+      "name": "yaml",
+      "version": "3.1.4",
+      "exists": true,
+      "published": "2026-08-28T20:42:59.265928Z",
+      "package_url": "https://pub.dev/packages/yaml",
+      "advisories_url": "https://pub.dev/api/packages/yaml/advisories",
+      "advisories": {
+        "advisories": [],
+        "advisoriesUpdated": "1970-01-01T00:00:00.000"
+      }
+    }
+  ]
+}

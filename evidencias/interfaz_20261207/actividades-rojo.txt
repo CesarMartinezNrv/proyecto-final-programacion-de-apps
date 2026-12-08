@@ -1,0 +1,25 @@
+00:00 +0: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart
+00:00 +0: amplía actividades sin renombrar identificadores persistidos
+00:00 +0 -1: amplía actividades sin renombrar identificadores persistidos [E]
+  Expected: contains all of [
+              'walking',
+              'cycling',
+              'picnic',
+              'running',
+              'hiking',
+              'football',
+              'basketball',
+              'tennis',
+              'volleyball'
+            ]
+    Actual: MappedListIterable<Activity, String>:['walking', 'cycling', 'picnic']
+     Which: has too few elements (3 < 9)
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test\activities_test.dart 17:5                      main.<fn>
+
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/activities_test.dart: amplía actividades sin renombrar identificadores persistidos

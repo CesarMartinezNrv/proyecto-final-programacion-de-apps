@@ -38,6 +38,8 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+/web/*.js.deps
+/web/*.js.map
 
 # Symbolication related
 app.*.symbols

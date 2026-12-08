@@ -1,0 +1,6 @@
+00:00 +0: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart
+00:00 +0: las tarjetas conservan foco semántico al usar Tab y Enter
+00:01 +1: expone el encabezado inicial sin activar accesibilidad manualmente
+00:01 +2: la raíz conserva semántica al navegar y libera solo su propio cliente
+00:02 +3: la navegación anuncia el botón de volver en español
+00:02 +4: All tests passed!

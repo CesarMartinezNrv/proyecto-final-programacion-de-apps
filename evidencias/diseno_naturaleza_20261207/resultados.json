@@ -1,0 +1,11 @@
+{
+  "published": false,
+  "focusedSuiteExitCode": 0,
+  "focusedSuite": 8,
+  "narrator": "User confirmed three buttons and title before this redesign; continuous reading and new design audio pending",
+  "exitCode": 0,
+  "image": "assets/images/andino-hero.png",
+  "tests": 52,
+  "check": "scripts/check.ps1 -Build",
+  "imageSHA256": "963F34C07DAF2BA5FA4B6FAE51819ED043DB1BD5AB9C46E02E2A4E84E062AA1F"
+}

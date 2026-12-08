@@ -1,0 +1,65 @@
+00:00 +0: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart
+00:00 +0: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: expone el encabezado inicial sin activar accesibilidad manualmente
+00:02 +1: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: la raíz conserva semántica al navegar y libera solo su propio cliente
+00:02 +2: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_accessibility_test.dart: la navegación anuncia el botón de volver en español
+00:04 +3: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_database_test.dart
+00:05 +3: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_database_test.dart: migration v2 to v3 preserves legacy plans without inventing evidence
+00:05 +4: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_database_test.dart: failed SQL edit leaves the archived plan intact and can be retried
+00:06 +5: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_database_test.dart: SQLite file survives close/reopen; CRUD targets correct ID; SQL stays data
+00:06 +6: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_database_test.dart: NASA import is idempotent, persisted and atomic on invalid JSON values
+00:06 +7: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_database_test.dart: migration v1 to v3 preserves existing NASA data and adds plans
+00:07 +8: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart
+00:09 +8: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/app_test.dart: muestra límites y permite consultar el alcance y regresar
+00:11 +9: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/climate_repository_test.dart
+00:13 +9: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/climate_repository_test.dart: error de almacenamiento conserva acceso a la copia incluida
+00:13 +10: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/climate_repository_test.dart: fallo al guardar no anuncia fallo NASA ni reemplaza copia anterior
+00:13 +11: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/climate_repository_test.dart: las tres copias originales contienen 288 meses y procedencia real
+00:13 +12: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/climate_repository_test.dart: carga inicial no usa red; refresh fallido conserva copia y fecha
+00:13 +13: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/climate_repository_test.dart: reimportar reemplaza sin duplicar y falla recuperable sin copia
+00:13 +14: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/climate_repository_test.dart: HTTP valida estado, JSON y timeout; conserva copia tras respuesta inválida
+00:13 +15: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/climate_repository_test.dart: enero de Quito coincide con cálculo independiente de la respuesta original
+00:15 +16: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/guide_regressions_test.dart
+00:16 +16: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/guide_regressions_test.dart: (setUpAll)
+00:16 +16: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/guide_regressions_test.dart: el plan conserva las mediciones originales tras actualizar NASA y reabrir
+00:17 +17: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/guide_regressions_test.dart: las razones conservan la precisión que decide el incumplimiento
+00:17 +18: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/guide_regressions_test.dart: preferencias inválidas no reemplazan la comparación válida anterior
+00:17 +19: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/guide_regressions_test.dart: (tearDownAll)
+00:18 +19: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart
+00:20 +19: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: flujo inicio a copia real, cambio de ciudad y fallo de red
+00:23 +20: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: muestra carga, error y reintento; sin datos conserva procedencia
+00:24 +21: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: etiquetas, contraste y objetivos accesibles en controles
+00:24 +22: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: cambiar variable mantiene valores, unidades y meses en texto
+00:25 +23: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_page_test.dart: 320px y texto al 200% permiten llegar al último mes
+00:26 +24: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_view_model_test.dart
+00:28 +24: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_view_model_test.dart: carga, error, vacío y recuperación tienen estados separados
+00:28 +25: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_view_model_test.dart: respuesta anterior no reemplaza la nueva ciudad
+00:28 +26: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/history_view_model_test.dart: cerrar durante carga no emite notificaciones posteriores
+00:29 +27: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/nasa_parser_test.dart
+00:30 +27: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/nasa_parser_test.dart: normaliza faltantes, excluye año13 y promedia solo valores válidos
+00:30 +28: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/nasa_parser_test.dart: rechaza unidades inesperadas sin convertirlas silenciosamente
+00:30 +29: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/nasa_parser_test.dart: rechaza punto, período y estructura ajenos al contrato
+00:31 +30: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart
+00:33 +30: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_flow_test.dart: real NASA assets → compare → create → read → edit → cancel delete → delete
+00:41 +31: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_resilience_test.dart
+00:43 +31: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_resilience_test.dart: two quick save clicks create only one plan
+00:46 +32: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_resilience_test.dart: comparison at 320px and 200 percent reaches the last month without overflow
+00:47 +33: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_resilience_test.dart: a late city response, invalidated request and disposed request are discarded
+00:47 +34: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_resilience_test.dart: save StateError keeps user text, clears busy state and permits retry
+00:48 +35: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_resilience_test.dart: editing preferences removes old results and blocks saving until compared again
+00:48 +36: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_resilience_test.dart: archived detail is readable at 320px and 200 percent text scale
+00:50 +37: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_test.dart
+00:51 +37: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_test.dart: temperature endpoints and both sides of every limit use original precision
+00:51 +38: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_test.dart: inclusive limits, deterministic ties, incomplete months last
+00:51 +39: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/planning_test.dart: reject invalid ranges, non finite and negative limits
+00:52 +40: loading C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/sqlite_climate_store_test.dart
+00:53 +40: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/sqlite_climate_store_test.dart: (setUpAll)
+00:53 +40: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/sqlite_climate_store_test.dart: base nueva, migración y reapertura conservan valores y procedencia
+00:53 +41: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/sqlite_climate_store_test.dart: reimportar no duplica y las tres ciudades conservan 864 meses
+00:53 +42: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/sqlite_climate_store_test.dart: fallo SQL a mitad del reemplazo revierte metadatos y observaciones
+00:53 +43: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/sqlite_climate_store_test.dart: rechaza duplicados, período inválido y valores no finitos antes de escribir
+00:54 +44: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/sqlite_climate_store_test.dart: procedencia inválida no modifica la versión anterior
+00:54 +45: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/sqlite_climate_store_test.dart: base más reciente se rechaza sin borrar datos
+error Bad state: La base requiere una versión más reciente de la app. during open, closing...
+00:54 +46: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/sqlite_climate_store_test.dart: SQL parametrizado conserva texto sin interpretarlo como código
+00:54 +47: C:/Users/USER/Documents/Codex/2026-11-29/vera/work/revision-integracion/test/sqlite_climate_store_test.dart: (tearDownAll)
+00:55 +47: All tests passed!

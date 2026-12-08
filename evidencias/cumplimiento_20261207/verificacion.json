@@ -1,0 +1,26 @@
+{
+  "dateLocal": "2026-12-07",
+  "baseHead": "9a18af71ceb2f1f370dc4cb8c991ff7a678f64f0",
+  "workingTreeDirtyAtVerification": true,
+  "gate": {
+    "command": "scripts/check.ps1 -Build (ejecutado también por package-release.ps1)",
+    "exitCode": 0,
+    "flutterTests": 59,
+    "analysis": "No issues found",
+    "formatChanges": 0,
+    "nasaHashes": "PASS",
+    "sqliteWorker": "PASS",
+    "webBuild": "PASS"
+  },
+  "coverageLines": {
+    "hit": 1224,
+    "found": 1262,
+    "percent": 96.99
+  },
+  "securityScannerTests": 3,
+  "sqliteBrowser": "write/read PASS; 864 observations; schema 3; plans and archivedComparison PASS",
+  "zipVerification": "52 payload hashes matched; extracted ZIP completed production flow",
+  "presentationSlides": 11,
+  "humanReviewCompleted": false,
+  "releasePublished": false
+}

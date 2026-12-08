@@ -2,6 +2,10 @@
 
 Para el flujo completo de autor, revisor, correcciones y conflictos, consultar [reparto y PRs](reparto_y_prs.md). El PR inicial debe integrarse antes de crear funciones desde main.
 
+Para la revisión actual de César: [guía del PR #3 del compañero, archivo por archivo](revision_pr_companero.md).
+El PR #5 ya se integró en la rama del planificador. Las revisiones formales
+seguían vacías al comprobar GitHub el 07/12/2026.
+
 ## Qué es cada elemento
 
 - Commit: una versión pequeña de tus cambios.

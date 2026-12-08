@@ -1,0 +1,28 @@
+Extracto observado con Computer Use tras recargar el build corregido.
+Chrome 158.0.8127.108, http://127.0.0.1:8767/.
+No es registro de audio de Narrador.
+
+Portada, nodos separados en UIA:
+text (texto) NATURALEZA A TU RITMO
+text (título) Planifica tu próxima actividad
+text (texto) Tu próxima salida, con más contexto. Descubre los meses que coinciden con lo que te gusta hacer al aire libre.
+text (texto) 3 ciudades
+text (texto) 9 actividades
+text (texto) 2001–2024
+text (texto) Paisaje ilustrado · Históricos de NASA POWER
+text (título) Una salida empieza con una buena idea
+text (texto) Explora los históricos, compara tus preferencias y conserva tu plan.
+button (botón) Comparar meses
+button (botón) Consultar históricos
+button (botón) Mis planes
+text (texto) Los patrones históricos no son un pronóstico diario ni garantizan condiciones seguras para una actividad.
+button (botón) Conocer el alcance
+
+Comparación:
+text (texto) PLANIFICA A TU RITMO
+text (título) Encuentra tu mes
+text (texto) Elige dónde y qué quieres hacer. Después ajusta tus preferencias.
+
+La app se dejó otra vez en portada. El campo Document text de la herramienta
+devolvió en este seguimiento la barra de direcciones enfocada, por lo que no
+se acredita con ese campo una extracción completa del documento.

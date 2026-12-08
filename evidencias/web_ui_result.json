@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-12-06T22:15:57.993Z",
+  "ok": true,
+  "flow": [
+    "compare real bundled NASA",
+    "create",
+    "list",
+    "reload",
+    "edit",
+    "cancel deletion",
+    "delete"
+  ],
+  "pageErrors": []
+}

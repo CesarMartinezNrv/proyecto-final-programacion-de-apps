@@ -5,3 +5,5 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 *.ps1 text eol=lf
+assets/nasa/*.json -text
+web/sqlite3.wasm -text

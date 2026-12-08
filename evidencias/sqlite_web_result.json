@@ -1,0 +1,14 @@
+[
+  {
+    "phase": "write",
+    "ok": true,
+    "observations": 864,
+    "schema": 1
+  },
+  {
+    "phase": "read",
+    "ok": true,
+    "observations": 864,
+    "schema": 1
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-06T23:34:38.0377080Z",
+  "package": "intl",
+  "version": "0.20.3",
+  "published": "2026-06-25T09:21:11.857146Z",
+  "repository": "https://github.com/dart-lang/i18n/tree/main/pkgs/intl",
+  "scope": "SDK localization dependency; raw advisories, not exhaustive audit",
+  "advisories": {
+    "advisories": [],
+    "advisoriesUpdated": "1970-01-01T00:00:00"
+  }
+}

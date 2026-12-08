@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-08T02:46:40.065Z",
+  "ok": true,
+  "buildVersion": {
+    "app_name": "airelibre_ecuador",
+    "version": "1.0.0",
+    "build_number": "1",
+    "package_name": "airelibre_ecuador"
+  },
+  "automaticSemantics": true,
+  "locale": "es",
+  "flow": [
+    "compare real bundled NASA",
+    "create",
+    "list",
+    "archived detail",
+    "reload",
+    "edit",
+    "cancel deletion",
+    "delete"
+  ],
+  "pageErrors": []
+}

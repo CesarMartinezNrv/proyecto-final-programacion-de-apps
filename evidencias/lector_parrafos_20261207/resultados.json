@@ -1,0 +1,17 @@
+{
+  "sourceContract": "c4004ac",
+  "expandedContract": "0ad9e17",
+  "tests": 56,
+  "testsExitCode": 0,
+  "testConcurrency": 1,
+  "accessibilityTests": 8,
+  "accessibilityExitCode": 0,
+  "workerExitCode": 0,
+  "buildExitCode": 0,
+  "singleGate": "interrupted_without_completion",
+  "chrome": "158.0.8127.108",
+  "url": "http://127.0.0.1:8767/",
+  "uia": "independent text nodes observed in home and planning introduction",
+  "narratorAudio": "User confirmed home reading after fix 5f9103e; history, comparison, errors, plans and 200 percent reading pending",
+  "published": false
+}
