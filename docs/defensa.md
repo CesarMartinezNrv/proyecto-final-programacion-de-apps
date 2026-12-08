@@ -36,7 +36,7 @@ El video nuevo está en evidencias/cumplimiento_20261207/demo.webm.
 
 | Mostrar | Qué explicar | Evidencia real |
 | --- | --- | --- |
-| spec/spec.md y commits | Criterios/BDD antes del código; qué se modificó y por qué | e6ba77a, 21a0e82 y sus implementaciones posteriores |
+| spec/README.md, constitución y spec/spec.md | Diferenciar reglas, requisitos, plan, tareas y BDD; distinguir consolidación posterior de contratos previos | e6ba77a, 21a0e82 y sus implementaciones posteriores; spec/historial/ |
 | PR #4 y #5 | Autoría, dependencia, revisión cruzada y CI; abrir no es aprobar | GitHub y evidencias/verificacion_rol_b.md |
 | domain/planning.dart | compareMonths, límites inclusivos, desempate y datos insuficientes | planning_test y guide_regressions_test |
 | domain/climate.dart | Media por mes del calendario entre años válidos, no suma de tasas | muestra_nasa_rol_b.json y pruebas de A |
@@ -46,7 +46,8 @@ El video nuevo está en evidencias/cumplimiento_20261207/demo.webm.
 | .github/workflows/ci.yml | SDK fijado, tests, navegador y artefactos | Run verde del commit que realmente se entrega |
 | .githooks/pre-push | Bloqueo local de main y de pruebas fallidas, con corrección | Logs reales en evidencias/rol_b_hooks; protección remota por separado |
 | docs/mcp.md | Operación GitHub útil, entradas/salida contrastadas y permisos observados | Lectura de PR/CI; distinguir API del navegador y no afirmar mínimo privilegio |
-| docs/investigacion.md | Árbol Semantics, etiquetas y escalado; investigación aplicada y límites | app_accessibility_test y repetición humana de Narrador pendiente |
+| docs/investigacion.md | SQLite WASM, worker, IndexedDB, migraciones y límites por origen/perfil | check-sqlite-web.ps1 y evidencia write/read en procesos separados |
+| docs/investigacion_accesibilidad.md | Mejora complementaria: Semantics, etiquetas y escalado | app_accessibility_test; escucha humana completa pendiente |
 
 ## Preguntas para ensayar por separado
 

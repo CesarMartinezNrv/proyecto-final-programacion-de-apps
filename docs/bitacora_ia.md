@@ -484,3 +484,29 @@ el desplazamiento y se esperó el nuevo frame de la lista antes de buscar meses.
 El navegador cargó el nuevo texto y los botones en su árbol accesible, pero
 fallaron las capturas y el clic automatizado no permitió verificar los diálogos
 en vivo. No se acredita escucha humana de Narrador ni publicación en GitHub.
+
+# Reorganización SDD y revisión de teoría (08/12/2026)
+
+César solicita separar la especificación según el flujo de la materia, revisar
+las semanas de teoría y hacer un commit local. Codex lee el material original
+de las semanas 1–14 y Proyecto_Final.pdf, consolida constitución, requisitos,
+clarificaciones, plan, tareas, BDD y análisis. El archivo spec anterior se
+conserva completo; no se afirma que los documentos separados existieran antes
+del código ni que se ejecutara Spec Kit. README, AGENTS y guion apuntan al
+recorrido nuevo. Se corrige la fila antigua que describía accesibilidad como
+investigación principal: queda SQLite WASM/IndexedDB, autorizado por César.
+
+Verificación efectiva: histórico idéntico al blob de la base, enlaces locales,
+15 escenarios, 12 requisitos y archivos de test referidos existentes. Gate
+-Build con salida 0: formato, análisis, 59 pruebas y build web; cobertura
+1224/1262 (96,99 %). Tres pruebas del escáner aprobadas y 445 blobs/241 archivos
+sin hallazgos de sus patrones. El primer gate fue bloqueado por el lockfile del
+SDK; se repitió con acceso autorizado. El archivo archivado se dejó idéntico
+al blob Git tras detectar diferencia CRLF/LF del checkout. El build emitió
+advertencia CupertinoIcons, conservada como límite en la evidencia.
+
+La revisión distingue núcleo obligatorio de opciones avanzadas no elegidas.
+No se añaden funcionalidades ni cambios visuales, no se inventan revisiones,
+permisos mínimos, evals de agentes ni release. El estado remoto no se consultó
+nuevamente. Validación humana de documentación y defensa corresponde al equipo.
+Detalle: docs/cobertura_teoria.md y evidencias/reorganizacion_sdd_20261208.md.

@@ -1,6 +1,9 @@
 # Instrucciones del proyecto
 
-- Leer spec/spec.md antes de implementar; registrar cambios de alcance.
+- Leer .specify/memory/constitution.md y spec/spec.md antes de implementar;
+  consultar spec/plan.md, spec/tasks.md y spec/escenarios_bdd.md para cambios.
+  Registrar decisiones en spec/clarifications.md y comprobar coherencia en
+  spec/analysis.md. spec/historial/ conserva contratos sustituidos, no vigentes.
 - Flutter 3.47.1, Dart 3.13.1; MVVM y separación de vistas, lógica y repositorios.
 - Ramas codex/*; main solo por PR con revisión del compañero y CI verde.
 - Ejecutar scripts/check.ps1 y usar -Build cuando cambie aplicación o entrega.

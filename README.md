@@ -86,6 +86,12 @@ GitHub: Compare & pull request → base main → explicar el cambio y las prueba
 
 Guías: [GitHub y PRs](docs/github.md), [propuesta](docs/propuesta.md), [especificación](spec/spec.md), [arquitectura](docs/arquitectura.md).
 
+[Recorrido SDD: constitución, spec, aclaraciones, plan, tareas y análisis](spec/README.md) ·
+[Escenarios BDD](spec/escenarios_bdd.md) ·
+[Cobertura de la teoría por semanas y pendientes de rúbrica](docs/cobertura_teoria.md).
+La separación documental del 08/12 conserva el archivo anterior y no acredita
+uso de Spec Kit ni convierte esta reorganización en especificación previa.
+
 Plan de equipo: [reparto equilibrado, PR paso a paso y matriz completa de rúbrica](docs/reparto_y_prs.md). Los puntos estiman esfuerzo pendiente; no equivalen a la nota ni acreditan implementación.
 
 ## Planificación y equipo
