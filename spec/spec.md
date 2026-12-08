@@ -1,5 +1,14 @@
 # Especificación inicial
 
+## Precisión de las pruebas de persistencia (08/12/2026, antes del ajuste)
+
+La revisión de César en el PR #5 detectó que el caso de edición interrumpida
+acepta cualquier excepción. Debe exigir `DatabaseException` para acreditar
+que alcanzó el fallo forzado de SQLite, conservando las aserciones del plan
+intacto y del reintento. La importación de procedencia inválida debe exigir
+`FormatException`: una avería de la base no demuestra validación de entrada.
+Se mantienen contratos, datos, reglas y comportamiento de la aplicación.
+
 ## Ajustes de interfaz solicitados por César (07/12/2026)
 
 - Quitar el bloque de procedencia, URL y explicación general bajo Resultados;

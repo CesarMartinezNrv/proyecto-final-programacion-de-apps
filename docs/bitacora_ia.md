@@ -1,5 +1,31 @@
 # Bitácora de IA
 
+## Respuesta a la revisión de SQLite del PR #5 · 08/12/2026
+
+El usuario autorizó revisar pendientes y abrir los PR necesarios. Se consultaron
+los PR y la revisión `COMMENTED` de César sobre `66873b8`: señaló que la prueba
+de edición SQL aceptaba cualquier `Object`. Se actualizó la copia local desde
+`8c22537`, cuya CI de PR y push ya pasó, y se preparó una rama independiente.
+
+El contrato previo está en spec/spec.md. La prueba de rollback de planes exige
+ahora `DatabaseException`; así no pasa por un `ArgumentError` anterior al SQL.
+El segundo matcher genérico del mismo archivo exige `FormatException` para
+la procedencia inválida. Se conservan las aserciones de datos intactos y reintento.
+No se modifica código de aplicación, esquema, NASA, reglas ni interfaz.
+
+Verificación del agente: cinco pruebas de app_database_test.dart aprobadas;
+formato de 39 archivos sin cambios; análisis sin incidencias; suite completa
+de 59 pruebas con cobertura y concurrencia 1, salida 0. Flutter se ejecutó con
+`--no-pub` usando las dependencias existentes. El intento de scripts/check.ps1
+pasó SDK e integridad NASA, pero se interrumpió al quedar la descarga de paquetes
+sin avanzar; pub get offline tampoco resolvió el caché. No se presenta ese intento
+como gate completo aprobado. La CI del nuevo SHA debe comprobarse tras publicar.
+
+La observación de César es una revisión real registrada, no una aprobación de
+#4 ni de este ajuste. No se hace merge ni se atribuye validación humana de NASA,
+Narrador o comprensión del código a estas pruebas. Los materiales nuevos de
+defensa del usuario siguen fuera de este PR.
+
 ## Cierre de requisitos solicitado por César · 07/12/2026
 
 El usuario pidió completar los requisitos y aprender a revisar el PR de su
